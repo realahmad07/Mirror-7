@@ -1,65 +1,42 @@
-# Mirror 7 — Modal V5 training pilot
+# Mirror 7 — remote Modal training
 
-This is a separate neural-parameter experiment. It does not modify the CPU-native
-learning phases. The runner uses the existing `training/gpu_train.py` pipeline
-and the V5 checkpoint format. It does **not** train the V6 specialist hub.
+This workflow lets GitHub Actions check out the latest `main` branch and deploy
+`training/modal_train.py` to Modal. The user's Windows machine does not need a
+Mirror repository clone or local training files.
 
-## 1. Install and authenticate Modal locally
+## One-time GitHub setup
 
-```powershell
-python -m pip install modal
-modal setup
-```
+In GitHub repository Settings → Secrets and variables → Actions, add:
+- `MODAL_TOKEN_ID`: the token ID from the Modal token settings
+- `MODAL_TOKEN_SECRET`: the matching token secret
 
-Use the Modal CLI already authenticated on your machine. Never paste Modal tokens
-or credentials into chat or commit them to Git.
+Do not put either value in the repository, workflow YAML, or chat.
 
-## 2. Upload your checkpoint and prepared dataset
+## Dataset
 
-The screenshot showed a local V5 checkpoint named
-`mirror7_native_conversation_v5_ep5.best.pt` with 957,251 parameters. Upload that
-file and a prepared Mirror `TrainingExample` JSONL dataset to the named volume:
+The dataset is already stored in the Modal Volume at
+`datasets/mirror_oasst2_curated_v1.jsonl`. The audit validates the canonical
+Mirror JSONL schema, split isolation, and presence of train and validation rows.
+It uses no GPU.
 
-```powershell
-modal volume put mirror7-v5-training "C:\path\to\mirror7_native_conversation_v5_ep5.best.pt" checkpoints/mirror7_native_conversation_v5_ep5.best.pt
-modal volume put mirror7-v5-training "C:\path\to\mirror_oasst2_curated_v1.jsonl" datasets/mirror_oasst2_curated_v1.jsonl
-```
+## Checkpoint
 
-The dataset must use the repository's canonical training schema and contain
-separate `train` and `validation` splits. Do not upload raw Hugging Face files
-without converting and validating them first.
+The runner defaults to
+`checkpoints/mirror7_native_conversation_v5_ep5.best.pt` in the same Modal
+Volume. A checkpoint must be uploaded to that exact path before training.
+The repository's Google Drive manifest lists several V5 and V6 checkpoint
+artifacts, but a manifest entry is not the checkpoint binary itself. This V5
+runner must not be pointed at a V6 checkpoint until V6 architecture and loader
+compatibility are independently verified.
 
-## 3. Run audit first — no GPU charge
+## Run from GitHub — no local repo
 
-From the repository root:
+Open Actions → Mirror V5 Modal Training → Run workflow.
+- Choose `audit` first. This does not allocate a GPU and reports whether the
+  dataset and checkpoint are present.
+- Choose `train` only after audit confirms the checkpoint is present and valid.
+  The pilot is limited to 1–2 epochs, T4, and at most 40 minutes.
 
-```powershell
-modal run training/modal_train.py
-```
-
-The default mode is `audit`. It checks the checkpoint state dictionary, actual
-parameter count, dataset schema, split isolation and fingerprints. It does not
-allocate a GPU or start training.
-
-## 4. Start a small pilot only after AUDIT_PASS
-
-```powershell
-modal run training/modal_train.py --mode train --epochs 1 --learning-rate 0.00003 --max-runtime-minutes 20
-```
-
-The pilot uses a T4, a low learning rate, batch size 8 with gradient accumulation,
-and writes new checkpoints under `runs/v5-python-security-pilot/`. It never
-overwrites the uploaded source checkpoint. The remote function has a 45-minute
-hard timeout; the default subprocess limit is 20 minutes.
-
-## 5. Check outputs
-
-```powershell
-modal volume ls mirror7-v5-training
-modal volume get mirror7-v5-training runs/v5-python-security-pilot ./mirror7-v5-pilot
-```
-
-Modal billing is controlled by the account and resource usage, not by this script.
-Check the Modal dashboard before and after each run. This initial runner is a
-V5 pilot only; V6 specialist training needs a separate verified loader and
-checkpoint-specific pipeline.
+Outputs are written to the persistent Modal Volume under
+`runs/v5-python-security-pilot/`. Check Modal usage/billing before and after
+each training run.
