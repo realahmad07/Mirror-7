@@ -25,7 +25,7 @@ OUTPUT = Path("/data/checkpoints/mirror7_native_v5_resume_1ep.pt")
 image = (
     modal.Image.debian_slim(python_version="3.11")
     .apt_install("git")
-    .pip_install("torch==2.6.0")
+    .pip_install("torch==2.6.0", "numpy")
     .run_commands(
         f"git clone --depth 1 --branch main {REPO_URL} {REPO_DIR}"
     )
@@ -67,7 +67,18 @@ def train_native_v5_resume() -> dict:
     payload = torch.load(CHECKPOINT, map_location="cpu", weights_only=False)
     recorded_fingerprint = payload.get("metadata", {}).get("dataset_fingerprint")
     if not recorded_fingerprint:
-        raise RuntimeError("Checkpoint has no dataset_fingerprint; refusing unsafe resume.")
+        audit = {
+            "status": "blocked_missing_dataset_fingerprint",
+            "training_started": False,
+            "reason": "Checkpoint metadata does not record dataset_fingerprint.",
+            "checkpoint": str(CHECKPOINT),
+            "checkpoint_metadata": payload.get("metadata", {}),
+            "checkpoint_top_level_keys": sorted(payload.keys()),
+            "dataset_summary": data_summary,
+            "next_step": "Verify checkpoint training history/source dataset before authorizing continuation. No weights were changed.",
+        }
+        print(json.dumps(audit, indent=2, default=str))
+        return audit
     if recorded_fingerprint != data_summary["fingerprint"]:
         raise RuntimeError(
             "Dataset/checkpoint fingerprint mismatch. "
