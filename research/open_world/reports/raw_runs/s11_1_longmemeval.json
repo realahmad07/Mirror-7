@@ -47,23 +47,23 @@
       "freeze_lock_verified": true,
       "hidden_eval": {
         "abstention": {
-          "abstention_f1": 0.173913,
-          "answerable_false_abstention_rate": 0.148936,
+          "abstention_f1": 0.136364,
+          "answerable_false_abstention_rate": 0.143617,
           "answerable_total": 188,
-          "hallucination_on_unanswerable_rate": 0.714286,
-          "overall_abstention_rate": 0.158416,
-          "unanswerable_abstention_recall": 0.285714,
+          "hallucination_on_unanswerable_rate": 0.785714,
+          "overall_abstention_rate": 0.148515,
+          "unanswerable_abstention_recall": 0.214286,
           "unanswerable_total": 14
         },
         "accuracy": {
-          "answered_coverage": 0.841584,
+          "answered_coverage": 0.851485,
           "by_category": {
             "knowledge-update": {
               "mean_score": 0.28125,
               "n": 32
             },
             "multi-session": {
-              "mean_score": 0.11358,
+              "mean_score": 0.150617,
               "n": 54
             },
             "single-session-assistant": {
@@ -79,48 +79,48 @@
               "n": 28
             },
             "temporal-reasoning": {
-              "mean_score": 0.274235,
+              "mean_score": 0.258511,
               "n": 53
             }
           },
-          "containment_rate": 0.183168,
-          "exact_match": 0.108911,
+          "containment_rate": 0.188119,
+          "exact_match": 0.113861,
           "mirrored_pair_consistency": null,
-          "primary_ci95_high": 0.283122,
-          "primary_ci95_low": 0.164404,
-          "primary_score": 0.227852,
-          "selective_score_when_answered": 0.247212,
-          "token_f1": 0.187188
+          "primary_ci95_high": 0.287991,
+          "primary_ci95_low": 0.157552,
+          "primary_score": 0.233627,
+          "selective_score_when_answered": 0.256934,
+          "token_f1": 0.192964
         },
         "benchmark_id": "longmemeval",
         "cpu_time": {
-          "calibrate_wall_s": 8.143946,
-          "fit_cpu_s": 7.65625,
-          "fit_wall_s": 7.836081,
-          "ms_per_item_cpu": 79.9041,
-          "predict_cpu_s": 16.140625,
-          "predict_wall_s": 16.346792,
-          "preds_per_sec_core": 12.52
+          "calibrate_wall_s": 8.94763,
+          "fit_cpu_s": 9.34375,
+          "fit_wall_s": 9.637034,
+          "ms_per_item_cpu": 91.8936,
+          "predict_cpu_s": 18.5625,
+          "predict_wall_s": 18.687094,
+          "preds_per_sec_core": 10.88
         },
         "evidence_grounding": {
           "answerable_items_scored": 188,
-          "evidence_any_hit_rate": 0.824468,
-          "evidence_f1": 0.72657,
-          "evidence_precision": 0.776596,
-          "evidence_recall": 0.709663,
-          "unsupported_answer_rate": 0.088235
+          "evidence_any_hit_rate": 0.840426,
+          "evidence_f1": 0.7375,
+          "evidence_precision": 0.786791,
+          "evidence_recall": 0.722074,
+          "unsupported_answer_rate": 0.081395
         },
         "memory_consumption": {
-          "fit_peak_tracemalloc_kb": 11953.63,
-          "max_peak_tracemalloc_mb": 11.6735,
-          "predict_peak_tracemalloc_kb": 2388.88
+          "fit_peak_tracemalloc_kb": 11955.1,
+          "max_peak_tracemalloc_mb": 11.6749,
+          "predict_peak_tracemalloc_kb": 2391.81
         },
         "memory_use": {
           "active_entry_count": 28466,
-          "compressed_mdl_bits": 1013192,
+          "compressed_mdl_bits": 1013368,
           "external_readonly_pack_entries": 0,
           "mean_memory_reads_per_query": 17.9059,
-          "serialized_bytes": 485710,
+          "serialized_bytes": 485758,
           "total_memory_writes_during_eval": 0
         },
         "num_items": 202,
@@ -128,26 +128,26 @@
         "transfer": {
           "cross_shift_transfer": null,
           "num_unseen_source_clusters": 200,
-          "per_cluster_mean": 0.22763,
+          "per_cluster_mean": 0.233463,
           "per_cluster_min": 0.0,
-          "per_cluster_std": 0.396197,
-          "source_disjoint_heldout_score": 0.227852,
-          "val_to_hidden_gap": -0.038493
+          "per_cluster_std": 0.399276,
+          "source_disjoint_heldout_score": 0.233627,
+          "val_to_hidden_gap": -0.034963
         },
         "uncertainty": {
-          "brier_score": 0.152196,
-          "ece_10bin": 0.012222,
-          "mean_confidence": 0.208951,
-          "mean_uncertainty": 0.791049
+          "brier_score": 0.156184,
+          "ece_10bin": 0.035727,
+          "mean_confidence": 0.20294,
+          "mean_uncertainty": 0.79706
         }
       },
       "solver_id": "s11_1_ablation_A1_no_evidence_grounding_verifier",
       "validation_summary": {
-        "abstention_rate": 0.181818,
-        "ece_10bin": 0.092336,
-        "evidence_f1": 0.72771,
+        "abstention_rate": 0.171717,
+        "ece_10bin": 0.08328,
+        "evidence_f1": 0.738357,
         "mirrored_pair_consistency": null,
-        "primary_score": 0.266345
+        "primary_score": 0.26859
       },
       "zero_eval_memory_writes": true
     },
@@ -198,31 +198,31 @@
       "freeze_lock_verified": true,
       "hidden_eval": {
         "abstention": {
-          "abstention_f1": 0.148148,
-          "answerable_false_abstention_rate": 0.324468,
+          "abstention_f1": 0.183673,
+          "answerable_false_abstention_rate": 0.398936,
           "answerable_total": 188,
-          "hallucination_on_unanswerable_rate": 0.571429,
-          "overall_abstention_rate": 0.331683,
-          "unanswerable_abstention_recall": 0.428571,
+          "hallucination_on_unanswerable_rate": 0.357143,
+          "overall_abstention_rate": 0.415842,
+          "unanswerable_abstention_recall": 0.642857,
           "unanswerable_total": 14
         },
         "accuracy": {
-          "answered_coverage": 0.668317,
+          "answered_coverage": 0.584158,
           "by_category": {
             "knowledge-update": {
               "mean_score": 0.17803,
               "n": 32
             },
             "multi-session": {
-              "mean_score": 0.092593,
+              "mean_score": 0.148148,
               "n": 54
             },
             "single-session-assistant": {
-              "mean_score": 0.190301,
+              "mean_score": 0.186957,
               "n": 23
             },
             "single-session-preference": {
-              "mean_score": 0.071261,
+              "mean_score": 0.057996,
               "n": 12
             },
             "single-session-user": {
@@ -230,48 +230,48 @@
               "n": 28
             },
             "temporal-reasoning": {
-              "mean_score": 0.122999,
+              "mean_score": 0.141867,
               "n": 53
             }
           },
-          "containment_rate": 0.123762,
-          "exact_match": 0.084158,
+          "containment_rate": 0.143564,
+          "exact_match": 0.10396,
           "mirrored_pair_consistency": null,
-          "primary_ci95_high": 0.222253,
-          "primary_ci95_low": 0.124912,
-          "primary_score": 0.172515,
-          "selective_score_when_answered": 0.213689,
-          "token_f1": 0.144737
+          "primary_ci95_high": 0.243254,
+          "primary_ci95_low": 0.140517,
+          "primary_score": 0.191148,
+          "selective_score_when_answered": 0.250948,
+          "token_f1": 0.16337
         },
         "benchmark_id": "longmemeval",
         "cpu_time": {
-          "calibrate_wall_s": 7.953781,
-          "fit_cpu_s": 8.0,
-          "fit_wall_s": 8.159717,
-          "ms_per_item_cpu": 83.5396,
-          "predict_cpu_s": 16.875,
-          "predict_wall_s": 17.036638,
-          "preds_per_sec_core": 11.97
+          "calibrate_wall_s": 14.298001,
+          "fit_cpu_s": 11.015625,
+          "fit_wall_s": 11.379909,
+          "ms_per_item_cpu": 227.8775,
+          "predict_cpu_s": 46.03125,
+          "predict_wall_s": 55.550875,
+          "preds_per_sec_core": 4.39
         },
         "evidence_grounding": {
           "answerable_items_scored": 188,
-          "evidence_any_hit_rate": 0.62766,
-          "evidence_f1": 0.507396,
-          "evidence_precision": 0.62766,
-          "evidence_recall": 0.453812,
-          "unsupported_answer_rate": 0.125926
+          "evidence_any_hit_rate": 0.574468,
+          "evidence_f1": 0.460854,
+          "evidence_precision": 0.570479,
+          "evidence_recall": 0.413475,
+          "unsupported_answer_rate": 0.084746
         },
         "memory_consumption": {
-          "fit_peak_tracemalloc_kb": 11923.05,
-          "max_peak_tracemalloc_mb": 11.6436,
-          "predict_peak_tracemalloc_kb": 2576.71
+          "fit_peak_tracemalloc_kb": 11923.14,
+          "max_peak_tracemalloc_mb": 11.6437,
+          "predict_peak_tracemalloc_kb": 2643.35
         },
         "memory_use": {
           "active_entry_count": 28466,
-          "compressed_mdl_bits": 1013128,
+          "compressed_mdl_bits": 1013352,
           "external_readonly_pack_entries": 0,
           "mean_memory_reads_per_query": 17.9059,
-          "serialized_bytes": 485701,
+          "serialized_bytes": 485752,
           "total_memory_writes_during_eval": 0
         },
         "num_items": 202,
@@ -294,26 +294,26 @@
             "train_items": 115
           },
           "num_unseen_source_clusters": 200,
-          "per_cluster_mean": 0.173331,
+          "per_cluster_mean": 0.19215,
           "per_cluster_min": 0.0,
-          "per_cluster_std": 0.360945,
-          "source_disjoint_heldout_score": 0.172515,
-          "val_to_hidden_gap": 0.02375
+          "per_cluster_std": 0.378566,
+          "source_disjoint_heldout_score": 0.191148,
+          "val_to_hidden_gap": 0.013292
         },
         "uncertainty": {
-          "brier_score": 0.114957,
-          "ece_10bin": 0.039044,
-          "mean_confidence": 0.141905,
-          "mean_uncertainty": 0.858095
+          "brier_score": 0.128467,
+          "ece_10bin": 0.017344,
+          "mean_confidence": 0.169945,
+          "mean_uncertainty": 0.830055
         }
       },
       "solver_id": "s11_1_ablation_A2_no_bitemporal_supersession",
       "validation_summary": {
-        "abstention_rate": 0.363636,
-        "ece_10bin": 0.053051,
-        "evidence_f1": 0.5,
+        "abstention_rate": 0.434343,
+        "ece_10bin": 0.080515,
+        "evidence_f1": 0.468085,
         "mirrored_pair_consistency": null,
-        "primary_score": 0.148765
+        "primary_score": 0.177856
       },
       "zero_eval_memory_writes": true
     },
@@ -364,23 +364,23 @@
       "freeze_lock_verified": true,
       "hidden_eval": {
         "abstention": {
-          "abstention_f1": 0.216216,
+          "abstention_f1": 0.24,
           "answerable_false_abstention_rate": 0.276596,
           "answerable_total": 188,
-          "hallucination_on_unanswerable_rate": 0.428571,
-          "overall_abstention_rate": 0.29703,
-          "unanswerable_abstention_recall": 0.571429,
+          "hallucination_on_unanswerable_rate": 0.357143,
+          "overall_abstention_rate": 0.30198,
+          "unanswerable_abstention_recall": 0.642857,
           "unanswerable_total": 14
         },
         "accuracy": {
-          "answered_coverage": 0.70297,
+          "answered_coverage": 0.69802,
           "by_category": {
             "knowledge-update": {
-              "mean_score": 0.291667,
+              "mean_score": 0.322917,
               "n": 32
             },
             "multi-session": {
-              "mean_score": 0.095062,
+              "mean_score": 0.150617,
               "n": 54
             },
             "single-session-assistant": {
@@ -392,52 +392,52 @@
               "n": 12
             },
             "single-session-user": {
-              "mean_score": 0.442857,
+              "mean_score": 0.407143,
               "n": 28
             },
             "temporal-reasoning": {
-              "mean_score": 0.329118,
+              "mean_score": 0.31025,
               "n": 53
             }
           },
-          "containment_rate": 0.193069,
-          "exact_match": 0.123762,
+          "containment_rate": 0.20297,
+          "exact_match": 0.138614,
           "mirrored_pair_consistency": null,
-          "primary_ci95_high": 0.300912,
-          "primary_ci95_low": 0.178852,
-          "primary_score": 0.243714,
-          "selective_score_when_answered": 0.290354,
-          "token_f1": 0.207011
+          "primary_ci95_high": 0.31083,
+          "primary_ci95_low": 0.188753,
+          "primary_score": 0.253615,
+          "selective_score_when_answered": 0.299505,
+          "token_f1": 0.218562
         },
         "benchmark_id": "longmemeval",
         "cpu_time": {
-          "calibrate_wall_s": 8.946354,
-          "fit_cpu_s": 7.4375,
-          "fit_wall_s": 7.499724,
-          "ms_per_item_cpu": 94.8329,
-          "predict_cpu_s": 19.15625,
-          "predict_wall_s": 19.495098,
-          "preds_per_sec_core": 10.54
+          "calibrate_wall_s": 9.394709,
+          "fit_cpu_s": 16.171875,
+          "fit_wall_s": 17.629315,
+          "ms_per_item_cpu": 162.5155,
+          "predict_cpu_s": 32.828125,
+          "predict_wall_s": 34.470046,
+          "preds_per_sec_core": 6.15
         },
         "evidence_grounding": {
           "answerable_items_scored": 188,
-          "evidence_any_hit_rate": 0.68617,
-          "evidence_f1": 0.60157,
-          "evidence_precision": 0.625,
-          "evidence_recall": 0.60594,
-          "unsupported_answer_rate": 0.091549
+          "evidence_any_hit_rate": 0.696809,
+          "evidence_f1": 0.607181,
+          "evidence_precision": 0.632535,
+          "evidence_recall": 0.610372,
+          "unsupported_answer_rate": 0.070922
         },
         "memory_consumption": {
           "fit_peak_tracemalloc_kb": 11923.11,
           "max_peak_tracemalloc_mb": 11.6437,
-          "predict_peak_tracemalloc_kb": 2620.83
+          "predict_peak_tracemalloc_kb": 2687.58
         },
         "memory_use": {
           "active_entry_count": 28466,
-          "compressed_mdl_bits": 1013096,
+          "compressed_mdl_bits": 1013272,
           "external_readonly_pack_entries": 0,
           "mean_memory_reads_per_query": 17.9059,
-          "serialized_bytes": 485701,
+          "serialized_bytes": 485751,
           "total_memory_writes_during_eval": 0
         },
         "num_items": 202,
@@ -445,26 +445,26 @@
         "transfer": {
           "cross_shift_transfer": null,
           "num_unseen_source_clusters": 200,
-          "per_cluster_mean": 0.243651,
+          "per_cluster_mean": 0.256151,
           "per_cluster_min": 0.0,
-          "per_cluster_std": 0.405531,
-          "source_disjoint_heldout_score": 0.243714,
-          "val_to_hidden_gap": -0.023312
+          "per_cluster_std": 0.414678,
+          "source_disjoint_heldout_score": 0.253615,
+          "val_to_hidden_gap": -0.035858
         },
         "uncertainty": {
-          "brier_score": 0.164567,
-          "ece_10bin": 0.029602,
-          "mean_confidence": 0.199235,
-          "mean_uncertainty": 0.800765
+          "brier_score": 0.164292,
+          "ece_10bin": 0.043618,
+          "mean_confidence": 0.209891,
+          "mean_uncertainty": 0.790109
         }
       },
       "solver_id": "s11_1_ablation_A3_no_asymmetric_causal_lift",
       "validation_summary": {
-        "abstention_rate": 0.171717,
-        "ece_10bin": 0.067068,
-        "evidence_f1": 0.736879,
+        "abstention_rate": 0.181818,
+        "ece_10bin": 0.052809,
+        "evidence_f1": 0.736229,
         "mirrored_pair_consistency": null,
-        "primary_score": 0.267026
+        "primary_score": 0.289473
       },
       "zero_eval_memory_writes": true
     },
@@ -515,23 +515,23 @@
       "freeze_lock_verified": true,
       "hidden_eval": {
         "abstention": {
-          "abstention_f1": 0.216216,
+          "abstention_f1": 0.24,
           "answerable_false_abstention_rate": 0.276596,
           "answerable_total": 188,
-          "hallucination_on_unanswerable_rate": 0.428571,
-          "overall_abstention_rate": 0.29703,
-          "unanswerable_abstention_recall": 0.571429,
+          "hallucination_on_unanswerable_rate": 0.357143,
+          "overall_abstention_rate": 0.30198,
+          "unanswerable_abstention_recall": 0.642857,
           "unanswerable_total": 14
         },
         "accuracy": {
-          "answered_coverage": 0.70297,
+          "answered_coverage": 0.69802,
           "by_category": {
             "knowledge-update": {
-              "mean_score": 0.28125,
+              "mean_score": 0.3125,
               "n": 32
             },
             "multi-session": {
-              "mean_score": 0.095062,
+              "mean_score": 0.150617,
               "n": 54
             },
             "single-session-assistant": {
@@ -543,52 +543,52 @@
               "n": 12
             },
             "single-session-user": {
-              "mean_score": 0.407143,
+              "mean_score": 0.371429,
               "n": 28
             },
             "temporal-reasoning": {
-              "mean_score": 0.325133,
+              "mean_score": 0.298718,
               "n": 53
             }
           },
-          "containment_rate": 0.178218,
-          "exact_match": 0.118812,
+          "containment_rate": 0.188119,
+          "exact_match": 0.133663,
           "mirrored_pair_consistency": null,
-          "primary_ci95_high": 0.291191,
-          "primary_ci95_low": 0.164669,
-          "primary_score": 0.229557,
-          "selective_score_when_answered": 0.270215,
-          "token_f1": 0.194151
+          "primary_ci95_high": 0.299213,
+          "primary_ci95_low": 0.173985,
+          "primary_score": 0.237478,
+          "selective_score_when_answered": 0.276387,
+          "token_f1": 0.203722
         },
         "benchmark_id": "longmemeval",
         "cpu_time": {
-          "calibrate_wall_s": 8.309598,
-          "fit_cpu_s": 7.5,
-          "fit_wall_s": 7.557161,
-          "ms_per_item_cpu": 86.0149,
-          "predict_cpu_s": 17.375,
-          "predict_wall_s": 17.621127,
-          "preds_per_sec_core": 11.63
+          "calibrate_wall_s": 15.298404,
+          "fit_cpu_s": 13.25,
+          "fit_wall_s": 13.583862,
+          "ms_per_item_cpu": 145.2661,
+          "predict_cpu_s": 29.34375,
+          "predict_wall_s": 30.169522,
+          "preds_per_sec_core": 6.88
         },
         "evidence_grounding": {
           "answerable_items_scored": 188,
-          "evidence_any_hit_rate": 0.68617,
-          "evidence_f1": 0.60157,
-          "evidence_precision": 0.625,
-          "evidence_recall": 0.60594,
-          "unsupported_answer_rate": 0.091549
+          "evidence_any_hit_rate": 0.696809,
+          "evidence_f1": 0.607181,
+          "evidence_precision": 0.632535,
+          "evidence_recall": 0.610372,
+          "unsupported_answer_rate": 0.070922
         },
         "memory_consumption": {
-          "fit_peak_tracemalloc_kb": 12156.74,
-          "max_peak_tracemalloc_mb": 11.8718,
-          "predict_peak_tracemalloc_kb": 2857.33
+          "fit_peak_tracemalloc_kb": 12158.3,
+          "max_peak_tracemalloc_mb": 11.8733,
+          "predict_peak_tracemalloc_kb": 2924.54
         },
         "memory_use": {
           "active_entry_count": 28636,
-          "compressed_mdl_bits": 1041960,
+          "compressed_mdl_bits": 1042200,
           "external_readonly_pack_entries": 0,
           "mean_memory_reads_per_query": 17.9109,
-          "serialized_bytes": 569343,
+          "serialized_bytes": 569393,
           "total_memory_writes_during_eval": 0
         },
         "num_items": 202,
@@ -596,26 +596,26 @@
         "transfer": {
           "cross_shift_transfer": null,
           "num_unseen_source_clusters": 200,
-          "per_cluster_mean": 0.229353,
+          "per_cluster_mean": 0.239853,
           "per_cluster_min": 0.0,
-          "per_cluster_std": 0.400221,
-          "source_disjoint_heldout_score": 0.229557,
-          "val_to_hidden_gap": -0.027135
+          "per_cluster_std": 0.410122,
+          "source_disjoint_heldout_score": 0.237478,
+          "val_to_hidden_gap": -0.04166
         },
         "uncertainty": {
-          "brier_score": 0.159756,
-          "ece_10bin": 0.007673,
-          "mean_confidence": 0.200721,
-          "mean_uncertainty": 0.799279
+          "brier_score": 0.159898,
+          "ece_10bin": 0.025467,
+          "mean_confidence": 0.213557,
+          "mean_uncertainty": 0.786443
         }
       },
       "solver_id": "s11_1_ablation_A4_no_capability_anti_unification",
       "validation_summary": {
-        "abstention_rate": 0.171717,
-        "ece_10bin": 0.040723,
-        "evidence_f1": 0.736879,
+        "abstention_rate": 0.181818,
+        "ece_10bin": 0.024019,
+        "evidence_f1": 0.736229,
         "mirrored_pair_consistency": null,
-        "primary_score": 0.256692
+        "primary_score": 0.279138
       },
       "zero_eval_memory_writes": true
     },
@@ -666,23 +666,23 @@
       "freeze_lock_verified": true,
       "hidden_eval": {
         "abstention": {
-          "abstention_f1": 0.216216,
+          "abstention_f1": 0.24,
           "answerable_false_abstention_rate": 0.276596,
           "answerable_total": 188,
-          "hallucination_on_unanswerable_rate": 0.428571,
-          "overall_abstention_rate": 0.29703,
-          "unanswerable_abstention_recall": 0.571429,
+          "hallucination_on_unanswerable_rate": 0.357143,
+          "overall_abstention_rate": 0.30198,
+          "unanswerable_abstention_recall": 0.642857,
           "unanswerable_total": 14
         },
         "accuracy": {
-          "answered_coverage": 0.70297,
+          "answered_coverage": 0.69802,
           "by_category": {
             "knowledge-update": {
-              "mean_score": 0.291667,
+              "mean_score": 0.322917,
               "n": 32
             },
             "multi-session": {
-              "mean_score": 0.095062,
+              "mean_score": 0.150617,
               "n": 54
             },
             "single-session-assistant": {
@@ -694,52 +694,52 @@
               "n": 12
             },
             "single-session-user": {
-              "mean_score": 0.442857,
+              "mean_score": 0.407143,
               "n": 28
             },
             "temporal-reasoning": {
-              "mean_score": 0.329118,
+              "mean_score": 0.31025,
               "n": 53
             }
           },
-          "containment_rate": 0.193069,
-          "exact_match": 0.123762,
+          "containment_rate": 0.20297,
+          "exact_match": 0.138614,
           "mirrored_pair_consistency": null,
-          "primary_ci95_high": 0.300912,
-          "primary_ci95_low": 0.178852,
-          "primary_score": 0.243714,
-          "selective_score_when_answered": 0.290354,
-          "token_f1": 0.207011
+          "primary_ci95_high": 0.31083,
+          "primary_ci95_low": 0.188753,
+          "primary_score": 0.253615,
+          "selective_score_when_answered": 0.299505,
+          "token_f1": 0.218562
         },
         "benchmark_id": "longmemeval",
         "cpu_time": {
-          "calibrate_wall_s": 7.922327,
-          "fit_cpu_s": 7.578125,
-          "fit_wall_s": 7.707052,
-          "ms_per_item_cpu": 249.3038,
-          "predict_cpu_s": 50.359375,
-          "predict_wall_s": 54.216423,
-          "preds_per_sec_core": 4.01
+          "calibrate_wall_s": 12.237613,
+          "fit_cpu_s": 14.296875,
+          "fit_wall_s": 15.609279,
+          "ms_per_item_cpu": 138.7686,
+          "predict_cpu_s": 28.03125,
+          "predict_wall_s": 29.049679,
+          "preds_per_sec_core": 7.21
         },
         "evidence_grounding": {
           "answerable_items_scored": 188,
-          "evidence_any_hit_rate": 0.68617,
-          "evidence_f1": 0.60157,
-          "evidence_precision": 0.625,
-          "evidence_recall": 0.60594,
-          "unsupported_answer_rate": 0.091549
+          "evidence_any_hit_rate": 0.696809,
+          "evidence_f1": 0.607181,
+          "evidence_precision": 0.632535,
+          "evidence_recall": 0.610372,
+          "unsupported_answer_rate": 0.070922
         },
         "memory_consumption": {
-          "fit_peak_tracemalloc_kb": 11922.52,
-          "max_peak_tracemalloc_mb": 11.6431,
-          "predict_peak_tracemalloc_kb": 2619.89
+          "fit_peak_tracemalloc_kb": 11922.79,
+          "max_peak_tracemalloc_mb": 11.6434,
+          "predict_peak_tracemalloc_kb": 2686.55
         },
         "memory_use": {
           "active_entry_count": 28466,
-          "compressed_mdl_bits": 1013136,
+          "compressed_mdl_bits": 1013352,
           "external_readonly_pack_entries": 0,
           "mean_memory_reads_per_query": 17.9109,
-          "serialized_bytes": 485692,
+          "serialized_bytes": 485742,
           "total_memory_writes_during_eval": 0
         },
         "num_items": 202,
@@ -747,26 +747,26 @@
         "transfer": {
           "cross_shift_transfer": null,
           "num_unseen_source_clusters": 200,
-          "per_cluster_mean": 0.243651,
+          "per_cluster_mean": 0.256151,
           "per_cluster_min": 0.0,
-          "per_cluster_std": 0.405531,
-          "source_disjoint_heldout_score": 0.243714,
-          "val_to_hidden_gap": -0.023312
+          "per_cluster_std": 0.414678,
+          "source_disjoint_heldout_score": 0.253615,
+          "val_to_hidden_gap": -0.035858
         },
         "uncertainty": {
-          "brier_score": 0.164567,
-          "ece_10bin": 0.029602,
-          "mean_confidence": 0.199235,
-          "mean_uncertainty": 0.800765
+          "brier_score": 0.164292,
+          "ece_10bin": 0.043618,
+          "mean_confidence": 0.209891,
+          "mean_uncertainty": 0.790109
         }
       },
       "solver_id": "s11_1_ablation_A5_no_shard_lsh_indexing",
       "validation_summary": {
-        "abstention_rate": 0.171717,
-        "ece_10bin": 0.067068,
-        "evidence_f1": 0.736879,
+        "abstention_rate": 0.181818,
+        "ece_10bin": 0.052809,
+        "evidence_f1": 0.736229,
         "mirrored_pair_consistency": null,
-        "primary_score": 0.267026
+        "primary_score": 0.289473
       },
       "zero_eval_memory_writes": true
     },
@@ -833,7 +833,7 @@
               "n": 32
             },
             "multi-session": {
-              "mean_score": 0.076543,
+              "mean_score": 0.11358,
               "n": 54
             },
             "single-session-assistant": {
@@ -841,7 +841,7 @@
               "n": 23
             },
             "single-session-preference": {
-              "mean_score": 0.062657,
+              "mean_score": 0.064814,
               "n": 12
             },
             "single-session-user": {
@@ -853,44 +853,44 @@
               "n": 53
             }
           },
-          "containment_rate": 0.168317,
-          "exact_match": 0.094059,
+          "containment_rate": 0.178218,
+          "exact_match": 0.10396,
           "mirrored_pair_consistency": null,
-          "primary_ci95_high": 0.271211,
-          "primary_ci95_low": 0.155127,
-          "primary_score": 0.223418,
-          "selective_score_when_answered": 0.223418,
-          "token_f1": 0.181764
+          "primary_ci95_high": 0.278445,
+          "primary_ci95_low": 0.160462,
+          "primary_score": 0.233447,
+          "selective_score_when_answered": 0.233447,
+          "token_f1": 0.191793
         },
         "benchmark_id": "longmemeval",
         "cpu_time": {
-          "calibrate_wall_s": 20.179174,
-          "fit_cpu_s": 21.8125,
-          "fit_wall_s": 23.062601,
-          "ms_per_item_cpu": 178.0631,
-          "predict_cpu_s": 35.96875,
-          "predict_wall_s": 36.787293,
-          "preds_per_sec_core": 5.62
+          "calibrate_wall_s": 19.381673,
+          "fit_cpu_s": 12.59375,
+          "fit_wall_s": 12.826012,
+          "ms_per_item_cpu": 153.0786,
+          "predict_cpu_s": 30.921875,
+          "predict_wall_s": 32.512178,
+          "preds_per_sec_core": 6.53
         },
         "evidence_grounding": {
           "answerable_items_scored": 188,
-          "evidence_any_hit_rate": 0.930851,
-          "evidence_f1": 0.807244,
-          "evidence_precision": 0.859043,
-          "evidence_recall": 0.797429,
-          "unsupported_answer_rate": 0.133663
+          "evidence_any_hit_rate": 0.941489,
+          "evidence_f1": 0.812855,
+          "evidence_precision": 0.863918,
+          "evidence_recall": 0.804521,
+          "unsupported_answer_rate": 0.123762
         },
         "memory_consumption": {
-          "fit_peak_tracemalloc_kb": 11922.38,
-          "max_peak_tracemalloc_mb": 11.6429,
-          "predict_peak_tracemalloc_kb": 2635.24
+          "fit_peak_tracemalloc_kb": 11921.83,
+          "max_peak_tracemalloc_mb": 11.6424,
+          "predict_peak_tracemalloc_kb": 2701.88
         },
         "memory_use": {
           "active_entry_count": 28466,
-          "compressed_mdl_bits": 1013144,
+          "compressed_mdl_bits": 1013352,
           "external_readonly_pack_entries": 0,
           "mean_memory_reads_per_query": 17.9059,
-          "serialized_bytes": 485698,
+          "serialized_bytes": 485747,
           "total_memory_writes_during_eval": 0
         },
         "num_items": 202,
@@ -898,26 +898,26 @@
         "transfer": {
           "cross_shift_transfer": null,
           "num_unseen_source_clusters": 200,
-          "per_cluster_mean": 0.223152,
+          "per_cluster_mean": 0.233281,
           "per_cluster_min": 0.0,
-          "per_cluster_std": 0.387466,
-          "source_disjoint_heldout_score": 0.223418,
-          "val_to_hidden_gap": -0.024464
+          "per_cluster_std": 0.394382,
+          "source_disjoint_heldout_score": 0.233447,
+          "val_to_hidden_gap": -0.026781
         },
         "uncertainty": {
-          "brier_score": 0.142508,
-          "ece_10bin": 0.018534,
-          "mean_confidence": 0.202408,
-          "mean_uncertainty": 0.797592
+          "brier_score": 0.145358,
+          "ece_10bin": 0.040372,
+          "mean_confidence": 0.20954,
+          "mean_uncertainty": 0.79046
         }
       },
       "solver_id": "s11_1_ablation_A6_no_abstention_gate",
       "validation_summary": {
         "abstention_rate": 0.0,
-        "ece_10bin": 0.080559,
-        "evidence_f1": 0.823506,
+        "ece_10bin": 0.083486,
+        "evidence_f1": 0.82706,
         "mirrored_pair_consistency": null,
-        "primary_score": 0.247882
+        "primary_score": 0.260228
       },
       "zero_eval_memory_writes": true
     }
@@ -970,23 +970,23 @@
     "freeze_lock_verified": true,
     "hidden_eval": {
       "abstention": {
-        "abstention_f1": 0.216216,
+        "abstention_f1": 0.24,
         "answerable_false_abstention_rate": 0.276596,
         "answerable_total": 188,
-        "hallucination_on_unanswerable_rate": 0.428571,
-        "overall_abstention_rate": 0.29703,
-        "unanswerable_abstention_recall": 0.571429,
+        "hallucination_on_unanswerable_rate": 0.357143,
+        "overall_abstention_rate": 0.30198,
+        "unanswerable_abstention_recall": 0.642857,
         "unanswerable_total": 14
       },
       "accuracy": {
-        "answered_coverage": 0.70297,
+        "answered_coverage": 0.69802,
         "by_category": {
           "knowledge-update": {
-            "mean_score": 0.291667,
+            "mean_score": 0.322917,
             "n": 32
           },
           "multi-session": {
-            "mean_score": 0.095062,
+            "mean_score": 0.150617,
             "n": 54
           },
           "single-session-assistant": {
@@ -998,52 +998,52 @@
             "n": 12
           },
           "single-session-user": {
-            "mean_score": 0.442857,
+            "mean_score": 0.407143,
             "n": 28
           },
           "temporal-reasoning": {
-            "mean_score": 0.329118,
+            "mean_score": 0.31025,
             "n": 53
           }
         },
-        "containment_rate": 0.193069,
-        "exact_match": 0.123762,
+        "containment_rate": 0.20297,
+        "exact_match": 0.138614,
         "mirrored_pair_consistency": null,
-        "primary_ci95_high": 0.300912,
-        "primary_ci95_low": 0.178852,
-        "primary_score": 0.243714,
-        "selective_score_when_answered": 0.290354,
-        "token_f1": 0.207011
+        "primary_ci95_high": 0.31083,
+        "primary_ci95_low": 0.188753,
+        "primary_score": 0.253615,
+        "selective_score_when_answered": 0.299505,
+        "token_f1": 0.218562
       },
       "benchmark_id": "longmemeval",
       "cpu_time": {
-        "calibrate_wall_s": 8.596093,
-        "fit_cpu_s": 7.28125,
-        "fit_wall_s": 7.330202,
-        "ms_per_item_cpu": 85.0093,
-        "predict_cpu_s": 17.171875,
-        "predict_wall_s": 17.419376,
-        "preds_per_sec_core": 11.76
+        "calibrate_wall_s": 9.370396,
+        "fit_cpu_s": 7.203125,
+        "fit_wall_s": 7.285333,
+        "ms_per_item_cpu": 97.0761,
+        "predict_cpu_s": 19.609375,
+        "predict_wall_s": 19.786519,
+        "preds_per_sec_core": 10.3
       },
       "evidence_grounding": {
         "answerable_items_scored": 188,
-        "evidence_any_hit_rate": 0.68617,
-        "evidence_f1": 0.60157,
-        "evidence_precision": 0.625,
-        "evidence_recall": 0.60594,
-        "unsupported_answer_rate": 0.091549
+        "evidence_any_hit_rate": 0.696809,
+        "evidence_f1": 0.607181,
+        "evidence_precision": 0.632535,
+        "evidence_recall": 0.610372,
+        "unsupported_answer_rate": 0.070922
       },
       "memory_consumption": {
-        "fit_peak_tracemalloc_kb": 11922.7,
-        "max_peak_tracemalloc_mb": 11.6433,
-        "predict_peak_tracemalloc_kb": 5610.73
+        "fit_peak_tracemalloc_kb": 11920.96,
+        "max_peak_tracemalloc_mb": 11.6416,
+        "predict_peak_tracemalloc_kb": 5490.35
       },
       "memory_use": {
         "active_entry_count": 28466,
-        "compressed_mdl_bits": 1012968,
+        "compressed_mdl_bits": 1013192,
         "external_readonly_pack_entries": 0,
         "mean_memory_reads_per_query": 17.9059,
-        "serialized_bytes": 485668,
+        "serialized_bytes": 485718,
         "total_memory_writes_during_eval": 0
       },
       "num_items": 202,
@@ -1052,11 +1052,11 @@
         "cross_shift_transfer": {
           "by_target_category": {
             "knowledge-update": {
-              "mean_score": 0.34375,
+              "mean_score": 0.375,
               "n": 32
             },
             "temporal-reasoning": {
-              "mean_score": 0.302179,
+              "mean_score": 0.283311,
               "n": 53
             }
           },
@@ -1066,26 +1066,26 @@
           "train_items": 115
         },
         "num_unseen_source_clusters": 200,
-        "per_cluster_mean": 0.243651,
+        "per_cluster_mean": 0.256151,
         "per_cluster_min": 0.0,
-        "per_cluster_std": 0.405531,
-        "source_disjoint_heldout_score": 0.243714,
-        "val_to_hidden_gap": -0.023312
+        "per_cluster_std": 0.414678,
+        "source_disjoint_heldout_score": 0.253615,
+        "val_to_hidden_gap": -0.035858
       },
       "uncertainty": {
-        "brier_score": 0.164567,
-        "ece_10bin": 0.029602,
-        "mean_confidence": 0.199235,
-        "mean_uncertainty": 0.800765
+        "brier_score": 0.164292,
+        "ece_10bin": 0.043618,
+        "mean_confidence": 0.209891,
+        "mean_uncertainty": 0.790109
       }
     },
     "solver_id": "s11_1_raw_observation_learner",
     "validation_summary": {
-      "abstention_rate": 0.171717,
-      "ece_10bin": 0.067068,
-      "evidence_f1": 0.736879,
+      "abstention_rate": 0.181818,
+      "ece_10bin": 0.052809,
+      "evidence_f1": 0.736229,
       "mirrored_pair_consistency": null,
-      "primary_score": 0.267026
+      "primary_score": 0.289473
     },
     "zero_eval_memory_writes": true
   },

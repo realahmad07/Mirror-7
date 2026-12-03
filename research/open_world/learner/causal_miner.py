@@ -110,8 +110,16 @@ class CausalHypothesis:
 class RawCausalMiner:
     """Schema-free compact hubness-normalized NPMI & asymmetric causal hypothesis miner (Stage 5)."""
 
-    def __init__(self, *, enable_asymmetric_causal_lift: bool = True) -> None:
+    def __init__(
+        self,
+        *,
+        enable_asymmetric_causal_lift: bool = True,
+        disk_pmi_store: Any | None = None,
+        open_lexicon: Any | None = None,
+    ) -> None:
         self.enable_asymmetric_causal_lift = bool(enable_asymmetric_causal_lift)
+        self._disk_pmi_store = disk_pmi_store
+        self._open_lexicon = open_lexicon
         self._frozen: bool = False
         self._post_freeze_writes: int = 0
         self._compacted: bool = False
@@ -597,7 +605,61 @@ class RawCausalMiner:
             c_neg = bool(set(unicode_tokenize(choices[idx])) & NEGATION_TOKENS)
             neg_tie = -0.015 if (p_neg != c_neg and base_score < 0.02) else 0.0
 
-            scores.append(base_score + cf_bonus + morph_fallback + neg_tie)
+            disk_score = 0.0
+            if self._disk_pmi_store is not None:
+                ds = self._disk_pmi_store
+                n_w = float(getattr(ds, "win_total", 1.0))
+                w_cnt = getattr(ds, "word_cnt", {})
+
+                def _sent_vec(words: Sequence[str], role: str) -> dict[str, float]:
+                    acc: dict[str, float] = defaultdict(float)
+                    for w in words:
+                        cw = w_cnt.get(w, 0)
+                        idf_w = math.log(1.0 + n_w / max(10.0, float(cw))) if cw >= 3 else 1.0
+                        acc[w] += 0.35 * idf_w
+                        if role == "effect":
+                            vec = ds.get_bwd_vec(w, asymmetric=self.enable_asymmetric_causal_lift)
+                        else:
+                            vec = ds.get_fwd_vec(w, asymmetric=self.enable_asymmetric_causal_lift)
+                        for k, val in vec.items():
+                            acc[k] += idf_w * val
+                    nrm = math.sqrt(sum(v * v for v in acc.values())) or 1.0
+                    return {k: v / nrm for k, v in acc.items()}
+
+                src_l = sorted(src)
+                dst_l = sorted(dst)
+                if self.enable_asymmetric_causal_lift:
+                    v_s = _sent_vec(src_l, "cause")
+                    v_d = _sent_vec(dst_l, "effect")
+                    direct_hit = 0.0
+                    for a in src_l:
+                        fv = ds.get_fwd_vec(a, asymmetric=True)
+                        for b in dst_l:
+                            direct_hit += fv.get(b, 0.0)
+                    for b in dst_l:
+                        bv = ds.get_bwd_vec(b, asymmetric=True)
+                        for a in src_l:
+                            direct_hit += bv.get(a, 0.0)
+                    direct_hit /= max(1, 2 * len(src_l) * len(dst_l))
+                    oewn_cause = 0.0
+                    if self._open_lexicon is not None:
+                        for a in src_l:
+                            cset = self._open_lexicon.causes(a)
+                            if cset and any(b in cset for b in dst_l):
+                                oewn_cause += 0.12
+                    s_small, s_big = (v_s, v_d) if len(v_s) <= len(v_d) else (v_d, v_s)
+                    cos_v = sum(val * s_big[k] for k, val in s_small.items() if k in s_big)
+                    disk_score = 1.6 * (cos_v + 4.0 * direct_hit) + oewn_cause
+                else:
+                    # Ablation A3: strictly symmetric forward-only profile without causal orientation/cues
+                    v_s = _sent_vec(src_l, "sym")
+                    v_d = _sent_vec(dst_l, "sym")
+                    s_small, s_big = (v_s, v_d) if len(v_s) <= len(v_d) else (v_d, v_s)
+                    cos_v = sum(val * s_big[k] for k, val in s_small.items() if k in s_big)
+                    disk_score = 1.6 * cos_v
+                reads += len(src_l) + len(dst_l)
+
+            scores.append(disk_score + 0.55 * base_score + cf_bonus + morph_fallback + neg_tie)
 
         ranked_indices = sorted(range(len(scores)), key=lambda i: (-scores[i], i))
         best_idx = ranked_indices[0]
@@ -630,5 +692,7 @@ class RawCausalMiner:
                     k: sorted(v.items()) for k, v in sorted(self._sup_neg.items()) if v
                 },
                 "hypotheses": [h.to_compact_dict() for h in self.hypotheses],
+                "disk_pmi_attached": self._disk_pmi_store is not None,
+                "disk_pmi_vocab": len(getattr(self._disk_pmi_store, "word_cnt", ())) if self._disk_pmi_store is not None else 0,
             }
         )

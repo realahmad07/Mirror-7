@@ -1,0 +1,80 @@
+{
+  "all_gates_passed": true,
+  "datasets": {
+    "hotpotqa_sha256": "680c8a187737ee51f54c8d55a9e5376254b7a05126140adc4495117f0c6e1ebc",
+    "longmemeval_s_sha256": "d6f21ea9d60a0d56f34a05b609c79c88a451d2ae03597821ea3d5a9678c3a442",
+    "winogrande_sha256": "3619ab104d8be2977b25c90ff420cb42d491707dcc75362a1e5d22bc082b7318"
+  },
+  "elapsed_wall_s": 231.396,
+  "gates": {
+    "hotpot_2hop_beats_or_matches_answer_f1": true,
+    "hotpot_2hop_beats_single_hop_supporting_f1": true,
+    "hotpot_2hop_beats_single_hop_title_f1": true,
+    "isolation_zero_llm_gpu_api": true,
+    "longmem_s_abstention_beats_single_session": true,
+    "longmem_s_session_recall_beats_single_session": true,
+    "longmem_s_streaming_ram_under_256mb": true,
+    "winogrande_beats_surface_baseline": true
+  },
+  "hotpotqa": {
+    "s11_2_multihop_learner": {
+      "answer_em": 0.1567,
+      "answer_f1": 0.1975,
+      "count": 300,
+      "elapsed_s": 4.628,
+      "supporting_fact_f1": 0.5807,
+      "supporting_title_f1": 0.7833
+    },
+    "single_hop_bm25_baseline": {
+      "answer_em": 0.1067,
+      "answer_f1": 0.1237,
+      "count": 300,
+      "elapsed_s": 3.815,
+      "supporting_fact_f1": 0.4398,
+      "supporting_title_f1": 0.5822
+    }
+  },
+  "longmemeval_s_full_haystack": {
+    "s11_2_streaming_solver": {
+      "abstention_f1": 0.625,
+      "answerable_accuracy": 0.4167,
+      "count": 60,
+      "elapsed_s": 42.728,
+      "mean_haystack_sessions_per_item": 48.65,
+      "overall_accuracy": 0.5,
+      "session_evidence_f1": 0.2848,
+      "session_recall_at_k": 0.9694
+    },
+    "single_session_bm25_baseline": {
+      "abstention_f1": 0.0,
+      "answerable_accuracy": 0.3958,
+      "count": 60,
+      "elapsed_s": 5.351,
+      "mean_haystack_sessions_per_item": 48.65,
+      "overall_accuracy": 0.3167,
+      "session_evidence_f1": 0.8889,
+      "session_recall_at_k": 0.8778
+    }
+  },
+  "mode": "real_hotpotqa_winogrande_longmemeval_s",
+  "peak_tracemalloc_mb": 99.766,
+  "protocol_version": "s11-2-broader-open-world-scale-v1",
+  "stage": "S11.2",
+  "verdict": "S11_2_BROADER_OPEN_WORLD_SCALE_GATES_PASSED__FRONTIER_COREF_AND_OPEN_QA_GAPS_REPORTED",
+  "winogrande": {
+    "s11_2_coref_learner": {
+      "accuracy": 0.498,
+      "count": 500,
+      "elapsed_s": 140.494,
+      "twin_pair_consistency": 0.1574,
+      "twin_pairs_count": 108
+    },
+    "surface_overlap_baseline": {
+      "accuracy": 0.492,
+      "count": 500,
+      "elapsed_s": 0.052,
+      "twin_pair_consistency": 0.0,
+      "twin_pairs_count": 108
+    }
+  }
+}

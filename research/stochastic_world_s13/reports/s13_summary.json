@@ -1,0 +1,1071 @@
+{
+  "all_gates_passed": true,
+  "domains": {
+    "s13_alien_hydro": {
+      "det_s3_schema_f1": {
+        "ci95_high": 0.7435,
+        "ci95_low": 0.3755,
+        "mean": 0.5595,
+        "std": 0.1482
+      },
+      "mdl_bits_mean": 3976.0,
+      "per_seed": [
+        {
+          "det_s3_schema": {
+            "mean_prob_mae": 0.13,
+            "precond_f1": 0.5714,
+            "precond_precision": 1.0,
+            "precond_recall": 0.4
+          },
+          "mdl_bits": 4400,
+          "policies": {
+            "ablation_no_belief_no_tools": {
+              "goal_success_rate": 0.3333,
+              "mean_failed_actions": 5.5,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 6.167,
+              "solved": 12,
+              "total_tasks": 36
+            },
+            "ablation_no_tool_use": {
+              "goal_success_rate": 0.6667,
+              "mean_failed_actions": 3.083,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 4.417,
+              "solved": 24,
+              "total_tasks": 36
+            },
+            "deterministic_itl_s3_baseline": {
+              "goal_success_rate": 0.3333,
+              "mean_failed_actions": 5.694,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 6.028,
+              "solved": 12,
+              "total_tasks": 36
+            },
+            "isolated_bayesian_oracle": {
+              "goal_success_rate": 1.0,
+              "mean_failed_actions": 0.167,
+              "mean_tool_calls": 0.667,
+              "mean_world_actions": 2.167,
+              "solved": 36,
+              "total_tasks": 36
+            },
+            "random_interactive_policy": {
+              "goal_success_rate": 0.0,
+              "mean_failed_actions": 5.833,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 8.0,
+              "solved": 0,
+              "total_tasks": 36
+            },
+            "s13_stochastic_shard_itl_rdc": {
+              "goal_success_rate": 1.0,
+              "mean_failed_actions": 0.167,
+              "mean_tool_calls": 1.0,
+              "mean_world_actions": 2.167,
+              "solved": 36,
+              "total_tasks": 36
+            }
+          },
+          "s13_schema": {
+            "mean_prob_mae": 0.0364,
+            "precond_f1": 1.0,
+            "precond_precision": 1.0,
+            "precond_recall": 1.0
+          },
+          "seed": 101,
+          "sprt": {
+            "healthy_false_alarm_rate": 0.0,
+            "mean_steps_to_detect_poison": 4.55,
+            "poison_detection_rate": 1.0
+          }
+        },
+        {
+          "det_s3_schema": {
+            "mean_prob_mae": 0.13,
+            "precond_f1": 0.75,
+            "precond_precision": 1.0,
+            "precond_recall": 0.6
+          },
+          "mdl_bits": 3816,
+          "policies": {
+            "ablation_no_belief_no_tools": {
+              "goal_success_rate": 0.3333,
+              "mean_failed_actions": 5.389,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 6.056,
+              "solved": 12,
+              "total_tasks": 36
+            },
+            "ablation_no_tool_use": {
+              "goal_success_rate": 0.6667,
+              "mean_failed_actions": 2.861,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 4.194,
+              "solved": 24,
+              "total_tasks": 36
+            },
+            "deterministic_itl_s3_baseline": {
+              "goal_success_rate": 0.3333,
+              "mean_failed_actions": 5.722,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 6.056,
+              "solved": 12,
+              "total_tasks": 36
+            },
+            "isolated_bayesian_oracle": {
+              "goal_success_rate": 1.0,
+              "mean_failed_actions": 0.278,
+              "mean_tool_calls": 0.667,
+              "mean_world_actions": 2.278,
+              "solved": 36,
+              "total_tasks": 36
+            },
+            "random_interactive_policy": {
+              "goal_success_rate": 0.0278,
+              "mean_failed_actions": 5.639,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 7.917,
+              "solved": 1,
+              "total_tasks": 36
+            },
+            "s13_stochastic_shard_itl_rdc": {
+              "goal_success_rate": 1.0,
+              "mean_failed_actions": 0.333,
+              "mean_tool_calls": 1.0,
+              "mean_world_actions": 2.333,
+              "solved": 36,
+              "total_tasks": 36
+            }
+          },
+          "s13_schema": {
+            "mean_prob_mae": 0.1664,
+            "precond_f1": 1.0,
+            "precond_precision": 1.0,
+            "precond_recall": 1.0
+          },
+          "seed": 202,
+          "sprt": {
+            "healthy_false_alarm_rate": 0.0,
+            "mean_steps_to_detect_poison": 6.6,
+            "poison_detection_rate": 1.0
+          }
+        },
+        {
+          "det_s3_schema": {
+            "mean_prob_mae": 0.13,
+            "precond_f1": 0.3333,
+            "precond_precision": 1.0,
+            "precond_recall": 0.2
+          },
+          "mdl_bits": 4176,
+          "policies": {
+            "ablation_no_belief_no_tools": {
+              "goal_success_rate": 0.3333,
+              "mean_failed_actions": 5.389,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 6.056,
+              "solved": 12,
+              "total_tasks": 36
+            },
+            "ablation_no_tool_use": {
+              "goal_success_rate": 0.6667,
+              "mean_failed_actions": 2.75,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 4.083,
+              "solved": 24,
+              "total_tasks": 36
+            },
+            "deterministic_itl_s3_baseline": {
+              "goal_success_rate": 0.3333,
+              "mean_failed_actions": 5.694,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 6.028,
+              "solved": 12,
+              "total_tasks": 36
+            },
+            "isolated_bayesian_oracle": {
+              "goal_success_rate": 1.0,
+              "mean_failed_actions": 0.333,
+              "mean_tool_calls": 0.667,
+              "mean_world_actions": 2.333,
+              "solved": 36,
+              "total_tasks": 36
+            },
+            "random_interactive_policy": {
+              "goal_success_rate": 0.0278,
+              "mean_failed_actions": 5.694,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 7.833,
+              "solved": 1,
+              "total_tasks": 36
+            },
+            "s13_stochastic_shard_itl_rdc": {
+              "goal_success_rate": 1.0,
+              "mean_failed_actions": 0.306,
+              "mean_tool_calls": 1.0,
+              "mean_world_actions": 2.306,
+              "solved": 36,
+              "total_tasks": 36
+            }
+          },
+          "s13_schema": {
+            "mean_prob_mae": 0.1259,
+            "precond_f1": 0.9091,
+            "precond_precision": 0.8333,
+            "precond_recall": 1.0
+          },
+          "seed": 303,
+          "sprt": {
+            "healthy_false_alarm_rate": 0.1,
+            "mean_steps_to_detect_poison": 2.85,
+            "poison_detection_rate": 1.0
+          }
+        },
+        {
+          "det_s3_schema": {
+            "mean_prob_mae": 0.13,
+            "precond_f1": 0.5714,
+            "precond_precision": 1.0,
+            "precond_recall": 0.4
+          },
+          "mdl_bits": 3824,
+          "policies": {
+            "ablation_no_belief_no_tools": {
+              "goal_success_rate": 0.3333,
+              "mean_failed_actions": 5.389,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 6.056,
+              "solved": 12,
+              "total_tasks": 36
+            },
+            "ablation_no_tool_use": {
+              "goal_success_rate": 0.6667,
+              "mean_failed_actions": 2.833,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 4.167,
+              "solved": 24,
+              "total_tasks": 36
+            },
+            "deterministic_itl_s3_baseline": {
+              "goal_success_rate": 0.3333,
+              "mean_failed_actions": 5.722,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 6.056,
+              "solved": 12,
+              "total_tasks": 36
+            },
+            "isolated_bayesian_oracle": {
+              "goal_success_rate": 1.0,
+              "mean_failed_actions": 0.25,
+              "mean_tool_calls": 0.667,
+              "mean_world_actions": 2.25,
+              "solved": 36,
+              "total_tasks": 36
+            },
+            "random_interactive_policy": {
+              "goal_success_rate": 0.0278,
+              "mean_failed_actions": 6.139,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 7.944,
+              "solved": 1,
+              "total_tasks": 36
+            },
+            "s13_stochastic_shard_itl_rdc": {
+              "goal_success_rate": 1.0,
+              "mean_failed_actions": 0.278,
+              "mean_tool_calls": 1.0,
+              "mean_world_actions": 2.278,
+              "solved": 36,
+              "total_tasks": 36
+            }
+          },
+          "s13_schema": {
+            "mean_prob_mae": 0.1211,
+            "precond_f1": 1.0,
+            "precond_precision": 1.0,
+            "precond_recall": 1.0
+          },
+          "seed": 404,
+          "sprt": {
+            "healthy_false_alarm_rate": 0.0,
+            "mean_steps_to_detect_poison": 10.2,
+            "poison_detection_rate": 1.0
+          }
+        },
+        {
+          "det_s3_schema": {
+            "mean_prob_mae": 0.13,
+            "precond_f1": 0.5714,
+            "precond_precision": 1.0,
+            "precond_recall": 0.4
+          },
+          "mdl_bits": 3664,
+          "policies": {
+            "ablation_no_belief_no_tools": {
+              "goal_success_rate": 0.3333,
+              "mean_failed_actions": 5.444,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 6.111,
+              "solved": 12,
+              "total_tasks": 36
+            },
+            "ablation_no_tool_use": {
+              "goal_success_rate": 0.6667,
+              "mean_failed_actions": 2.972,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 4.306,
+              "solved": 24,
+              "total_tasks": 36
+            },
+            "deterministic_itl_s3_baseline": {
+              "goal_success_rate": 0.3333,
+              "mean_failed_actions": 5.75,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 6.083,
+              "solved": 12,
+              "total_tasks": 36
+            },
+            "isolated_bayesian_oracle": {
+              "goal_success_rate": 1.0,
+              "mean_failed_actions": 0.306,
+              "mean_tool_calls": 0.667,
+              "mean_world_actions": 2.306,
+              "solved": 36,
+              "total_tasks": 36
+            },
+            "random_interactive_policy": {
+              "goal_success_rate": 0.0278,
+              "mean_failed_actions": 5.694,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 7.917,
+              "solved": 1,
+              "total_tasks": 36
+            },
+            "s13_stochastic_shard_itl_rdc": {
+              "goal_success_rate": 1.0,
+              "mean_failed_actions": 0.25,
+              "mean_tool_calls": 1.0,
+              "mean_world_actions": 2.25,
+              "solved": 36,
+              "total_tasks": 36
+            }
+          },
+          "s13_schema": {
+            "mean_prob_mae": 0.0508,
+            "precond_f1": 1.0,
+            "precond_precision": 1.0,
+            "precond_recall": 1.0
+          },
+          "seed": 505,
+          "sprt": {
+            "healthy_false_alarm_rate": 0.0,
+            "mean_steps_to_detect_poison": 3.45,
+            "poison_detection_rate": 1.0
+          }
+        }
+      ],
+      "policies": {
+        "ablation_no_belief_no_tools": {
+          "goal_success_rate": {
+            "ci95_high": 0.3333,
+            "ci95_low": 0.3333,
+            "mean": 0.3333,
+            "std": 0.0
+          },
+          "mean_failed_actions": {
+            "ci95_high": 5.4838,
+            "ci95_low": 5.3606,
+            "mean": 5.4222,
+            "std": 0.0496
+          },
+          "mean_tool_calls": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "ablation_no_tool_use": {
+          "goal_success_rate": {
+            "ci95_high": 0.6667,
+            "ci95_low": 0.6667,
+            "mean": 0.6667,
+            "std": 0.0
+          },
+          "mean_failed_actions": {
+            "ci95_high": 3.0607,
+            "ci95_low": 2.7389,
+            "mean": 2.8998,
+            "std": 0.1296
+          },
+          "mean_tool_calls": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "deterministic_itl_s3_baseline": {
+          "goal_success_rate": {
+            "ci95_high": 0.3333,
+            "ci95_low": 0.3333,
+            "mean": 0.3333,
+            "std": 0.0
+          },
+          "mean_failed_actions": {
+            "ci95_high": 5.7455,
+            "ci95_low": 5.6873,
+            "mean": 5.7164,
+            "std": 0.0234
+          },
+          "mean_tool_calls": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "isolated_bayesian_oracle": {
+          "goal_success_rate": {
+            "ci95_high": 1.0,
+            "ci95_low": 1.0,
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "mean_failed_actions": {
+            "ci95_high": 0.346,
+            "ci95_low": 0.1876,
+            "mean": 0.2668,
+            "std": 0.0638
+          },
+          "mean_tool_calls": {
+            "ci95_high": 0.667,
+            "ci95_low": 0.667,
+            "mean": 0.667,
+            "std": 0.0
+          }
+        },
+        "random_interactive_policy": {
+          "goal_success_rate": {
+            "ci95_high": 0.0377,
+            "ci95_low": 0.0068,
+            "mean": 0.0222,
+            "std": 0.0124
+          },
+          "mean_failed_actions": {
+            "ci95_high": 6.0515,
+            "ci95_low": 5.5481,
+            "mean": 5.7998,
+            "std": 0.2027
+          },
+          "mean_tool_calls": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "s13_stochastic_shard_itl_rdc": {
+          "goal_success_rate": {
+            "ci95_high": 1.0,
+            "ci95_low": 1.0,
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "mean_failed_actions": {
+            "ci95_high": 0.346,
+            "ci95_low": 0.1876,
+            "mean": 0.2668,
+            "std": 0.0638
+          },
+          "mean_tool_calls": {
+            "ci95_high": 1.0,
+            "ci95_low": 1.0,
+            "mean": 1.0,
+            "std": 0.0
+          }
+        }
+      },
+      "s13_prob_mae": {
+        "ci95_high": 0.1681,
+        "ci95_low": 0.0321,
+        "mean": 0.1001,
+        "std": 0.0548
+      },
+      "s13_schema_f1": {
+        "ci95_high": 1.0323,
+        "ci95_low": 0.9314,
+        "mean": 0.9818,
+        "std": 0.0407
+      },
+      "sprt_false_alarm_rate": {
+        "ci95_high": 0.0755,
+        "ci95_low": -0.0355,
+        "mean": 0.02,
+        "std": 0.0447
+      },
+      "sprt_mean_steps_to_detect": {
+        "ci95_high": 9.2244,
+        "ci95_low": 1.8356,
+        "mean": 5.53,
+        "std": 2.9759
+      },
+      "sprt_poison_detection_rate": {
+        "ci95_high": 1.0,
+        "ci95_low": 1.0,
+        "mean": 1.0,
+        "std": 0.0
+      }
+    },
+    "s13_relay_ops": {
+      "det_s3_schema_f1": {
+        "ci95_high": 0.6496,
+        "ci95_low": 0.2456,
+        "mean": 0.4476,
+        "std": 0.1627
+      },
+      "mdl_bits_mean": 4707.2,
+      "per_seed": [
+        {
+          "det_s3_schema": {
+            "mean_prob_mae": 0.1025,
+            "precond_f1": 0.5,
+            "precond_precision": 1.0,
+            "precond_recall": 0.3333
+          },
+          "mdl_bits": 4632,
+          "policies": {
+            "ablation_no_belief_no_tools": {
+              "goal_success_rate": 0.3333,
+              "mean_failed_actions": 5.083,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 6.083,
+              "solved": 12,
+              "total_tasks": 36
+            },
+            "ablation_no_tool_use": {
+              "goal_success_rate": 0.6667,
+              "mean_failed_actions": 2.5,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 4.167,
+              "solved": 24,
+              "total_tasks": 36
+            },
+            "deterministic_itl_s3_baseline": {
+              "goal_success_rate": 0.3333,
+              "mean_failed_actions": 5.75,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 6.083,
+              "solved": 12,
+              "total_tasks": 36
+            },
+            "isolated_bayesian_oracle": {
+              "goal_success_rate": 1.0,
+              "mean_failed_actions": 0.222,
+              "mean_tool_calls": 0.667,
+              "mean_world_actions": 2.222,
+              "solved": 36,
+              "total_tasks": 36
+            },
+            "random_interactive_policy": {
+              "goal_success_rate": 0.0,
+              "mean_failed_actions": 5.444,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 8.0,
+              "solved": 0,
+              "total_tasks": 36
+            },
+            "s13_stochastic_shard_itl_rdc": {
+              "goal_success_rate": 1.0,
+              "mean_failed_actions": 0.167,
+              "mean_tool_calls": 1.0,
+              "mean_world_actions": 2.167,
+              "solved": 36,
+              "total_tasks": 36
+            }
+          },
+          "s13_schema": {
+            "mean_prob_mae": 0.0788,
+            "precond_f1": 0.9231,
+            "precond_precision": 0.8571,
+            "precond_recall": 1.0
+          },
+          "seed": 101,
+          "sprt": {
+            "healthy_false_alarm_rate": 0.0,
+            "mean_steps_to_detect_poison": 4.65,
+            "poison_detection_rate": 1.0
+          }
+        },
+        {
+          "det_s3_schema": {
+            "mean_prob_mae": 0.1025,
+            "precond_f1": 0.6667,
+            "precond_precision": 1.0,
+            "precond_recall": 0.5
+          },
+          "mdl_bits": 4584,
+          "policies": {
+            "ablation_no_belief_no_tools": {
+              "goal_success_rate": 0.3333,
+              "mean_failed_actions": 5.111,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 6.111,
+              "solved": 12,
+              "total_tasks": 36
+            },
+            "ablation_no_tool_use": {
+              "goal_success_rate": 0.6667,
+              "mean_failed_actions": 2.778,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 4.444,
+              "solved": 24,
+              "total_tasks": 36
+            },
+            "deterministic_itl_s3_baseline": {
+              "goal_success_rate": 0.3333,
+              "mean_failed_actions": 5.694,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 6.028,
+              "solved": 12,
+              "total_tasks": 36
+            },
+            "isolated_bayesian_oracle": {
+              "goal_success_rate": 1.0,
+              "mean_failed_actions": 0.278,
+              "mean_tool_calls": 0.667,
+              "mean_world_actions": 2.278,
+              "solved": 36,
+              "total_tasks": 36
+            },
+            "random_interactive_policy": {
+              "goal_success_rate": 0.0,
+              "mean_failed_actions": 5.472,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 8.0,
+              "solved": 0,
+              "total_tasks": 36
+            },
+            "s13_stochastic_shard_itl_rdc": {
+              "goal_success_rate": 1.0,
+              "mean_failed_actions": 0.25,
+              "mean_tool_calls": 1.0,
+              "mean_world_actions": 2.25,
+              "solved": 36,
+              "total_tasks": 36
+            }
+          },
+          "s13_schema": {
+            "mean_prob_mae": 0.1189,
+            "precond_f1": 1.0,
+            "precond_precision": 1.0,
+            "precond_recall": 1.0
+          },
+          "seed": 202,
+          "sprt": {
+            "healthy_false_alarm_rate": 0.0,
+            "mean_steps_to_detect_poison": 6.6,
+            "poison_detection_rate": 1.0
+          }
+        },
+        {
+          "det_s3_schema": {
+            "mean_prob_mae": 0.1025,
+            "precond_f1": 0.5,
+            "precond_precision": 1.0,
+            "precond_recall": 0.3333
+          },
+          "mdl_bits": 4856,
+          "policies": {
+            "ablation_no_belief_no_tools": {
+              "goal_success_rate": 0.3333,
+              "mean_failed_actions": 5.028,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 6.028,
+              "solved": 12,
+              "total_tasks": 36
+            },
+            "ablation_no_tool_use": {
+              "goal_success_rate": 0.6667,
+              "mean_failed_actions": 2.639,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 4.306,
+              "solved": 24,
+              "total_tasks": 36
+            },
+            "deterministic_itl_s3_baseline": {
+              "goal_success_rate": 0.3333,
+              "mean_failed_actions": 5.667,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 6.0,
+              "solved": 12,
+              "total_tasks": 36
+            },
+            "isolated_bayesian_oracle": {
+              "goal_success_rate": 1.0,
+              "mean_failed_actions": 0.194,
+              "mean_tool_calls": 0.667,
+              "mean_world_actions": 2.194,
+              "solved": 36,
+              "total_tasks": 36
+            },
+            "random_interactive_policy": {
+              "goal_success_rate": 0.0278,
+              "mean_failed_actions": 5.722,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 7.944,
+              "solved": 1,
+              "total_tasks": 36
+            },
+            "s13_stochastic_shard_itl_rdc": {
+              "goal_success_rate": 1.0,
+              "mean_failed_actions": 0.278,
+              "mean_tool_calls": 1.0,
+              "mean_world_actions": 2.278,
+              "solved": 36,
+              "total_tasks": 36
+            }
+          },
+          "s13_schema": {
+            "mean_prob_mae": 0.1042,
+            "precond_f1": 1.0,
+            "precond_precision": 1.0,
+            "precond_recall": 1.0
+          },
+          "seed": 303,
+          "sprt": {
+            "healthy_false_alarm_rate": 0.0,
+            "mean_steps_to_detect_poison": 6.25,
+            "poison_detection_rate": 1.0
+          }
+        },
+        {
+          "det_s3_schema": {
+            "mean_prob_mae": 0.1025,
+            "precond_f1": 0.2857,
+            "precond_precision": 1.0,
+            "precond_recall": 0.1667
+          },
+          "mdl_bits": 4720,
+          "policies": {
+            "ablation_no_belief_no_tools": {
+              "goal_success_rate": 0.3333,
+              "mean_failed_actions": 5.111,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 6.111,
+              "solved": 12,
+              "total_tasks": 36
+            },
+            "ablation_no_tool_use": {
+              "goal_success_rate": 0.6667,
+              "mean_failed_actions": 2.667,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 4.333,
+              "solved": 24,
+              "total_tasks": 36
+            },
+            "deterministic_itl_s3_baseline": {
+              "goal_success_rate": 0.3333,
+              "mean_failed_actions": 5.722,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 6.056,
+              "solved": 12,
+              "total_tasks": 36
+            },
+            "isolated_bayesian_oracle": {
+              "goal_success_rate": 1.0,
+              "mean_failed_actions": 0.306,
+              "mean_tool_calls": 0.667,
+              "mean_world_actions": 2.306,
+              "solved": 36,
+              "total_tasks": 36
+            },
+            "random_interactive_policy": {
+              "goal_success_rate": 0.0,
+              "mean_failed_actions": 5.472,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 8.0,
+              "solved": 0,
+              "total_tasks": 36
+            },
+            "s13_stochastic_shard_itl_rdc": {
+              "goal_success_rate": 1.0,
+              "mean_failed_actions": 0.25,
+              "mean_tool_calls": 1.0,
+              "mean_world_actions": 2.25,
+              "solved": 36,
+              "total_tasks": 36
+            }
+          },
+          "s13_schema": {
+            "mean_prob_mae": 0.0321,
+            "precond_f1": 1.0,
+            "precond_precision": 1.0,
+            "precond_recall": 1.0
+          },
+          "seed": 404,
+          "sprt": {
+            "healthy_false_alarm_rate": 0.05,
+            "mean_steps_to_detect_poison": 6.0,
+            "poison_detection_rate": 1.0
+          }
+        },
+        {
+          "det_s3_schema": {
+            "mean_prob_mae": 0.1025,
+            "precond_f1": 0.2857,
+            "precond_precision": 1.0,
+            "precond_recall": 0.1667
+          },
+          "mdl_bits": 4744,
+          "policies": {
+            "ablation_no_belief_no_tools": {
+              "goal_success_rate": 0.3333,
+              "mean_failed_actions": 5.028,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 6.028,
+              "solved": 12,
+              "total_tasks": 36
+            },
+            "ablation_no_tool_use": {
+              "goal_success_rate": 0.6667,
+              "mean_failed_actions": 2.5,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 4.167,
+              "solved": 24,
+              "total_tasks": 36
+            },
+            "deterministic_itl_s3_baseline": {
+              "goal_success_rate": 0.3333,
+              "mean_failed_actions": 5.667,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 6.0,
+              "solved": 12,
+              "total_tasks": 36
+            },
+            "isolated_bayesian_oracle": {
+              "goal_success_rate": 1.0,
+              "mean_failed_actions": 0.194,
+              "mean_tool_calls": 0.667,
+              "mean_world_actions": 2.194,
+              "solved": 36,
+              "total_tasks": 36
+            },
+            "random_interactive_policy": {
+              "goal_success_rate": 0.0,
+              "mean_failed_actions": 5.306,
+              "mean_tool_calls": 0.0,
+              "mean_world_actions": 8.0,
+              "solved": 0,
+              "total_tasks": 36
+            },
+            "s13_stochastic_shard_itl_rdc": {
+              "goal_success_rate": 1.0,
+              "mean_failed_actions": 0.222,
+              "mean_tool_calls": 1.0,
+              "mean_world_actions": 2.222,
+              "solved": 36,
+              "total_tasks": 36
+            }
+          },
+          "s13_schema": {
+            "mean_prob_mae": 0.0695,
+            "precond_f1": 1.0,
+            "precond_precision": 1.0,
+            "precond_recall": 1.0
+          },
+          "seed": 505,
+          "sprt": {
+            "healthy_false_alarm_rate": 0.0,
+            "mean_steps_to_detect_poison": 5.6,
+            "poison_detection_rate": 1.0
+          }
+        }
+      ],
+      "policies": {
+        "ablation_no_belief_no_tools": {
+          "goal_success_rate": {
+            "ci95_high": 0.3333,
+            "ci95_low": 0.3333,
+            "mean": 0.3333,
+            "std": 0.0
+          },
+          "mean_failed_actions": {
+            "ci95_high": 5.1243,
+            "ci95_low": 5.0201,
+            "mean": 5.0722,
+            "std": 0.0419
+          },
+          "mean_tool_calls": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "ablation_no_tool_use": {
+          "goal_success_rate": {
+            "ci95_high": 0.6667,
+            "ci95_low": 0.6667,
+            "mean": 0.6667,
+            "std": 0.0
+          },
+          "mean_failed_actions": {
+            "ci95_high": 2.7641,
+            "ci95_low": 2.4695,
+            "mean": 2.6168,
+            "std": 0.1186
+          },
+          "mean_tool_calls": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "deterministic_itl_s3_baseline": {
+          "goal_success_rate": {
+            "ci95_high": 0.3333,
+            "ci95_low": 0.3333,
+            "mean": 0.3333,
+            "std": 0.0
+          },
+          "mean_failed_actions": {
+            "ci95_high": 5.7448,
+            "ci95_low": 5.6552,
+            "mean": 5.7,
+            "std": 0.036
+          },
+          "mean_tool_calls": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "isolated_bayesian_oracle": {
+          "goal_success_rate": {
+            "ci95_high": 1.0,
+            "ci95_low": 1.0,
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "mean_failed_actions": {
+            "ci95_high": 0.3019,
+            "ci95_low": 0.1757,
+            "mean": 0.2388,
+            "std": 0.0509
+          },
+          "mean_tool_calls": {
+            "ci95_high": 0.667,
+            "ci95_low": 0.667,
+            "mean": 0.667,
+            "std": 0.0
+          }
+        },
+        "random_interactive_policy": {
+          "goal_success_rate": {
+            "ci95_high": 0.021,
+            "ci95_low": -0.0099,
+            "mean": 0.0056,
+            "std": 0.0124
+          },
+          "mean_failed_actions": {
+            "ci95_high": 5.6696,
+            "ci95_low": 5.2968,
+            "mean": 5.4832,
+            "std": 0.1502
+          },
+          "mean_tool_calls": {
+            "ci95_high": 0.0,
+            "ci95_low": 0.0,
+            "mean": 0.0,
+            "std": 0.0
+          }
+        },
+        "s13_stochastic_shard_itl_rdc": {
+          "goal_success_rate": {
+            "ci95_high": 1.0,
+            "ci95_low": 1.0,
+            "mean": 1.0,
+            "std": 0.0
+          },
+          "mean_failed_actions": {
+            "ci95_high": 0.2856,
+            "ci95_low": 0.1812,
+            "mean": 0.2334,
+            "std": 0.0421
+          },
+          "mean_tool_calls": {
+            "ci95_high": 1.0,
+            "ci95_low": 1.0,
+            "mean": 1.0,
+            "std": 0.0
+          }
+        }
+      },
+      "s13_prob_mae": {
+        "ci95_high": 0.1224,
+        "ci95_low": 0.039,
+        "mean": 0.0807,
+        "std": 0.0336
+      },
+      "s13_schema_f1": {
+        "ci95_high": 1.0273,
+        "ci95_low": 0.9419,
+        "mean": 0.9846,
+        "std": 0.0344
+      },
+      "sprt_false_alarm_rate": {
+        "ci95_high": 0.0378,
+        "ci95_low": -0.0178,
+        "mean": 0.01,
+        "std": 0.0224
+      },
+      "sprt_mean_steps_to_detect": {
+        "ci95_high": 6.7496,
+        "ci95_low": 4.8904,
+        "mean": 5.82,
+        "std": 0.7488
+      },
+      "sprt_poison_detection_rate": {
+        "ci95_high": 1.0,
+        "ci95_low": 1.0,
+        "mean": 1.0,
+        "std": 0.0
+      }
+    }
+  },
+  "elapsed_wall_s": 8.853,
+  "gates": {
+    "alien_goal_success_ge_90pct": true,
+    "alien_schema_f1_ge_90pct": true,
+    "beats_deterministic_s3_by_30pp": true,
+    "isolation_zero_domain_literals": true,
+    "peak_ram_under_64mb": true,
+    "primary_goal_success_ge_90pct": true,
+    "primary_schema_f1_ge_90pct": true,
+    "prob_mae_le_0_12": true,
+    "sprt_false_alarm_le_5pct": true,
+    "sprt_poison_detection_ge_95pct": true,
+    "tool_use_beats_no_tools": true
+  },
+  "isolation_audit": {
+    "passed": true,
+    "scanned_learner_files": 3,
+    "violations": []
+  },
+  "peak_tracemalloc_mb": 1.467,
+  "protocol_version": "s13-stochastic-interactive-worlds-v1",
+  "seeds": [
+    101,
+    202,
+    303,
+    404,
+    505
+  ],
+  "stage": "S13",
+  "verdict": "S13_STOCHASTIC_INTERACTIVE_LEARNING_AND_TOOL_USE_PASSED"
+}

@@ -160,6 +160,8 @@ class RawObservationOpenWorldLearner(OpenWorldSolver):
         config: AblationConfig | None = None,
         shared_unlabeled_train_texts: Sequence[str] = (),
         k_min_clusters: int = 3,
+        open_lexicon: Any | None = None,
+        disk_pmi_store: Any | None = None,
     ) -> None:
         super().__init__(seed=seed)
         self.config = config or AblationConfig()
@@ -169,10 +171,14 @@ class RawObservationOpenWorldLearner(OpenWorldSolver):
             else f"s11_1_ablation_{self.config.ablation_id()}"
         )
         self._shared_unlabeled_train_texts: tuple[str, ...] = tuple(shared_unlabeled_train_texts)
+        self._open_lexicon = open_lexicon
+        self._disk_pmi_store = disk_pmi_store
         self._ledger = RawEvidenceLedger(db_path=":memory:")
         self._pivots = StructuralPivotTable()
         self._causal_miner = RawCausalMiner(
-            enable_asymmetric_causal_lift=self.config.enable_asymmetric_causal_lift
+            enable_asymmetric_causal_lift=self.config.enable_asymmetric_causal_lift,
+            disk_pmi_store=disk_pmi_store,
+            open_lexicon=open_lexicon,
         )
         self._cap_store = CapabilityVersionStore(
             enable_anti_unification=self.config.enable_capability_anti_unification,
@@ -571,12 +577,15 @@ class RawObservationOpenWorldLearner(OpenWorldSolver):
                 all_units=units,
                 idf_lookup=idf,
                 is_computed_answer=False,
+                open_lexicon=self._open_lexicon,
             )
             epistemic_score = 0.15 * min(1.0, best_sent_sc) + 0.65 * ver.support_score + 0.20 * min(1.0, span_sc / 2.2)
             if not ver.answer_type_compatible:
                 epistemic_score *= 0.25
             if ver.antonym_contradiction or not ver.polarity_consistent:
                 epistemic_score *= 0.25
+            if ver.local_privative_conflict:
+                epistemic_score *= 0.35
             if ver.neg_implicative_ungrounded:
                 epistemic_score *= 0.45
             if ver.coord_operand_ungrounded:
@@ -604,6 +613,7 @@ class RawObservationOpenWorldLearner(OpenWorldSolver):
                 or ver.antonym_contradiction
                 or (not ver.polarity_consistent)
                 or ver.bitemporal_contested
+                or ver.local_privative_conflict
                 or (bool(ver.missing_numbers) and ver.number_grounding_cov < 0.5)
                 or (bool(ver.missing_entities) and ver.entity_passage_cov < 0.5)
             )
@@ -789,14 +799,22 @@ class RawObservationOpenWorldLearner(OpenWorldSolver):
                 is_computed_answer=is_computed,
                 bitemporal_graph=bt_graph,
                 temporal_mode=temporal_mode,
+                open_lexicon=self._open_lexicon,
             )
-            epistemic_score = 0.32 * min(1.0, top_sess_sc) + 0.68 * ver.support_score
+            is_pref_request = (qsig["modality"] == "PREFERENCE")
+            is_choice_or_q = bool(re.search(r"\b(?:which|who|what)\b.*\bor\b", obs.question_text, re.I))
+            epistemic_score = 0.34 * min(1.0, top_sess_sc) + 0.66 * ver.support_score
             if is_computed:
-                epistemic_score = min(1.0, epistemic_score + 0.06)
+                epistemic_score = min(1.0, epistemic_score + 0.08)
+            if is_pref_request and top_sess_sc >= 0.28 and not ver.bitemporal_contested and not ver.possessive_role_ungrounded:
+                # Preference recommendations ask for advice grounded in user interests, not verbatim meta-words
+                epistemic_score = max(epistemic_score, min(0.75, 0.40 + 0.45 * top_sess_sc))
             if (not ver.answer_type_compatible) and lm_req_type in ("numeric", "percentage", "temporal"):
-                epistemic_score *= 0.32
-            if ver.coord_operand_ungrounded:
-                epistemic_score *= 0.28
+                epistemic_score *= 0.35
+            if ver.coord_operand_ungrounded and not is_choice_or_q:
+                epistemic_score *= 0.20
+            if ver.possessive_role_ungrounded:
+                epistemic_score *= 0.18
             if ver.neg_implicative_ungrounded:
                 epistemic_score *= 0.45
             if ver.antonym_contradiction or (not ver.polarity_consistent):
@@ -807,13 +825,14 @@ class RawObservationOpenWorldLearner(OpenWorldSolver):
                 epistemic_score *= 0.30
             if ver.missing_entities and ver.entity_passage_cov < 0.5:
                 epistemic_score *= 0.28
-            if ver.rare_token_grounded_frac < 0.40:
-                epistemic_score *= 0.42
+            if ver.rare_token_grounded_frac < 0.40 and not is_pref_request:
+                epistemic_score *= 0.45
             abstain_reason = (
                 ver.rejection_reasons[0] if ver.rejection_reasons else "insufficient_session_evidence_grounding"
             )
             ver_dict = ver.to_dict()
         else:
+            is_choice_or_q = False
             epistemic_score = min(1.0, top_sess_sc)
             abstain_reason = "raw_session_score_below_threshold"
             ver_dict = {"verifier_disabled_ablation_a1": True}
@@ -823,6 +842,8 @@ class RawObservationOpenWorldLearner(OpenWorldSolver):
             and (
                 (not ver.span_grounded)
                 or ver.bitemporal_contested
+                or ver.possessive_role_ungrounded
+                or (ver.coord_operand_ungrounded and not is_choice_or_q)
                 or (lm_req_type in ("numeric", "percentage") and (not is_computed) and (not ver.answer_type_compatible))
                 or ver.antonym_contradiction
                 or (not ver.polarity_consistent)

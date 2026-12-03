@@ -117,10 +117,48 @@ _QUESTION_META_WORDS: frozenset[str] = frozenset(
         "tell", "remind", "mention", "mentioned", "previous", "conversation",
         "talked", "said", "asked", "looking", "back", "follow", "wondering",
         "currently", "initially", "originally", "previously", "recently", "latest",
+        "first", "last", "earlier", "later", "past", "recent", "next", "ago",
         "total", "altogether", "combined", "difference", "between", "passed", "since",
         "suggest", "suggestions", "recommend", "recommendations", "tips", "ideas",
+        "excluding", "besides", "except", "simultaneously",
     }
 )
+
+_MONTH_NUM_TO_NAMES: dict[int, tuple[str, ...]] = {
+    1: ("january", "jan"), 2: ("february", "feb"), 3: ("march", "mar"),
+    4: ("april", "apr"), 5: ("may",), 6: ("june", "jun"),
+    7: ("july", "jul"), 8: ("august", "aug"), 9: ("september", "sep", "sept"),
+    10: ("october", "oct"), 11: ("november", "nov"), 12: ("december", "dec"),
+}
+_MONTH_NAME_TO_NUM: dict[str, int] = {
+    name: mnum for mnum, names in _MONTH_NUM_TO_NAMES.items() for name in names
+}
+_SMALL_NUM_WORDS: dict[str, int] = {
+    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
+    "seven": 7, "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12,
+    "a": 1, "an": 1, "couple": 2, "few": 3,
+}
+_REL_WINDOW_RE = re.compile(
+    r"\b(?:in\s+the\s+)?(?:past|last)\s+(\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|couple|few|a|an)\s+(days?|weeks?|months?|years?)\b",
+    re.I,
+)
+_EXCLUSION_CLAUSE_RE = re.compile(
+    r"\b(?:excluding|other\s+than|besides|except(?:\s+for)?|not\s+counting)\s+(?:my\s+|the\s+|a\s+|an\s+)?([A-Za-z0-9'\-]+(?:\s+[A-Za-z0-9'\-]+){0,4})",
+    re.I,
+)
+_POSSESSIVE_ROLE_RE = re.compile(r"\b(?:my|his|her)\s+([a-z]{2,18})\b", re.I)
+_LOCAL_PRIVATIVE_RE = re.compile(r"\b(?:without|lacks?|lacking|lacked|neither|never\s+had)\b", re.I)
+
+
+def _timestamp_temporal_tokens(units: Sequence[RawEvidenceUnit]) -> set[str]:
+    """Derive calendar month & year tokens grounded in units' observed timestamps."""
+    toks: set[str] = set()
+    for u in units:
+        dt = parse_timestamp_date(u.observed_timestamp)
+        if dt is not None:
+            toks.add(str(dt.year))
+            toks.update(_MONTH_NUM_TO_NAMES.get(dt.month, ()))
+    return toks
 
 
 _CALENDAR_NON_ENTITIES: frozenset[str] = frozenset(
@@ -240,6 +278,8 @@ class VerificationResult:
     coord_operand_ungrounded: bool = False
     neg_implicative_ungrounded: bool = False
     clause_grounding_cov: float = 1.0
+    possessive_role_ungrounded: bool = False
+    local_privative_conflict: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -260,6 +300,8 @@ class VerificationResult:
             "bitemporal_contested": self.bitemporal_contested,
             "coord_operand_ungrounded": self.coord_operand_ungrounded,
             "neg_implicative_ungrounded": self.neg_implicative_ungrounded,
+            "possessive_role_ungrounded": self.possessive_role_ungrounded,
+            "local_privative_conflict": self.local_privative_conflict,
             "clause_grounding_cov": round(self.clause_grounding_cov, 4),
             "missing_entities": list(self.missing_entities),
             "missing_numbers": list(self.missing_numbers),
@@ -330,6 +372,7 @@ def verify_evidence_grounding(
     is_computed_answer: bool = False,
     bitemporal_graph: BiTemporalGraph | None = None,
     temporal_mode: str = "latest",
+    open_lexicon: Any | None = None,
 ) -> VerificationResult:
     """Independently verify that ``proposed_answer`` and every critical constraint in ``question`` are entailed."""
     if not cited_units:
@@ -344,15 +387,15 @@ def verify_evidence_grounding(
 
     cited_text = " ".join(u.text for u in cited_units)
     cited_low = cited_text.casefold()
-    cited_raw = set(unicode_tokenize(cited_text))
+    cited_raw = set(unicode_tokenize(cited_text)) | _timestamp_temporal_tokens(cited_units)
     cited_stems = {morph_stem(t) for t in cited_raw}
 
     if len(all_units) <= 40:
         all_text = " ".join(u.text for u in all_units) if all_units else cited_text
         all_low = all_text.casefold()
-        all_raw = set(unicode_tokenize(all_text))
+        all_raw = set(unicode_tokenize(all_text)) | _timestamp_temporal_tokens(all_units)
     else:
-        all_raw = set(cited_raw)
+        all_raw = set(cited_raw) | _timestamp_temporal_tokens(all_units)
         for u in all_units:
             all_raw.update(unicode_tokenize(u.text))
         all_low = cited_low
@@ -429,13 +472,17 @@ def verify_evidence_grounding(
     ev_pol, _ = detect_polarity_and_modality(cited_text)
     polarity_consistent = not (q_pol == "NEGATED" and ev_pol == "AFFIRMED")
 
-    # 6. Domain-agnostic negative-implicative, scalar/antonym, and coordinated-operand verification
+    # 6. Domain-agnostic negative-implicative, scalar/antonym, coordinated-operand,
+    #    possessive relational role, and local privative negation verification
     q_raw_toks = set(unicode_tokenize(question))
+    is_counting_excl = bool(re.search(r"\bhow\s+many\b", question, re.I) and _EXCLUSION_CLAUSE_RE.search(question))
     neg_implicative_ungrounded = False
     if "no longer" in question.casefold() and "no longer" not in cited_low:
         neg_implicative_ungrounded = True
     else:
         for qt in q_raw_toks:
+            if is_counting_excl and qt in {"excluding", "except"}:
+                continue
             if qt in _NEG_IMPLICATIVE_WORDS and not token_grounded_in_set(qt, cited_stems, cited_raw, allow_fuzzy=True):
                 neg_implicative_ungrounded = True
                 break
@@ -448,10 +495,16 @@ def verify_evidence_grounding(
         if _temporal_order_q and qt in {"first", "last", "earlier", "later", "before", "after"}:
             continue
         qst = morph_stem(qt)
-        opposites = CONTRAST_MAP.get(qt) or CONTRAST_MAP.get(qst)
+        opposites = set(CONTRAST_MAP.get(qt) or CONTRAST_MAP.get(qst) or ())
+        if open_lexicon is not None:
+            opposites.update(open_lexicon.antonyms(qt))
         if not opposites:
             continue
         if not token_grounded_in_set(qt, cited_stems, cited_raw):
+            if open_lexicon is not None:
+                syns = open_lexicon.synonyms_and_derivations(qt)
+                if syns & (cited_raw | cited_stems):
+                    continue
             if any(opp in cited_raw or opp in cited_stems for opp in opposites):
                 antonym_contradiction = True
                 break
@@ -464,9 +517,40 @@ def verify_evidence_grounding(
             coord_operand_ungrounded = True
             break
 
+    # Possessive relational role check (e.g. "my dad" when cited evidence only mentions "my sister")
+    possessive_role_ungrounded = False
+    if open_lexicon is not None:
+        for m_pr in _POSSESSIVE_ROLE_RE.finditer(question):
+            role = m_pr.group(1).casefold()
+            if role in STOPWORDS or role in _QUESTION_META_WORDS:
+                continue
+            if open_lexicon.is_person_or_kinsman_role(role):
+                syns = set(open_lexicon.synonyms_and_derivations(role)) | {role, morph_stem(role)}
+                if not (syns & (all_raw | all_stems)):
+                    possessive_role_ungrounded = True
+                    break
+
+    # Local privative negation check (e.g. "without a centralized router or server" vs positive question)
+    local_privative_conflict = False
+    if q_pol == "AFFIRMED" and not _LOCAL_PRIVATIVE_RE.search(question):
+        q_non_meta = [t for t in unicode_content_tokens(question) if t not in _QUESTION_META_WORDS]
+        for m_priv in _LOCAL_PRIVATIVE_RE.finditer(cited_low):
+            span_after = cited_low[m_priv.end() : m_priv.end() + 48]
+            after_st = {morph_stem(t) for t in unicode_content_tokens(span_after)}
+            if sum(1 for qt in dict.fromkeys(q_non_meta) if morph_stem(qt) in after_st) >= 2:
+                local_privative_conflict = True
+                break
+
     # 7. Local-IDF + Corpus-IDF weighted focal content grounding
+    # Strip relative time-window modifier words (e.g. "past three months") & exclusion clauses from focal missing checks
+    rel_win_words: set[str] = set()
+    for m_rw in _REL_WINDOW_RE.finditer(question):
+        rel_win_words.update(unicode_tokenize(m_rw.group(0)))
     local_idf = compute_local_idf(all_units) if len(all_units) <= 40 else {}
-    q_content = [t for t in unicode_content_tokens(question) if t not in _QUESTION_META_WORDS]
+    q_content = [
+        t for t in unicode_content_tokens(question)
+        if t not in _QUESTION_META_WORDS and t not in rel_win_words
+    ]
     if q_content:
         total_w = 0.0
         sent_w = 0.0
@@ -578,6 +662,12 @@ def verify_evidence_grounding(
     if coord_operand_ungrounded:
         score -= 0.34
         reasons.append("ungrounded_coordinated_operand")
+    if possessive_role_ungrounded:
+        score -= 0.42
+        reasons.append("ungrounded_possessive_relational_role")
+    if local_privative_conflict:
+        score -= 0.32
+        reasons.append("local_privative_negation_conflict")
     if not span_grounded:
         score -= 0.40
         reasons.append("span_not_grounded_in_raw_utf8_bytes")
@@ -610,6 +700,7 @@ def verify_evidence_grounding(
         or antonym_contradiction
         or (not polarity_consistent)
         or bitemp_contested
+        or possessive_role_ungrounded
         or (bool(missing_nums) and num_cov < 0.5)
         or (bool(missing_ents) and ent_pass_cov < 0.5)
     )
@@ -628,6 +719,8 @@ def verify_evidence_grounding(
         coord_operand_ungrounded=coord_operand_ungrounded,
         neg_implicative_ungrounded=neg_implicative_ungrounded,
         clause_grounding_cov=clause_cov,
+        possessive_role_ungrounded=possessive_role_ungrounded,
+        local_privative_conflict=local_privative_conflict,
     )
 
 
@@ -816,32 +909,68 @@ def execute_temporal_or_numeric_verifier(
 
     if (
         re.search(r"\bhow\s+many\s+(?!days?\b|weeks?\b|months?\b|years?\b|hours?\b|minutes?\b|pages?\b)", ql)
-        and re.search(r"\b(?:have\s+i|did\s+i)\b", ql)
+        and re.search(r"\b(?:have\s+i|did\s+i|am\s+i|do\s+i|were\s+my|are\s+my)\b", ql)
         and not wants_diff
         and not wants_sum
     ):
         user_ranked = [(sc, u) for sc, u in ranked_units if u.speaker_role == "user"]
         if user_ranked:
+            # Parse optional calendar-month, relative time-window, and exclusion filters from question
+            req_month: int | None = None
+            m_mon = re.search(r"\bin\s+(january|february|march|april|may|june|july|august|september|october|november|december)\b", ql)
+            if m_mon:
+                req_month = _MONTH_NAME_TO_NUM.get(m_mon.group(1))
+            max_age_days: int | None = None
+            m_rw = _REL_WINDOW_RE.search(ql)
+            q_dt_cnt = parse_timestamp_date(question_date)
+            if m_rw and q_dt_cnt is not None:
+                n_raw = m_rw.group(1).casefold()
+                n_val = int(n_raw) if n_raw.isdigit() else _SMALL_NUM_WORDS.get(n_raw, 1)
+                unit_w = m_rw.group(2).casefold()
+                mult = 365 if unit_w.startswith("year") else (31 if unit_w.startswith("month") else (7 if unit_w.startswith("week") else 1))
+                max_age_days = n_val * mult + 5
+            excl_stems: set[str] = set()
+            m_ex = _EXCLUSION_CLAUSE_RE.search(question)
+            if m_ex:
+                excl_stems = {morph_stem(t) for t in unicode_content_tokens(m_ex.group(1)) if t not in _QUESTION_META_WORDS}
+
             top_sc, top_u = user_ranked[0]
-            if top_sc >= 0.28 and not unit_satisfies_answer_type(top_u.text, question, "numeric"):
+            has_filter = (req_month is not None) or (max_age_days is not None) or bool(excl_stems)
+            if top_sc >= 0.24 and (has_filter or not unit_satisfies_answer_type(top_u.text, question, "numeric")):
                 seen_src_c: set[str] = set()
                 matched_sessions: list[RawEvidenceUnit] = []
                 for sc, u in user_ranked:
-                    if sc < max(0.24, 0.72 * top_sc):
+                    if sc < max(0.20, 0.62 * top_sc):
                         continue
                     if u.source_id in seen_src_c:
                         continue
+                    if req_month is not None:
+                        ev_dt = resolve_event_date(u.text, u.observed_timestamp) or parse_timestamp_date(u.observed_timestamp)
+                        if ev_dt is None or ev_dt.month != req_month:
+                            continue
+                    if max_age_days is not None and q_dt_cnt is not None:
+                        ev_dt = resolve_event_date(u.text, u.observed_timestamp) or parse_timestamp_date(u.observed_timestamp)
+                        if ev_dt is None:
+                            continue
+                        age = (q_dt_cnt - ev_dt).days
+                        if age < -2 or age > max_age_days:
+                            continue
+                    if excl_stems:
+                        u_st = {morph_stem(t) for t in unicode_content_tokens(u.text)}
+                        if excl_stems <= u_st:
+                            continue
                     seen_src_c.add(u.source_id)
                     matched_sessions.append(u)
-                    if len(matched_sessions) >= 5:
+                    if len(matched_sessions) >= 6:
                         break
-                if len(matched_sessions) >= 2:
+                min_needed = 1 if has_filter else 2
+                if len(matched_sessions) >= min_needed:
                     return {
                         "answer": str(len(matched_sessions)),
-                        "cited_units": tuple(matched_sessions[:4]),
-                        "cited_ids": tuple(dict.fromkeys(u.citation_id for u in matched_sessions[:4])),
+                        "cited_units": tuple(matched_sessions[:5]),
+                        "cited_ids": tuple(dict.fromkeys(u.citation_id for u in matched_sessions[:5])),
                         "operation": f"distinct_session_count({len(matched_sessions)})",
-                        "confidence_boost": 0.08,
+                        "confidence_boost": 0.10,
                     }
     return None
 

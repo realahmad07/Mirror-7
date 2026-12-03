@@ -35,6 +35,11 @@ from research.open_world.contracts import (
     SolverFrozenError,
 )
 from research.open_world.datasets.loader import DEFAULT_CACHE_DIR
+from research.open_world.datasets.open_corpora import (
+    audit_open_corpora_manifest,
+    load_disk_causal_pmi,
+    load_open_wordnet,
+)
 from research.open_world.evaluation.run_s11_0_foundation import (
     PRIMARY_SEED,
     PRODUCTION_VAULT_REL,
@@ -779,6 +784,9 @@ def run_s11_1_experiment(
         bundles = [smoke_map["smoke_causal"], smoke_map["smoke_qa"], smoke_map["smoke_memory"]]
 
     shared_train_raw = _collect_train_only_raw_texts(bundles)
+    open_lexicon = None if offline_smoke else load_open_wordnet(cache_dir)
+    disk_pmi_store = None if offline_smoke else load_disk_causal_pmi(cache_dir)
+    open_corpora_audit = None if offline_smoke else audit_open_corpora_manifest(cache_dir)
 
     reports_dir.mkdir(parents=True, exist_ok=True)
     raw_dir = reports_dir / "raw_runs"
@@ -795,8 +803,13 @@ def run_s11_1_experiment(
 
     for bundle in bundles:
         shared_for_bench = shared_train_raw if bundle.task_kind == "causal_choice" else ()
-        full_factory = lambda sh=shared_for_bench: RawObservationOpenWorldLearner(
-            seed=PRIMARY_SEED, config=AblationConfig(), shared_unlabeled_train_texts=sh
+        pmi_for_bench = disk_pmi_store if bundle.task_kind == "causal_choice" else None
+        full_factory = lambda sh=shared_for_bench, pmi=pmi_for_bench: RawObservationOpenWorldLearner(
+            seed=PRIMARY_SEED,
+            config=AblationConfig(),
+            shared_unlabeled_train_texts=sh,
+            open_lexicon=open_lexicon,
+            disk_pmi_store=pmi,
         )
         full_res = _run_learner_on_bundle(full_factory, bundle, run_cross_shift=True, measure_fit_heap=True)
         if not full_res["cpu_native_flags_verified"]:
@@ -820,8 +833,12 @@ def run_s11_1_experiment(
         # Run ALL 6 required preregistered ablations on the exact same frozen splits!
         ablations_out: dict[str, Any] = {}
         for ab_id, ab_cfg in REQUIRED_ABLATIONS:
-            ab_factory = lambda cfg=ab_cfg, sh=shared_for_bench: RawObservationOpenWorldLearner(
-                seed=PRIMARY_SEED, config=cfg, shared_unlabeled_train_texts=sh
+            ab_factory = lambda cfg=ab_cfg, sh=shared_for_bench, pmi=pmi_for_bench: RawObservationOpenWorldLearner(
+                seed=PRIMARY_SEED,
+                config=cfg,
+                shared_unlabeled_train_texts=sh,
+                open_lexicon=open_lexicon,
+                disk_pmi_store=pmi,
             )
             # Run cross-shift transfer on A3 (causal) and A2 (bitemporal) to measure transfer impact directly
             do_shift = (ab_id == "A3_no_asymmetric_causal_lift" and bundle.task_kind == "causal_choice") or (
@@ -896,6 +913,7 @@ def run_s11_1_experiment(
         },
         "isolation_audit": isolation_audit,
         "schema_audit": schema_audit,
+        "open_corpora_audit": open_corpora_audit,
         "unseen_combination_probes": unseen_probes,
         "benchmarks": benchmark_results,
         "gate_evaluation": gate_eval,

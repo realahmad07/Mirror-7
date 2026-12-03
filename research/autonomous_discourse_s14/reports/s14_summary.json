@@ -1,0 +1,113 @@
+{
+  "all_gates_passed": true,
+  "bitemporal_revision_audit": {
+    "contradiction_tracked": true,
+    "exact_rollback_verified": true,
+    "rev_contradictions_logged": 2,
+    "rollback_details": {
+      "claims_reactivated": 0,
+      "claims_removed": 4,
+      "target_step": 228
+    }
+  },
+  "ctw_byte_lm": {
+    "bpb_improvement": 0.715,
+    "fit_stats": {
+      "contexts_by_depth": [
+        1,
+        126,
+        1177,
+        7441,
+        23246,
+        24000
+      ],
+      "total_bytes_trained": 160000,
+      "total_contexts": 55991
+    },
+    "heldout_ctw_bits_per_byte": 2.648,
+    "heldout_order2_ngram_bits_per_byte": 3.363
+  },
+  "discourse_evaluation": {
+    "answerable_grounded_count": 10,
+    "answerable_queries": 10,
+    "multi_sentence_responses": 10,
+    "sample_discourse": {
+      "cited_claim_ids": [
+        "clm_000232",
+        "clm_000231",
+        "clm_000230",
+        "clm_000229"
+      ],
+      "ctw_bits_per_byte": 3.6053,
+      "discourse_text": "The latest verified state of Alpha Observatory is retired [clm_000232]. Evidence records that Alpha Observatory is situated in Bern [clm_000231]. Bi-temporal revision audit: Alpha Observatory (status_of) changed from operational [clm_000230] to retired [clm_000232] at step 232. Bi-temporal revision audit: Alpha Observatory (located_in) changed from Geneva [clm_000229] to Bern [clm_000231] at step 231.",
+      "query": "Summarize verified knowledge about Alpha Observatory.",
+      "truth_lock_passed": true
+    },
+    "total_hallucinated_claims": 0,
+    "truth_lock_pass_rate": 1.0,
+    "unanswerable_abstained_count": 5,
+    "unanswerable_queries": 5
+  },
+  "elapsed_wall_s": 20.762,
+  "gates": {
+    "answerable_citation_coverage_ge_90pct": true,
+    "bitemporal_contradiction_tracking": true,
+    "claims_extracted_from_raw_text": true,
+    "ctw_beats_order2_ngram_bpb": true,
+    "curiosity_gaps_discovered": true,
+    "exact_non_destructive_rollback": true,
+    "isolation_zero_llm_gpu_api": true,
+    "streaming_ram_under_256mb": true,
+    "unseen_query_abstention_100pct": true,
+    "zero_hallucinated_claims": true
+  },
+  "ingestion": {
+    "claims_added": 226,
+    "claims_reinforced": 2,
+    "contradictions_logged": 0,
+    "current_step": 228,
+    "docs_processed": 291,
+    "sentences_seen": 24000,
+    "sqlite_size_bytes": 4096,
+    "triples_extracted": 228
+  },
+  "mode": "real_open_corpora_streaming",
+  "peak_tracemalloc_mb": 22.272,
+  "protocol_version": "s14-autonomous-streaming-discourse-v1",
+  "stage": "S14",
+  "store_stats": {
+    "active_claims": 228,
+    "contradictions_logged": 2,
+    "sqlite_size_bytes": 4096,
+    "superseded_claims": 2,
+    "total_claims": 230
+  },
+  "top_curiosity_gaps": [
+    {
+      "curiosity_score": 0.2092,
+      "entity": "Little Rock 's first public library",
+      "inbound_mentions": 1
+    },
+    {
+      "curiosity_score": 0.2092,
+      "entity": "CO of No",
+      "inbound_mentions": 1
+    },
+    {
+      "curiosity_score": 0.2092,
+      "entity": "New Westminster",
+      "inbound_mentions": 1
+    },
+    {
+      "curiosity_score": 0.2092,
+      "entity": "Brooklyn",
+      "inbound_mentions": 1
+    },
+    {
+      "curiosity_score": 0.2092,
+      "entity": "Plymouth",
+      "inbound_mentions": 1
+    }
+  ],
+  "verdict": "S14_AUTONOMOUS_STREAMING_AND_TRUTH_LOCKED_DISCOURSE_PASSED__OPEN_CONVERSATIONAL_LLM_PARITY_NOT_CLAIMED"
+}
