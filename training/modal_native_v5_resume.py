@@ -103,6 +103,28 @@ def train_native_v5_resume() -> dict:
     if not OUTPUT.is_file():
         raise RuntimeError("Training process returned without producing the output checkpoint.")
 
+    # The current V5 CLI omits dataset lineage from its saved metadata. Restore it
+    # explicitly so the continuation remains auditable and safely resumable.
+    output_payload = torch.load(OUTPUT, map_location="cpu", weights_only=False)
+    output_metadata = dict(output_payload.get("metadata", {}))
+    output_metadata["dataset_fingerprint"] = data_summary["fingerprint"]
+    output_metadata["dataset_summary"] = data_summary
+    output_metadata["continued_from"] = CHECKPOINT.name
+    output_metadata["continuation_epochs"] = 1
+    output_payload["metadata"] = output_metadata
+    torch.save(output_payload, OUTPUT)
+
+    # Verify the newly written checkpoint before committing the Volume snapshot.
+    continued_model, continued_payload = load_checkpoint(str(OUTPUT), device="cpu")
+    continued_params = sum(p.numel() for p in continued_model.parameters())
+    if continued_params != actual_params:
+        raise RuntimeError(
+            f"Output parameter-count mismatch: expected {actual_params:,}, "
+            f"got {continued_params:,}. Volume will not be committed."
+        )
+    if continued_payload.get("metadata", {}).get("dataset_fingerprint") != data_summary["fingerprint"]:
+        raise RuntimeError("Output checkpoint lost dataset lineage; Volume will not be committed.")
+
     result = {
         "status": "completed",
         "training_started": True,
@@ -111,7 +133,7 @@ def train_native_v5_resume() -> dict:
         "dataset_summary": data_summary,
         "checkpoint_input": str(CHECKPOINT),
         "checkpoint_output": str(OUTPUT),
-        "parameters": actual_params,
+        "parameters": actual_params,\n        "output_parameters": continued_params,
         "starting_epoch_count": len(loaded.get("history", [])),
         "new_epochs": 1,
         "learning_rate": 5e-5,
