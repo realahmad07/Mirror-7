@@ -1,12 +1,11 @@
-"""Budget-bounded Modal runner for Mirror 7 Native Conversation V5.
+"""Remote GitHub Actions -> Modal runner for Mirror 7 V5 fine-tuning.
 
-This runner deliberately defaults to an audit. It never starts GPU training unless
---mode train is explicitly supplied. Upload checkpoint and JSONL dataset to the
-named Modal Volume before running it.
+GitHub Actions checks out this repository and deploys this file to Modal.
+No Mirror repository clone or checkout is needed on the user's Windows machine.
+The default mode validates the dataset and checkpoint presence without GPU use.
 """
 from __future__ import annotations
 
-import argparse
 import json
 import os
 import subprocess
@@ -40,23 +39,13 @@ def _safe_volume_path(relative_path: str) -> Path:
     return path
 
 
-@app.function(image=image, volumes={str(MOUNT): volume}, timeout=600, cpu=2)
+@app.function(image=image, volumes={str(MOUNT): volume}, timeout=900, cpu=2)
 def audit_remote(checkpoint_rel: str, dataset_rel: str) -> dict:
-    import torch
     from training.dataset import load_jsonl, summarize, validate_split_isolation
 
-    checkpoint = _safe_volume_path(checkpoint_rel)
     dataset = _safe_volume_path(dataset_rel)
-    if not checkpoint.is_file():
-        raise FileNotFoundError(f"Checkpoint missing in Modal Volume: {checkpoint}")
     if not dataset.is_file():
-        raise FileNotFoundError(f"Dataset missing in Modal Volume: {dataset}")
-
-    payload = torch.load(checkpoint, map_location="cpu", weights_only=False)
-    state = payload.get("state_dict")
-    if not isinstance(state, dict) or not state:
-        raise ValueError("Checkpoint has no usable state_dict; refusing to train.")
-    parameters = sum(int(t.numel()) for t in state.values() if hasattr(t, "numel"))
+        raise FileNotFoundError(f"Dataset missing from Modal Volume: {dataset}")
 
     examples = load_jsonl(dataset)
     validate_split_isolation(examples)
@@ -65,16 +54,27 @@ def audit_remote(checkpoint_rel: str, dataset_rel: str) -> dict:
     if not splits.get("train") or not splits.get("validation"):
         raise ValueError(f"Dataset needs train and validation splits; found {splits}")
 
+    checkpoint = _safe_volume_path(checkpoint_rel)
     result = {
-        "status": "AUDIT_PASS",
+        "status": "DATASET_READY_CHECKPOINT_MISSING" if not checkpoint.is_file() else "DATASET_READY_CHECKPOINT_PRESENT",
         "checkpoint": str(checkpoint),
-        "checkpoint_format": payload.get("format"),
-        "parameters_from_state_dict": parameters,
-        "checkpoint_metadata": payload.get("metadata", {}),
+        "checkpoint_present": checkpoint.is_file(),
         "dataset": str(dataset),
         "dataset_summary": summary,
         "gpu_training_started": False,
     }
+    if checkpoint.is_file():
+        import torch
+        payload = torch.load(checkpoint, map_location="cpu", weights_only=False)
+        state = payload.get("state_dict") if isinstance(payload, dict) else None
+        if not isinstance(state, dict) or not state:
+            raise ValueError("Checkpoint has no usable state_dict; refusing to train.")
+        result["parameters_from_state_dict"] = sum(
+            int(t.numel()) for t in state.values() if hasattr(t, "numel")
+        )
+        result["checkpoint_format"] = payload.get("format")
+        result["checkpoint_metadata"] = payload.get("metadata", {})
+
     print(json.dumps(result, indent=2, default=str))
     return result
 
@@ -134,19 +134,12 @@ def train_remote(
     print("GPU:", torch.cuda.get_device_name(0))
     print("VRAM_GB:", round(torch.cuda.get_device_properties(0).total_memory / 2**30, 2))
     print("COMMAND:", " ".join(command))
-    try:
-        completed = subprocess.run(
-            command,
-            cwd=PROJECT,
-            env=env,
-            check=False,
-            timeout=max_runtime_minutes * 60,
-        )
-        if completed.returncode != 0:
-            raise RuntimeError(f"Training exited with code {completed.returncode}")
-    finally:
-        # Persist the latest resumable/best checkpoint even if the process exits badly.
-        volume.commit()
+    completed = subprocess.run(
+        command, cwd=PROJECT, env=env, check=False, timeout=max_runtime_minutes * 60
+    )
+    volume.commit()
+    if completed.returncode != 0:
+        raise RuntimeError(f"Training exited with code {completed.returncode}")
 
     result = {
         "status": "TRAINING_COMPLETED",
@@ -171,7 +164,7 @@ def main(
     max_runtime_minutes: int = 20,
 ):
     if mode == "audit":
-        print("Running CPU audit only. No GPU will be allocated.")
+        print("Running remote dataset/checkpoint audit. No GPU will be allocated.")
         result = audit_remote.remote(checkpoint, dataset)
     elif mode == "train":
         print("Starting explicitly requested, time-bounded T4 training pilot.")
