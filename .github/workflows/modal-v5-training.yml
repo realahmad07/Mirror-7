@@ -1,0 +1,52 @@
+name: Mirror V5 Modal Training
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "audit is free of GPU allocation; train allocates a T4"
+        required: true
+        type: choice
+        options:
+          - audit
+          - train
+        default: audit
+      epochs:
+        description: "Training epochs (1–2)"
+        required: true
+        default: "1"
+      max_runtime_minutes:
+        description: "Hard training subprocess limit (1–40 minutes)"
+        required: true
+        default: "20"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirror-v5-modal-training
+  cancel-in-progress: false
+
+jobs:
+  run-modal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    env:
+      MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+      MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+    steps:
+      - name: Check out latest repository code
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Modal CLI
+        run: python -m pip install --upgrade modal
+      - name: Verify Modal credentials
+        run: python -m modal profile current
+      - name: Run remote audit or training
+        run: |
+          python -m modal run training/modal_train.py --mode "${{ inputs.mode }}" --epochs "${{ inputs.epochs }}" --max-runtime-minutes "${{ inputs.max_runtime_minutes }}"
