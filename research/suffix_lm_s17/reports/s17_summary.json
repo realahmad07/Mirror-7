@@ -1,0 +1,528 @@
+{
+  "all_gates_passed": false,
+  "calibration_val_only": {
+    "kn5_val_bpb": 2.223475,
+    "kn5_val_calibrated_discount": 0.85,
+    "s17_calibration": {
+      "calibrated": true,
+      "calibration_seconds": 59.91,
+      "deep_discount_branch": 0.75,
+      "deep_discount_det": 0.5,
+      "deep_theta": 0.25,
+      "depth_slope": 1.0,
+      "hybrid_byte_weight": 0.5,
+      "ig_min_count": 2,
+      "max_byte_depth": 64,
+      "max_token_depth": 32,
+      "tok_deep_slope": 0.5,
+      "tok_deep_th": 1.0,
+      "tok_discount": 0.75,
+      "uk_scale": 1.5,
+      "val_bytes_used": 30000,
+      "val_calibrated_bpb": 1.861608,
+      "w_ctw": 0.05,
+      "w_infinigram": 0.1,
+      "w_sa_bma": 0.85
+    }
+  },
+  "corpora_manifest": [
+    {
+      "cache_rel_path": ".external_eval_cache/s11_open_world/open_corpora/wikitext2_train.txt",
+      "filename": "wikitext2_train.txt",
+      "license": "CC-BY-SA-3.0",
+      "present": true,
+      "resource_id": "wikitext2_train",
+      "sha256": "9e9fa1ad55b1c2c95b08e37dd8e653f638fac2c6de904b79e813611eefbc985f",
+      "sha_verified": true,
+      "size_bytes": 10797148
+    },
+    {
+      "cache_rel_path": ".external_eval_cache/s11_open_world/open_corpora/nltk_gutenberg.zip",
+      "filename": "nltk_gutenberg.zip",
+      "license": "Public Domain",
+      "present": true,
+      "resource_id": "nltk_gutenberg",
+      "sha256": "2d3c3ab548c653944310f37f536443ec85d0a0ad855fcae217a0c9efdce2d611",
+      "sha_verified": true,
+      "size_bytes": 4251829
+    },
+    {
+      "cache_rel_path": ".external_eval_cache/s11_open_world/open_corpora/nltk_webtext.zip",
+      "filename": "nltk_webtext.zip",
+      "license": "Open / NLTK Data",
+      "present": true,
+      "resource_id": "nltk_webtext",
+      "sha256": "9e32dbae4879464b8f420a0dc721855bb26167b720d7695588d2ca2aeadf501a",
+      "sha_verified": true,
+      "size_bytes": 646297
+    },
+    {
+      "cache_rel_path": ".external_eval_cache/s11_open_world/open_corpora/nltk_movie_reviews.zip",
+      "filename": "nltk_movie_reviews.zip",
+      "license": "Open / Pang & Lee (2004)",
+      "present": true,
+      "resource_id": "nltk_movie_reviews",
+      "sha256": "a41211ae685019137410268134db6a1a14428c89b671eb83056151a878539008",
+      "sha_verified": true,
+      "size_bytes": 4004848
+    },
+    {
+      "cache_rel_path": ".external_eval_cache/s11_open_world/open_corpora/writingprompts_mit_4000.jsonl.gz",
+      "filename": "writingprompts_mit_4000.jsonl.gz",
+      "license": "MIT",
+      "present": true,
+      "resource_id": "writingprompts_mit_4000",
+      "sha256": "91735a66574af42358a892961832e3167d97fe35f1310ffd6098ad5ccddd1a96",
+      "sha_verified": true,
+      "size_bytes": 4479994
+    },
+    {
+      "cache_rel_path": ".external_eval_cache/s11_open_world/open_corpora/oewn2024_lex.sqlite",
+      "filename": "oewn2024_lex.sqlite",
+      "license": "CC-BY-4.0",
+      "present": true,
+      "resource_id": "oewn_2024_texts",
+      "sha256": "5b143784b48b37e5d6097690dbecbbc100a9115372595fb9dd10953281acc307",
+      "sha_verified": true,
+      "size_bytes": 42643456
+    },
+    {
+      "cache_rel_path": ".external_eval_cache/s17_suffix_lm/raw/nltk_brown.zip",
+      "filename": "nltk_brown.zip",
+      "license": "Open / NLTK Data",
+      "present": true,
+      "resource_id": "nltk_brown",
+      "sha256": "9b275f9b3b95d7bd66ccfb7cd259f445a13bbe5d1f4107aba09fd3e8364bafa6",
+      "sha_verified": true,
+      "size_bytes": 3314357
+    },
+    {
+      "cache_rel_path": ".external_eval_cache/s17_suffix_lm/raw/nltk_reuters.zip",
+      "filename": "nltk_reuters.zip",
+      "license": "Open / NLTK Data",
+      "present": true,
+      "resource_id": "nltk_reuters",
+      "sha256": "9a59a43823f02a6e2777075c989a3dc454e4b6f68e0332ee3c0e8264075b62f5",
+      "sha_verified": true,
+      "size_bytes": 6378691
+    },
+    {
+      "cache_rel_path": ".external_eval_cache/s17_suffix_lm/raw/enwik8.zip",
+      "filename": "enwik8.zip",
+      "license": "CC-BY-SA-3.0 / GFDL (English Wikipedia)",
+      "present": true,
+      "resource_id": "enwik8_wiki_prose",
+      "sha256": "547994d9980ebed1288380d652999f38a14fe291a6247c157c3d33d4932534bc",
+      "sha_verified": true,
+      "size_bytes": 36445475
+    }
+  ],
+  "elapsed_wall_s": 321.382,
+  "evaluation": {
+    "by_source_bpb": {
+      "enwik8_wiki_prose": {
+        "ctw_only_bpb": 2.0149,
+        "eval_bytes": 13444,
+        "interpolated_kn5_bpb": 2.2296,
+        "ppm_c_order5_bpb": 2.0396,
+        "s17_full_bpb": 1.8303
+      },
+      "nltk_brown": {
+        "ctw_only_bpb": 1.8455,
+        "eval_bytes": 14400,
+        "interpolated_kn5_bpb": 2.0522,
+        "ppm_c_order5_bpb": 1.9094,
+        "s17_full_bpb": 1.7409
+      },
+      "nltk_gutenberg": {
+        "ctw_only_bpb": 2.4573,
+        "eval_bytes": 4800,
+        "interpolated_kn5_bpb": 2.5264,
+        "ppm_c_order5_bpb": 2.4372,
+        "s17_full_bpb": 2.3216
+      },
+      "nltk_movie_reviews": {
+        "ctw_only_bpb": 1.9071,
+        "eval_bytes": 14400,
+        "interpolated_kn5_bpb": 2.1769,
+        "ppm_c_order5_bpb": 1.9986,
+        "s17_full_bpb": 1.6571
+      },
+      "nltk_reuters": {
+        "ctw_only_bpb": 1.588,
+        "eval_bytes": 7470,
+        "interpolated_kn5_bpb": 1.9188,
+        "ppm_c_order5_bpb": 1.7348,
+        "s17_full_bpb": 1.3467
+      },
+      "nltk_webtext": {
+        "ctw_only_bpb": 1.9683,
+        "eval_bytes": 1200,
+        "interpolated_kn5_bpb": 2.1911,
+        "ppm_c_order5_bpb": 2.0012,
+        "s17_full_bpb": 1.8243
+      },
+      "oewn_2024_texts": {
+        "ctw_only_bpb": 2.0248,
+        "eval_bytes": 14400,
+        "interpolated_kn5_bpb": 2.2451,
+        "ppm_c_order5_bpb": 2.0875,
+        "s17_full_bpb": 1.8788
+      },
+      "wikitext2_train": {
+        "ctw_only_bpb": 2.0341,
+        "eval_bytes": 14400,
+        "interpolated_kn5_bpb": 2.2139,
+        "ppm_c_order5_bpb": 2.0712,
+        "s17_full_bpb": 1.867
+      },
+      "writingprompts_mit_4000": {
+        "ctw_only_bpb": 1.974,
+        "eval_bytes": 13962,
+        "interpolated_kn5_bpb": 2.1295,
+        "ppm_c_order5_bpb": 2.0078,
+        "s17_full_bpb": 1.8316
+      }
+    },
+    "byte_eval_seconds": 206.055,
+    "byte_models": {
+      "ctw_only_ablation": {
+        "bits_per_byte": {
+          "ci95_high": 2.021355,
+          "ci95_low": 1.913562,
+          "mean": 1.961436,
+          "n_items": 90,
+          "n_resamples": 1000
+        },
+        "next_byte_top1_acc": {
+          "ci95_high": 0.603947,
+          "ci95_low": 0.577023,
+          "mean": 0.590383,
+          "n_items": 90,
+          "n_resamples": 1000
+        }
+      },
+      "infinigram_only_ablation": {
+        "bits_per_byte": {
+          "ci95_high": 1.954909,
+          "ci95_low": 1.832003,
+          "mean": 1.890068,
+          "n_items": 90,
+          "n_resamples": 1000
+        }
+      },
+      "interpolated_kn5_byte": {
+        "bits_per_byte": {
+          "ci95_high": 2.21524,
+          "ci95_low": 2.134926,
+          "mean": 2.172151,
+          "n_items": 90,
+          "n_resamples": 1000
+        },
+        "next_byte_top1_acc": {
+          "ci95_high": 0.54952,
+          "ci95_low": 0.522077,
+          "mean": 0.535727,
+          "n_items": 90,
+          "n_resamples": 1000
+        }
+      },
+      "no_ctw_ablation": {
+        "bits_per_byte": {
+          "ci95_high": 1.852889,
+          "ci95_low": 1.736899,
+          "mean": 1.791396,
+          "n_items": 90,
+          "n_resamples": 1000
+        }
+      },
+      "no_infinigram_ablation": {
+        "bits_per_byte": {
+          "ci95_high": 1.852547,
+          "ci95_low": 1.738321,
+          "mean": 1.791881,
+          "n_items": 90,
+          "n_resamples": 1000
+        }
+      },
+      "ppm_c_order5_byte": {
+        "bits_per_byte": {
+          "ci95_high": 2.065399,
+          "ci95_low": 1.977916,
+          "mean": 2.017463,
+          "n_items": 90,
+          "n_resamples": 1000
+        },
+        "next_byte_top1_acc": {
+          "ci95_high": 0.586158,
+          "ci95_low": 0.558739,
+          "mean": 0.572611,
+          "n_items": 90,
+          "n_resamples": 1000
+        }
+      },
+      "s17_infinigram_ctw_mixture": {
+        "bits_per_byte": {
+          "ci95_high": 1.852629,
+          "ci95_low": 1.737954,
+          "mean": 1.791733,
+          "n_items": 90,
+          "n_resamples": 1000
+        },
+        "next_byte_top1_acc": {
+          "ci95_high": 0.648707,
+          "ci95_low": 0.617802,
+          "mean": 0.63311,
+          "n_items": 90,
+          "n_resamples": 1000
+        }
+      },
+      "sa_bma_only_ablation": {
+        "bits_per_byte": {
+          "ci95_high": 1.852254,
+          "ci95_low": 1.737008,
+          "mean": 1.791128,
+          "n_items": 90,
+          "n_resamples": 1000
+        }
+      },
+      "uniform_byte_floor": {
+        "bits_per_byte": {
+          "ci95_high": 8.0,
+          "ci95_low": 8.0,
+          "mean": 8.0,
+          "n_items": 90,
+          "n_resamples": 1000
+        }
+      }
+    },
+    "eval_bytes": 98476,
+    "eval_docs": 90,
+    "max_longest_suffix_match_bytes": 24,
+    "mean_longest_suffix_match_bytes": 11.085,
+    "next_byte_acc_positions": 8215,
+    "paired_bpb_deltas": {
+      "s17_minus_ctw_only": {
+        "ci95_high": -0.150165,
+        "ci95_low": -0.192797,
+        "mean": -0.169703,
+        "n_items": 90,
+        "n_resamples": 1000
+      },
+      "s17_minus_kn5": {
+        "ci95_high": -0.349618,
+        "ci95_low": -0.417324,
+        "mean": -0.380418,
+        "n_items": 90,
+        "n_resamples": 1000
+      },
+      "s17_minus_ppm_c_order5": {
+        "ci95_high": -0.199007,
+        "ci95_low": -0.25484,
+        "mean": -0.225729,
+        "n_items": 90,
+        "n_resamples": 1000
+      }
+    },
+    "word_level": {
+      "eval_acc_positions": 2216,
+      "eval_tokens": 8999,
+      "interpolated_kn5_word": {
+        "mean_nll_nats": {
+          "ci95_high": 6.688135,
+          "ci95_low": 5.844232,
+          "mean": 6.262444,
+          "n_items": 41,
+          "n_resamples": 1000
+        },
+        "next_word_top1_acc": {
+          "ci95_high": 0.274241,
+          "ci95_low": 0.192889,
+          "mean": 0.230144,
+          "n_items": 41,
+          "n_resamples": 1000
+        },
+        "next_word_top5_acc": {
+          "ci95_high": 0.446494,
+          "ci95_low": 0.361413,
+          "mean": 0.401173,
+          "n_items": 41,
+          "n_resamples": 1000
+        },
+        "perplexity": 524.499
+      },
+      "s17_word_infinigram": {
+        "mean_nll_nats": {
+          "ci95_high": 6.657471,
+          "ci95_low": 5.810695,
+          "mean": 6.262875,
+          "n_items": 41,
+          "n_resamples": 1000
+        },
+        "next_word_top1_acc": {
+          "ci95_high": 0.276953,
+          "ci95_low": 0.19196,
+          "mean": 0.229242,
+          "n_items": 41,
+          "n_resamples": 1000
+        },
+        "next_word_top5_acc": {
+          "ci95_high": 0.448161,
+          "ci95_low": 0.362467,
+          "mean": 0.401173,
+          "n_items": 41,
+          "n_resamples": 1000
+        },
+        "perplexity": 524.725
+      },
+      "word_eval_seconds": 14.572
+    }
+  },
+  "gates": {
+    "corpora_sha256_and_disjoint_splits_verified": true,
+    "corpus_scale_exceeds_160kb_ceiling": true,
+    "exact_probability_normalization_verified": true,
+    "heldout_bpb_le_2_2": true,
+    "heldout_next_byte_token_acc_ge_40pct": true,
+    "isolation_zero_llm_gpu_api_py311": true,
+    "mmap_load_heap_under_64mb": true,
+    "peak_tracemalloc_under_256mb": true,
+    "query_p95_latency_le_20ms": true,
+    "strictly_beats_kn5_bpb": true,
+    "strictly_beats_ppmc_order5_bpb": true,
+    "word_infinigram_beats_word_kn5": false
+  },
+  "gates_passed_count": 11,
+  "gates_total_count": 12,
+  "index_dir_rel": ".external_eval_cache/s17_suffix_lm/index_v1",
+  "index_rebuilt_this_run": false,
+  "index_stats": {
+    "byte_sa_build_seconds": 495.381,
+    "ctw_nodes_total": 267542,
+    "heavy_ctw_build_seconds": 452.759,
+    "index_disk_bytes": 532594678,
+    "index_disk_mb": 507.922,
+    "scale_factor_vs_s14_160kb": 463.67,
+    "token_sa_build_seconds": 193.471,
+    "total_build_seconds": 1154.474,
+    "train_bytes": 74187686,
+    "train_docs": 19098,
+    "train_tokens": 14881976,
+    "word_vocab_size": 101622
+  },
+  "isolation_audit": {
+    "binary_files_in_pkg": [],
+    "passed": true,
+    "scanned_py_files": 10,
+    "violations": []
+  },
+  "latency_benchmark": {
+    "n_queries": 100,
+    "next_token_logp": {
+      "count": 100.0,
+      "max_ms": 0.345,
+      "mean_ms": 0.061,
+      "p50_ms": 0.047,
+      "p95_ms": 0.134,
+      "p99_ms": 0.159
+    },
+    "score_conditional_logp_byte": {
+      "count": 100.0,
+      "max_ms": 36.799,
+      "mean_ms": 11.767,
+      "p50_ms": 9.844,
+      "p95_ms": 24.954,
+      "p99_ms": 35.339
+    },
+    "score_conditional_logp_default": {
+      "count": 100.0,
+      "max_ms": 2.677,
+      "mean_ms": 0.754,
+      "p50_ms": 0.634,
+      "p95_ms": 1.662,
+      "p99_ms": 2.124
+    },
+    "score_conditional_logp_hybrid": {
+      "count": 100.0,
+      "max_ms": 24.754,
+      "mean_ms": 8.272,
+      "p50_ms": 6.994,
+      "p95_ms": 16.983,
+      "p99_ms": 23.613
+    },
+    "score_conditional_logp_token": {
+      "count": 100.0,
+      "max_ms": 2.677,
+      "mean_ms": 0.754,
+      "p50_ms": 0.634,
+      "p95_ms": 1.662,
+      "p99_ms": 2.124
+    }
+  },
+  "memory_profile": {
+    "build_private_commit_mb": 39.789,
+    "eval_end_tracemalloc_mb": 17.875,
+    "eval_peak_tracemalloc_mb": 17.892,
+    "eval_private_commit_mb": 152.645,
+    "mmap_load_ms": 1335.308,
+    "mmap_load_tracemalloc_mb": 14.904,
+    "process_peak_private_commit_mb": 152.645
+  },
+  "mode": "real_open_corpora_mmap",
+  "normalization_audit": {
+    "checked_models": [
+      "s17_full",
+      "s17_sa_bma_only",
+      "s17_infinigram_only",
+      "s17_ctw_only",
+      "ppm_c_order5",
+      "interpolated_kn5"
+    ],
+    "checked_positions": 21,
+    "max_consistency_error": 0.0,
+    "max_sum_prob_error": 0.0,
+    "verified": true
+  },
+  "protocol_version": "s17-suffix-array-infinigram-ctw-v1",
+  "sample_conditional_plausibility": {
+    "implausible_cond_logp": -104.1805,
+    "implausible_continuation": "quadratic molybdenum bracketed seventeen perpendicular umbrellas.",
+    "plausible_cond_logp": -58.3897,
+    "plausible_continuation": "so the children played outside in the warm afternoon.",
+    "plausible_ranked_higher": true,
+    "premise": "The sun was shining brightly in the clear sky,"
+  },
+  "source_train_bytes": {
+    "enwik8_wiki_prose": 18010377,
+    "nltk_brown": 5426105,
+    "nltk_gutenberg": 5905894,
+    "nltk_movie_reviews": 7032125,
+    "nltk_reuters": 7886035,
+    "nltk_webtext": 1604245,
+    "oewn_2024_texts": 8283811,
+    "wikitext2_train": 9794876,
+    "writingprompts_mit_4000": 10206024
+  },
+  "source_train_docs": {
+    "enwik8_wiki_prose": 2478,
+    "nltk_brown": 441,
+    "nltk_gutenberg": 13,
+    "nltk_movie_reviews": 1813,
+    "nltk_reuters": 9397,
+    "nltk_webtext": 57,
+    "oewn_2024_texts": 750,
+    "wikitext2_train": 551,
+    "writingprompts_mit_4000": 3598
+  },
+  "split_disjointness": {
+    "heldout_doc_count": 1007,
+    "strictly_disjoint_docs": true,
+    "train_doc_count": 19092,
+    "train_heldout_doc_overlap": 0,
+    "train_val_doc_overlap": 0,
+    "val_doc_count": 1102,
+    "val_heldout_doc_overlap": 0
+  },
+  "stage": "S17",
+  "verdict": "S17_PREREGISTERED_GATES_PARTIAL_OR_FAILED"
+}

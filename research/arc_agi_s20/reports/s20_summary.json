@@ -1,0 +1,365 @@
+{
+  "all_gates_passed": false,
+  "dataset_provenance": {
+    "archive_sha256": "41d34778e944fe3a6e8192a6b3777d0c78818839b4fb6db98526f129781b2c58",
+    "checksums_verified": true,
+    "evaluation_count": 400,
+    "evaluation_manifest_sha256": "56b4cda413975206b9ef63feedf8727ab5d39031076b6e3aa548c2ddf9486e9f",
+    "license_name": "Apache-2.0",
+    "license_verified": true,
+    "source_url": "https://github.com/fchollet/ARC-AGI",
+    "training_count": 400,
+    "training_manifest_sha256": "9f8b926460cc4b0e44f9811fdd5a76604e39c5c7e20bef16d0aa0253ab7678f1"
+  },
+  "elapsed_wall_s": 2027.426,
+  "evaluation_variants": {
+    "flat_dsl_baseline": {
+      "elapsed_s": 96.302,
+      "mean_eclasses_merged": 0.0,
+      "mean_evals": 123.56,
+      "mean_ms_per_task": 240.75,
+      "pair_accuracy_at_1": 0.0225,
+      "pair_accuracy_at_2": 0.0225,
+      "pass_at_1_ci95": [
+        0.01,
+        0.0375
+      ],
+      "pass_at_1_rate": 0.0225,
+      "pass_at_1_solved": 9,
+      "pass_at_2_ci95": [
+        0.01,
+        0.0375
+      ],
+      "pass_at_2_rate": 0.0225,
+      "pass_at_2_solved": 9,
+      "solved_sample_ids": [
+        "195ba7dc",
+        "5b6cbef5",
+        "5ffb2104",
+        "60c09cac",
+        "68b67ca3",
+        "9a4bb226",
+        "9ddd00f0",
+        "ce8d95cc",
+        "e1baa8a4"
+      ],
+      "tasks_solved_with_macro": 0,
+      "tasks_using_macro": 0,
+      "total_tasks": 400,
+      "train_exact_count": 9,
+      "train_exact_generalization_precision": 1.0
+    },
+    "full": {
+      "elapsed_s": 996.203,
+      "mean_eclasses_merged": 130.4,
+      "mean_evals": 437.13,
+      "mean_ms_per_task": 2490.51,
+      "pair_accuracy_at_1": 0.1175,
+      "pair_accuracy_at_2": 0.1175,
+      "pass_at_1_ci95": [
+        0.0875,
+        0.15
+      ],
+      "pass_at_1_rate": 0.1175,
+      "pass_at_1_solved": 47,
+      "pass_at_2_ci95": [
+        0.0875,
+        0.15
+      ],
+      "pass_at_2_rate": 0.1175,
+      "pass_at_2_solved": 47,
+      "solved_sample_ids": [
+        "0692e18c",
+        "0a2355a6",
+        "0c786b71",
+        "0c9aba6e",
+        "12eac192",
+        "195ba7dc",
+        "1a2e2828",
+        "1d0a4b61",
+        "31d5ba1a",
+        "34b99a2b",
+        "37d3e8b2",
+        "48131b3c",
+        "506d28a5",
+        "5b6cbef5",
+        "5d2a5c43",
+        "5ffb2104",
+        "60c09cac",
+        "66f2d22f",
+        "68b67ca3",
+        "6ea4a07e"
+      ],
+      "tasks_solved_with_macro": 0,
+      "tasks_using_macro": 0,
+      "total_tasks": 400,
+      "train_exact_count": 54,
+      "train_exact_generalization_precision": 0.8704
+    },
+    "no_oe_egraph": {
+      "elapsed_s": 268.268,
+      "mean_eclasses_merged": 0.0,
+      "mean_evals": 438.03,
+      "mean_ms_per_task": 670.67,
+      "pair_accuracy_at_1": 0.11,
+      "pair_accuracy_at_2": 0.11,
+      "pass_at_1_ci95": [
+        0.0825,
+        0.1425
+      ],
+      "pass_at_1_rate": 0.11,
+      "pass_at_1_solved": 44,
+      "pass_at_2_ci95": [
+        0.08,
+        0.1425
+      ],
+      "pass_at_2_rate": 0.11,
+      "pass_at_2_solved": 44,
+      "solved_sample_ids": [
+        "0a2355a6",
+        "0c9aba6e",
+        "12eac192",
+        "195ba7dc",
+        "1a2e2828",
+        "1d0a4b61",
+        "31d5ba1a",
+        "34b99a2b",
+        "37d3e8b2",
+        "48131b3c",
+        "506d28a5",
+        "5b6cbef5",
+        "5d2a5c43",
+        "5ffb2104",
+        "60c09cac",
+        "66f2d22f",
+        "68b67ca3",
+        "6ea4a07e",
+        "7039b2d7",
+        "73ccf9c2"
+      ],
+      "tasks_solved_with_macro": 0,
+      "tasks_using_macro": 0,
+      "total_tasks": 400,
+      "train_exact_count": 51,
+      "train_exact_generalization_precision": 0.8627
+    },
+    "no_resonator_ranking": {
+      "elapsed_s": 230.183,
+      "mean_eclasses_merged": 128.17,
+      "mean_evals": 442.99,
+      "mean_ms_per_task": 575.46,
+      "pair_accuracy_at_1": 0.1075,
+      "pair_accuracy_at_2": 0.1075,
+      "pass_at_1_ci95": [
+        0.08,
+        0.14
+      ],
+      "pass_at_1_rate": 0.1075,
+      "pass_at_1_solved": 43,
+      "pass_at_2_ci95": [
+        0.0775,
+        0.14
+      ],
+      "pass_at_2_rate": 0.1075,
+      "pass_at_2_solved": 43,
+      "solved_sample_ids": [
+        "0a2355a6",
+        "0c786b71",
+        "0c9aba6e",
+        "12eac192",
+        "195ba7dc",
+        "1a2e2828",
+        "1d0a4b61",
+        "31d5ba1a",
+        "34b99a2b",
+        "37d3e8b2",
+        "506d28a5",
+        "59341089",
+        "5b6cbef5",
+        "5d2a5c43",
+        "5ffb2104",
+        "60c09cac",
+        "66f2d22f",
+        "68b67ca3",
+        "6ea4a07e",
+        "7039b2d7"
+      ],
+      "tasks_solved_with_macro": 0,
+      "tasks_using_macro": 0,
+      "total_tasks": 400,
+      "train_exact_count": 49,
+      "train_exact_generalization_precision": 0.8776
+    },
+    "no_wake_sleep_library": {
+      "elapsed_s": 268.63,
+      "mean_eclasses_merged": 116.33,
+      "mean_evals": 438.49,
+      "mean_ms_per_task": 671.58,
+      "pair_accuracy_at_1": 0.1175,
+      "pair_accuracy_at_2": 0.1175,
+      "pass_at_1_ci95": [
+        0.0875,
+        0.15
+      ],
+      "pass_at_1_rate": 0.1175,
+      "pass_at_1_solved": 47,
+      "pass_at_2_ci95": [
+        0.0875,
+        0.15
+      ],
+      "pass_at_2_rate": 0.1175,
+      "pass_at_2_solved": 47,
+      "solved_sample_ids": [
+        "0692e18c",
+        "0a2355a6",
+        "0c786b71",
+        "0c9aba6e",
+        "12eac192",
+        "195ba7dc",
+        "1a2e2828",
+        "1d0a4b61",
+        "31d5ba1a",
+        "34b99a2b",
+        "37d3e8b2",
+        "506d28a5",
+        "59341089",
+        "5b6cbef5",
+        "5d2a5c43",
+        "5ffb2104",
+        "60c09cac",
+        "66f2d22f",
+        "68b67ca3",
+        "6ea4a07e"
+      ],
+      "tasks_solved_with_macro": 0,
+      "tasks_using_macro": 0,
+      "total_tasks": 400,
+      "train_exact_count": 54,
+      "train_exact_generalization_precision": 0.8704
+    }
+  },
+  "gates": {
+    "dataset_license_and_sha256_verified": true,
+    "full_beats_flat_baseline": true,
+    "isolation_ast_and_zero_hardcoded_ids": true,
+    "library_frozen_before_eval": true,
+    "peak_ram_under_256mb": true,
+    "preregistered_eval_pass_at_2_ge_15pct": false,
+    "qe_oe_merges_redundant_eclasses": true,
+    "wake_sleep_mdl_compressed": true
+  },
+  "isolation_audit": {
+    "passed": true,
+    "scanned_files": 10,
+    "violations": []
+  },
+  "mode": "real_arc_agi_1_400_train_400_eval_zero_shot",
+  "paired_deltas_pass_at_2": {
+    "full_minus_flat_dsl_baseline": {
+      "ci95": [
+        0.0675,
+        0.125
+      ],
+      "delta": 0.095
+    },
+    "full_minus_no_oe_egraph": {
+      "ci95": [
+        0.0,
+        0.0175
+      ],
+      "delta": 0.0075
+    },
+    "full_minus_no_resonator_ranking": {
+      "ci95": [
+        0.0,
+        0.0225
+      ],
+      "delta": 0.01
+    },
+    "full_minus_no_wake_sleep_library": {
+      "ci95": [
+        -0.0125,
+        0.0125
+      ],
+      "delta": 0.0
+    }
+  },
+  "peak_tracemalloc_mb": 230.892,
+  "preregistered_target_eval_pass_at_2": 0.15,
+  "protocol_version": "s20-arc-agi-quotient-resonant-v1",
+  "stage": "S20",
+  "training_wake_sleep_metrics": {
+    "elapsed_s": 146.918,
+    "mean_eclasses_merged": 115.34,
+    "mean_evals": 361.23,
+    "mean_ms_per_task": 367.29,
+    "pair_accuracy_at_1": 0.305,
+    "pair_accuracy_at_2": 0.3125,
+    "pass_at_1_ci95": [
+      0.2625,
+      0.35
+    ],
+    "pass_at_1_rate": 0.305,
+    "pass_at_1_solved": 122,
+    "pass_at_2_ci95": [
+      0.27,
+      0.355
+    ],
+    "pass_at_2_rate": 0.3125,
+    "pass_at_2_solved": 125,
+    "solved_sample_ids": [
+      "007bbfb7",
+      "00d62c1b",
+      "0520fde7",
+      "05269061",
+      "05f2a901",
+      "08ed6ac7",
+      "0b148d64",
+      "0ca9ddb6",
+      "0d3d703e",
+      "0dfd9992",
+      "1190e5a7",
+      "1b2d62fb",
+      "1c786137",
+      "1cf80156",
+      "1e0a9b12",
+      "1f85a75f",
+      "1f876c06",
+      "22168020",
+      "22eb0ac0",
+      "23b5c85d"
+    ],
+    "tasks_solved_with_macro": 0,
+    "tasks_using_macro": 0,
+    "total_tasks": 400,
+    "train_exact_count": 136,
+    "train_exact_generalization_precision": 0.9191
+  },
+  "verdict": "S20_ARC_AGI_NON_NEURAL_FOUNDATION_VERIFIED__BELOW_15PCT_EVAL_TARGET_HONESTLY_REPORTED",
+  "wake_sleep_library": {
+    "after_mdl_bits": 1298,
+    "before_mdl_bits": 1431,
+    "closed_macros": 0,
+    "compression_ratio": 0.9071,
+    "frozen": true,
+    "invented_macros": 2,
+    "stitch_hole_macros": 2,
+    "top_macros": [
+      {
+        "body": "('itl_color_map', '?hole')",
+        "kind": "stitch_hole",
+        "mdl_gain_bits": 99,
+        "name": "hole_0",
+        "support_count": 22
+      },
+      {
+        "body": "('itl_delta_paint', '?hole')",
+        "kind": "stitch_hole",
+        "mdl_gain_bits": 34,
+        "name": "hole_1",
+        "support_count": 9
+      }
+    ],
+    "total_training_solves_recorded": 136
+  }
+}

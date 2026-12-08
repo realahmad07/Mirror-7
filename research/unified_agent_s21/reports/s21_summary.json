@@ -1,0 +1,330 @@
+{
+  "all_gates_passed": true,
+  "elapsed_wall_s": 15.06,
+  "environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.14.4",
+    "pythonhashseed": "0"
+  },
+  "fresh_holdout": {
+    "answerable_accuracy": 1.0,
+    "answerable_passed": 9,
+    "answerable_total": 9,
+    "loaded_organs": [
+      "S15",
+      "S16_KB",
+      "S16_COPA",
+      "S16_WINO",
+      "S17",
+      "S18",
+      "S19",
+      "S20"
+    ],
+    "overall_accuracy": 1.0,
+    "overall_passed": 12,
+    "routing_accuracy": 1.0,
+    "routing_correct": 12,
+    "tasks": [
+      {
+        "abstained": false,
+        "confidence": 0.9918,
+        "detail": "answer='Zurich'",
+        "expected_modality": "extractive_qa",
+        "is_unanswerable": false,
+        "latency_ms": 769.189,
+        "organ_id": "S15",
+        "passed": true,
+        "route_ok": true,
+        "routed_modality": "extractive_qa",
+        "task_id": "s21_holdout_01_s15_extractive_ans"
+      },
+      {
+        "abstained": true,
+        "confidence": 0.9531,
+        "detail": "abstained=True, reason=date_year_mismatch:2049!=1998",
+        "expected_modality": "extractive_qa",
+        "is_unanswerable": true,
+        "latency_ms": 119.166,
+        "organ_id": "S15",
+        "passed": true,
+        "route_ok": true,
+        "routed_modality": "extractive_qa",
+        "task_id": "s21_holdout_02_s15_extractive_unans"
+      },
+      {
+        "abstained": false,
+        "confidence": 0.9573,
+        "detail": "answer='She became very thirsty.'",
+        "expected_modality": "causal_choice",
+        "is_unanswerable": false,
+        "latency_ms": 3281.801,
+        "organ_id": "S16",
+        "passed": true,
+        "route_ok": true,
+        "routed_modality": "causal_choice",
+        "task_id": "s21_holdout_03_s16_causal_effect"
+      },
+      {
+        "abstained": false,
+        "confidence": 0.98,
+        "detail": "answer='He studied hard all week.'",
+        "expected_modality": "causal_choice",
+        "is_unanswerable": false,
+        "latency_ms": 963.198,
+        "organ_id": "S16",
+        "passed": true,
+        "route_ok": true,
+        "routed_modality": "causal_choice",
+        "task_id": "s21_holdout_04_s16_causal_cause"
+      },
+      {
+        "abstained": false,
+        "confidence": 0.7373,
+        "detail": "answer='trophy', abstained=False, conf=0.737",
+        "expected_modality": "coref",
+        "is_unanswerable": false,
+        "latency_ms": 67.748,
+        "organ_id": "S16",
+        "passed": true,
+        "route_ok": true,
+        "routed_modality": "coref",
+        "task_id": "s21_holdout_05_s16_coref"
+      },
+      {
+        "abstained": false,
+        "confidence": 0.1701,
+        "detail": "plausible_mean_logp=-7.086 > distractor_mean_logp=-11.992",
+        "expected_modality": "lm_score",
+        "is_unanswerable": false,
+        "latency_ms": 895.382,
+        "organ_id": "S17",
+        "passed": true,
+        "route_ok": true,
+        "routed_modality": "lm_score",
+        "task_id": "s21_holdout_06_s17_lm_score"
+      },
+      {
+        "abstained": false,
+        "confidence": 0.95,
+        "detail": "solved=True, hidden_pass=True, origin=oe_bottom_up",
+        "expected_modality": "program_synthesis",
+        "is_unanswerable": false,
+        "latency_ms": 1178.977,
+        "organ_id": "S18",
+        "passed": true,
+        "route_ok": true,
+        "routed_modality": "program_synthesis",
+        "task_id": "s21_holdout_07_s18_synth_reverse"
+      },
+      {
+        "abstained": false,
+        "confidence": 0.95,
+        "detail": "solved=True, hidden_pass=True, origin=stitch_canonical_family",
+        "expected_modality": "program_synthesis",
+        "is_unanswerable": false,
+        "latency_ms": 761.272,
+        "organ_id": "S18",
+        "passed": true,
+        "route_ok": true,
+        "routed_modality": "program_synthesis",
+        "task_id": "s21_holdout_08_s18_synth_sum"
+      },
+      {
+        "abstained": false,
+        "confidence": 0.8581,
+        "detail": "answer='in Kyoto now after relocating for my'",
+        "expected_modality": "long_memory_qa",
+        "is_unanswerable": false,
+        "latency_ms": 678.444,
+        "organ_id": "S19",
+        "passed": true,
+        "route_ok": true,
+        "routed_modality": "long_memory_qa",
+        "task_id": "s21_holdout_09_s19_longmem_update"
+      },
+      {
+        "abstained": true,
+        "confidence": 0.8522,
+        "detail": "abstained=True, reason=insufficient_focal_grounding:0.00",
+        "expected_modality": "long_memory_qa",
+        "is_unanswerable": true,
+        "latency_ms": 12.369,
+        "organ_id": "S19",
+        "passed": true,
+        "route_ok": true,
+        "routed_modality": "long_memory_qa",
+        "task_id": "s21_holdout_10_s19_longmem_unans"
+      },
+      {
+        "abstained": false,
+        "confidence": 0.95,
+        "detail": "train_exact=True, program=('flip_h', 'x')",
+        "expected_modality": "arc_grid",
+        "is_unanswerable": false,
+        "latency_ms": 207.322,
+        "organ_id": "S20",
+        "passed": true,
+        "route_ok": true,
+        "routed_modality": "arc_grid",
+        "task_id": "s21_holdout_11_s20_arc_grid"
+      },
+      {
+        "abstained": true,
+        "confidence": 0.0,
+        "detail": "abstained=True, reason=unroutable_or_empty_query",
+        "expected_modality": "unknown",
+        "is_unanswerable": true,
+        "latency_ms": 0.005,
+        "organ_id": "NONE",
+        "passed": true,
+        "route_ok": true,
+        "routed_modality": "unknown",
+        "task_id": "s21_holdout_12_global_unroutable_unans"
+      }
+    ],
+    "total_tasks": 12,
+    "unanswerable_abstained": 3,
+    "unanswerable_abstention_rate": 1.0,
+    "unanswerable_total": 3
+  },
+  "gates": {
+    "all_6_phase_manifests_verified": true,
+    "fresh_holdout_answerable_ge_80pct": true,
+    "fresh_holdout_routing_100pct": true,
+    "fresh_holdout_unanswerable_abstention_100pct": true,
+    "peak_ram_under_256mb": true,
+    "production_vault_sha256_unchanged": true,
+    "whole_tree_ast_isolation_and_py311_clean": true
+  },
+  "gates_passed": 7,
+  "gates_total": 7,
+  "memory": {
+    "budget_mb": 256.0,
+    "peak_process_rss_mb": 251.02,
+    "peak_tracemalloc_mb": 53.488
+  },
+  "mode": "full_multi_organ_cpu",
+  "phase_manifests": {
+    "all_6_manifests_verified": true,
+    "phases": {
+      "S15": {
+        "metrics": {
+          "hotpot_600_answer_f1": 0.321457,
+          "hotpot_600_sf_f1": 0.674933,
+          "peak_process_rss_mb": 206.684,
+          "s15_gates_passed": 9,
+          "s15_gates_total": 9,
+          "squad_hidden_roc_auc": 0.716247,
+          "squad_overall_f1": 0.482258,
+          "squad_unans_recall": 0.566667,
+          "squad_val_roc_auc": 0.759093
+        },
+        "path": "research/semantic_logic_s15/reports/s15_summary.json",
+        "present": true,
+        "sha256": "eb4f96a75d0be4da7c5d979c022f276f9d693b12b26cefe984e78f10073683ee"
+      },
+      "S16": {
+        "metrics": {
+          "copa_hidden_acc": 0.64741,
+          "copa_hidden_ci95_high": 0.689243,
+          "copa_hidden_ci95_low": 0.603586,
+          "copa_val_mirrored": 0.295302,
+          "eval_peak_tracemalloc_mb": 53.812,
+          "gates_passed": 7,
+          "gates_total": 10,
+          "os_peak_rss_mb": 475.574,
+          "winogrande_1267_acc": 0.510655,
+          "winogrande_common_noun_acc": 0.546154
+        },
+        "path": "research/event_commonsense_s16/reports/s16_summary.json",
+        "present": true,
+        "sha256": "3638ae999b67d992febf76fbdbde4982317ecfb0bb84c968afab10845962361f"
+      },
+      "S17": {
+        "metrics": {
+          "eval_peak_tracemalloc_mb": 17.892,
+          "gates_passed": 11,
+          "gates_total": 12,
+          "kn5_bpb": 2.172151,
+          "next_byte_top1_acc": 0.63311,
+          "ppmc5_bpb": 2.017463,
+          "process_peak_private_commit_mb": 152.645,
+          "query_p95_ms": 1.662,
+          "s17_bpb": 1.791733
+        },
+        "path": "research/suffix_lm_s17/reports/s17_summary.json",
+        "present": true,
+        "sha256": "f8a1ad1f6059920e873c4df3e737ae7d2a0c4e2c91a50507a0a161a266fa1be1"
+      },
+      "S18": {
+        "metrics": {
+          "gates_passed": 9,
+          "gates_total": 10,
+          "humaneval_164_rate": 0.189,
+          "humaneval_164_solved": 31,
+          "mbpp_500_rate": 0.352,
+          "mbpp_500_solved": 176,
+          "peak_process_rss_mb": 80.344,
+          "stitch_mdl_gain_bits": 14176
+        },
+        "path": "research/synthesis_v2_s18/reports/s18_summary.json",
+        "present": true,
+        "sha256": "4bac48de7bf21e09032794b820c1ae9f92758950064bb03feddf26512a4e0b39"
+      },
+      "S19": {
+        "metrics": {
+          "g3_checks_passed": 3,
+          "g3_checks_total": 4,
+          "longmem_202_evidence_f1": 0.751081,
+          "longmem_202_false_abs": 0.095745,
+          "longmem_202_primary": 0.344878,
+          "longmem_s_500_primary": 0.407051,
+          "longmem_s_500_recall_at_k": 0.947837,
+          "peak_process_rss_mb": 219.4141
+        },
+        "path": "research/structured_memory_s19/reports/s19_summary.json",
+        "present": true,
+        "sha256": "f27f7a6ea39ec5903eba864cd7f3722a9b00ed37faf23cb9cd1846b7236faa33"
+      },
+      "S20": {
+        "metrics": {
+          "arc_eval_pass_at_2_rate": 0.1175,
+          "arc_eval_pass_at_2_solved": 47,
+          "arc_flat_dsl_rate": 0.0225,
+          "arc_train_pass_at_2_rate": 0.3125,
+          "arc_train_pass_at_2_solved": 125,
+          "gates_passed": 7,
+          "gates_total": 8,
+          "peak_tracemalloc_mb": 230.892
+        },
+        "path": "research/arc_agi_s20/reports/s20_summary.json",
+        "present": true,
+        "sha256": "48c1974e014b8315b5d961efd884b5af5f7a7a2fd9f4de211a9807d674188916"
+      }
+    }
+  },
+  "protocol_version": "s21-unified-multi-organ-cpu-agent-v1",
+  "stage": "S21",
+  "vault_integrity": {
+    "sha256_actual": "fc5adbee3e6adf640d65b67ebcc31dc65d77d235b71de90dc1abd33795de9fbc",
+    "sha256_expected": "fc5adbee3e6adf640d65b67ebcc31dc65d77d235b71de90dc1abd33795de9fbc",
+    "untouched": true,
+    "vault_rel_path": "restorevalutecrytaled/mirror_crystal_all_datasets.dcrystal"
+  },
+  "verdict": "S21_UNIFIED_CPU_AGENT_VERIFIED__HONEST_S0_TO_S21_SCORECARD_PUBLISHED",
+  "whole_tree_ast_audit": {
+    "import_violations": [],
+    "passed": true,
+    "per_package_counts": {
+      "arc_agi_s20": 10,
+      "event_commonsense_s16": 11,
+      "semantic_logic_s15": 12,
+      "structured_memory_s19": 9,
+      "suffix_lm_s17": 10,
+      "synthesis_v2_s18": 11,
+      "unified_agent_s21": 5
+    },
+    "py311_violations": [],
+    "scanned_python_files": 68
+  }
+}

@@ -1735,3 +1735,35 @@ Extending the CPU-native track (`0` GPU, `0` pretrained LLMs, `0` external AI AP
   - **Non-Neural `TopicConditionedCTWByteLM` (`0` neural weights):** Achieves **`2.6480` bits/byte** on disjoint held-out prose vs **`3.3630` bits/byte** for Order-2 Byte N-grams (`-0.7150` BPB gain).
   - **Truth-Locked Multi-Sentence Discourse Realizer:** **`10 / 10`** grounded multi-sentence responses with 1:1 `[clm_XXXXXX]` citations & bi-temporal revision audits, **`5 / 5`** unseen unanswerable abstentions, and **`0` hallucinated claims (`0.00%`)**. Open conversational LLM parity is explicitly not claimed.
   - **Reproduce, Docs & Unified S0–S14 Scorecard:** `PYTHONHASHSEED=0 python -m research.autonomous_discourse_s14.evaluation.run_s14_discourse_eval` · [Stage S14 Report & Unified S0–S14 Readiness Scorecard](docs/56-stage-s14-autonomous-ingestion-and-discourse.md) · [S14 Summary JSON](research/autonomous_discourse_s14/reports/s14_summary.json).
+
+
+### Stages S15 – S21: Non-Neural CPU-Native Learning Track & Unified Multi-Organ Agent
+
+Extending Mirror 7's strictly non-neural CPU-native research track (**pure Python 3.11+ stdlib + Mirror 7 organs only** — `0` GPU, `0` pretrained LLMs, `0` external AI APIs, `0` neural training, `0` `.dcrystal` vault mutations, `0` weakened acceptance gates) across six specialized organs and a unified multi-organ router:
+
+- **Stage S15 — 1-WL Micro-E-Graph & MacCartney Natural-Logic Entailment (`research/semantic_logic_s15/`, `9 / 9` S15 gates PASS, `15 / 15` pytest PASS, `206.68 MB` OS Peak RSS):**
+  - **SQuAD 2.0 (`420` hidden items, `14` unseen articles):** Validation ROC-AUC **`0.7591`** (`>= 0.75` PASS), Hidden ROC-AUC **`0.7162`**, Overall Token-F1 **`48.23%`** (`+17.27pp` vs S11.0 non-blanket baseline), Unanswerable Abstention Recall **`56.67%`**.
+  - **HotpotQA-600 (`600` 10-paragraph multi-hop items):** Answer F1 **`32.15%`** (`+12.27pp` vs S11.2 `19.87%`), Supporting Fact F1 **`67.49%`** (`+6.75pp` vs S11.2 `60.75%`).
+  - **Docs & Summary:** [Stage S15 Report](docs/57-stage-s15-semantic-natural-logic.md) · [S15 Summary JSON](research/semantic_logic_s15/reports/s15_summary.json).
+- **Stage S16 — Quotient Event-State Commonsense KB & Contrastive Latent-Fluent ITL (`research/event_commonsense_s16/`, `7 / 10` gates PASS, `7 / 7` pytest PASS):**
+  - **Balanced COPA (`502` hidden items):** **`64.74% [60.36%, 68.92%]`** (**`+16.53pp`** strictly non-overlapping 95% CI vs S11.0 best `48.21%`), Val Mirrored Consistency **`29.53%`** (honestly below `50%` gate).
+  - **WinoGrande (`1,267` full dev items):** **`51.07%`** overall / **`54.62%`** on common-noun items (honestly below `55%` full-dev gate).
+  - **Docs & Summary:** [Stage S16 Report](docs/58-stage-s16-event-commonsense.md) · [S16 Summary JSON](research/event_commonsense_s16/reports/s16_summary.json).
+- **Stage S17 — Corpus-Scale Memory-Mapped Suffix-Array Infini-Gram + Bayesian CTW LM (`research/suffix_lm_s17/`, `11 / 12` gates PASS, `6 / 6` pytest PASS, `152.65 MB` commit):**
+  - **9 Open Corpora (`74.2 MB` memory-mapped index, `463.7×` S14 scale):** Held-out **`1.7917 bpb`** (`<= 2.20` PASS), strictly beating **PPM-C Order-5 (`2.0175 bpb`)** and **Interpolated KN-5 (`2.1722 bpb`)** across all **9 / 9** corpora, **`63.31%`** next-byte top-1 accuracy, and **`1.662 ms`** p95 conditional query latency.
+  - **Docs & Summary:** [Stage S17 Report](docs/59-stage-s17-suffix-array-infinigram-lm.md) · [S17 Summary JSON](research/suffix_lm_s17/reports/s17_summary.json).
+- **Stage S18 — Program Synthesis 2.0: Stitch Hole Abstractions, QE-OE Bottom-Up & Property Signatures (`research/synthesis_v2_s18/`, `9 / 10` gates PASS, `8 / 8` pytest PASS, `80.34 MB` OS Peak RSS):**
+  - **Full Official MBPP-500 (`CC-BY-4.0`):** **`176 / 500 (35.20%)`** Pass@1 (honestly below `40%` stretch gate; `+10.20pp` vs S12).
+  - **Full Official Zero-Shot HumanEval-164 (`MIT`):** **`31 / 164 (18.90%)`** Pass@1 (`>= 15%` PASS; `2.38×` vs S12 `7.93%`), with exact disjoint two-part Stitch MDL compression saving **`+14,176` bits**.
+  - **Docs & Summary:** [Stage S18 Report](docs/60-stage-s18-program-synthesis-v2.md) · [S18 Summary JSON](research/synthesis_v2_s18/reports/s18_summary.json).
+- **Stage S19 — Structured Bi-Temporal Memory & Operator-Routed Long-Term Reasoning (`research/structured_memory_s19/`, `3 / 4` G3 checks PASS, `5 / 5` unseen probes PASS, `8 / 8` pytest PASS, `219.41 MB` OS Peak RSS):**
+  - **Frozen LongMemEval (`202` hidden episodes):** Primary **`34.49%`** (**`+27.56pp`** vs S11.0 `6.93%`), Session Evidence F1 **`75.11%`** (`>= 73.33%` PASS), False Abstention **`9.57%`**.
+  - **Full LongMemEval-S (`500` episodes, `47.7` mean sessions/item):** Primary **`40.71%`**, Session Recall@K **`94.78%`**.
+  - **Docs & Summary:** [Stage S19 Report](docs/61-stage-s19-structured-memory.md) · [S19 Summary JSON](research/structured_memory_s19/reports/s19_summary.json).
+- **Stage S20 — ARC-AGI-1 Quotient-E-Graph Resonant Non-Neural Visual Learner (`research/arc_agi_s20/`, `7 / 8` gates PASS, `8 / 8` pytest PASS, `230.89 MB` peak RAM):**
+  - **Full Official ARC-AGI-1 Evaluation (`400` unseen tasks, zero-shot):** **`47 / 400 (11.75%)`** Pass@2 (**`5.22×`** vs flat DSL baseline `9 / 400 = 2.25%`; honestly below `15%` stretch gate) and **`125 / 400 (31.25%)`** on ARC-AGI-1 Training (`400` tasks).
+  - **Docs & Summary:** [Stage S20 Report](docs/62-stage-s20-arc-agi-quotient-resonant.md) · [S20 Summary JSON](research/arc_agi_s20/reports/s20_summary.json).
+- **Stage S21 — Unified Multi-Organ CPU Agent, Fresh Untouched Holdout & Honest S0–S21 Readiness Scorecard (`research/unified_agent_s21/`, `7 / 7` gates PASS, `251.02 MB` OS Peak RSS):**
+  - **`Mirror7UnifiedCPUAgent` (`router.py`):** Lazily routes all 6 modalities (`S15`–`S20`) with calibrated confidence and global epistemic abstention, achieving **`12 / 12 (100.00%)`** routing, **`9 / 9 (100.00%)`** fresh unseen multi-modal holdout accuracy, and **`3 / 3 (100.00%)`** unanswerable abstention (`0` hallucinations).
+  - **Whole-Tree Integrity:** `68` Python files across `research/*_s15..s21/` pass AST isolation (`0` banned ML/LLM/GPU/API imports) and Python 3.11 syntax verification; production `.dcrystal` vault SHA-256 bit-identical (`fc5adbee3e6adf640d65b67ebcc31dc65d77d235b71de90dc1abd33795de9fbc`).
+  - **Reproduce, Docs & Unified S0–S21 Scorecard:** `PYTHONHASHSEED=0 python -m research.unified_agent_s21.evaluation.run_s21_unified_eval` · [Stage S21 Unified Agent & Honest S0–S21 Scorecard](docs/63-stage-s21-unified-agent-and-replication.md) · [S21 Summary JSON](research/unified_agent_s21/reports/s21_summary.json).
