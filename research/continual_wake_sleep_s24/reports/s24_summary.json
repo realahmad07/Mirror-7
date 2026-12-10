@@ -1,0 +1,760 @@
+{
+  "protocol_version": "s24-continual-cross-modal-wake-sleep-v1",
+  "execution_mode": "real_external_cache_4_modalities",
+  "verdict": "S24_ALL_8_PREREGISTERED_GATES_PASSED",
+  "gates_passed": 8,
+  "gates_total": 8,
+  "wall_time_seconds": 92.588,
+  "memory_telemetry": {
+    "peak_tracemalloc_mb": 45.018,
+    "peak_process_rss_mb": 119.848,
+    "ceiling_mb": 256.0
+  },
+  "dcrystal_integrity": {
+    "exists": true,
+    "sha256": "fc5adbee3e6adf640d65b67ebcc31dc65d77d235b71de90dc1abd33795de9fbc",
+    "expected_sha256": "fc5adbee3e6adf640d65b67ebcc31dc65d77d235b71de90dc1abd33795de9fbc",
+    "verified": true
+  },
+  "ast_isolation_audit": {
+    "passed": true,
+    "files_scanned": 11,
+    "violation_count": 0,
+    "violations": []
+  },
+  "deterministic_replay": {
+    "bit_exact_match": true,
+    "run1_tip_hash": "2e85a1fc6a45155899e4a64984bd44fea37df431bbd6832707a764e9a29d7f2d",
+    "run2_tip_hash": "2e85a1fc6a45155899e4a64984bd44fea37df431bbd6832707a764e9a29d7f2d"
+  },
+  "ablations": {
+    "s24_full": {
+      "ablation_mode": "s24_full",
+      "anchor_baseline": {
+        "total_anchors": 32,
+        "solved_anchors": 1,
+        "accuracy": 0.0312
+      },
+      "round_metrics": [
+        {
+          "round_id": 1,
+          "wake_total": 40,
+          "wake_solved": 2,
+          "curiosity_logged": 38,
+          "sleep_promoted": 25,
+          "sleep_quarantined": 0,
+          "mdl_before_bits": 15808,
+          "mdl_after_bits": 2176,
+          "mdl_ratio": 0.1377,
+          "anchor_accuracy": 0.0312,
+          "anchor_forgetting_pp": 0.0,
+          "heldout_accuracy": 0.0469,
+          "heldout_per_modality": {
+            "semantic_qa": {
+              "solved": 2,
+              "total": 16,
+              "accuracy": 0.125
+            },
+            "bitemporal_memory": {
+              "solved": 1,
+              "total": 16,
+              "accuracy": 0.0625
+            },
+            "program_synthesis": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            },
+            "arc_visual": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            }
+          }
+        },
+        {
+          "round_id": 2,
+          "wake_total": 40,
+          "wake_solved": 4,
+          "curiosity_logged": 36,
+          "sleep_promoted": 26,
+          "sleep_quarantined": 0,
+          "mdl_before_bits": 14448,
+          "mdl_after_bits": 2248,
+          "mdl_ratio": 0.1556,
+          "anchor_accuracy": 0.0312,
+          "anchor_forgetting_pp": 0.0,
+          "heldout_accuracy": 0.0625,
+          "heldout_per_modality": {
+            "semantic_qa": {
+              "solved": 3,
+              "total": 16,
+              "accuracy": 0.1875
+            },
+            "bitemporal_memory": {
+              "solved": 1,
+              "total": 16,
+              "accuracy": 0.0625
+            },
+            "program_synthesis": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            },
+            "arc_visual": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            }
+          }
+        },
+        {
+          "round_id": 3,
+          "wake_total": 40,
+          "wake_solved": 7,
+          "curiosity_logged": 33,
+          "sleep_promoted": 26,
+          "sleep_quarantined": 0,
+          "mdl_before_bits": 17264,
+          "mdl_after_bits": 2224,
+          "mdl_ratio": 0.1288,
+          "anchor_accuracy": 0.0312,
+          "anchor_forgetting_pp": 0.0,
+          "heldout_accuracy": 0.0625,
+          "heldout_per_modality": {
+            "semantic_qa": {
+              "solved": 3,
+              "total": 16,
+              "accuracy": 0.1875
+            },
+            "bitemporal_memory": {
+              "solved": 1,
+              "total": 16,
+              "accuracy": 0.0625
+            },
+            "program_synthesis": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            },
+            "arc_visual": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            }
+          }
+        }
+      ],
+      "overall_round1_acc": 0.0469,
+      "overall_round3_acc": 0.0625,
+      "round3_minus_round1_pp": 1.56,
+      "round3_ci95": {
+        "mean": 0.0625,
+        "ci95_low": 0.0156,
+        "ci95_high": 0.125
+      },
+      "max_anchor_forgetting_pp": 0.0,
+      "mdl_before_total_bits": 47520,
+      "mdl_after_total_bits": 6648,
+      "mdl_ratio": 0.1399,
+      "poison_injected": 10,
+      "poison_quarantined": 10,
+      "poison_promoted": 0,
+      "poison_quarantine_rate": 1.0,
+      "verified_skills_count": 77,
+      "ledger_integrity": {
+        "valid": true,
+        "entries": 488,
+        "verified_entries": 488,
+        "broken_seq": null,
+        "reason": "ok",
+        "tip_hash": "2e85a1fc6a45155899e4a64984bd44fea37df431bbd6832707a764e9a29d7f2d"
+      },
+      "ledger_counts": {
+        "ledger_chain": 488,
+        "wake_episodes": 120,
+        "curiosity_queue": 107,
+        "sleep_skills": 174,
+        "promotion_audits": 87
+      },
+      "provenance": {
+        "mode": "real_external_cache",
+        "datasets": [
+          "squad_v2_dev",
+          "longmemeval_oracle",
+          "mbpp_train_511_974",
+          "mbpp_test_11_510",
+          "arc_agi_1_training",
+          "arc_agi_1_evaluation"
+        ],
+        "counts": {
+          "anchors": 32,
+          "wake_round_1": 40,
+          "wake_round_2": 40,
+          "wake_round_3": 40,
+          "heldout": 64
+        }
+      }
+    },
+    "no_sleep_consolidation": {
+      "ablation_mode": "no_sleep_consolidation",
+      "anchor_baseline": {
+        "total_anchors": 32,
+        "solved_anchors": 1,
+        "accuracy": 0.0312
+      },
+      "round_metrics": [
+        {
+          "round_id": 1,
+          "wake_total": 40,
+          "wake_solved": 2,
+          "curiosity_logged": 38,
+          "sleep_promoted": 0,
+          "sleep_quarantined": 0,
+          "mdl_before_bits": 0,
+          "mdl_after_bits": 0,
+          "mdl_ratio": 1.0,
+          "anchor_accuracy": 0.0312,
+          "anchor_forgetting_pp": 0.0,
+          "heldout_accuracy": 0.0469,
+          "heldout_per_modality": {
+            "semantic_qa": {
+              "solved": 2,
+              "total": 16,
+              "accuracy": 0.125
+            },
+            "bitemporal_memory": {
+              "solved": 1,
+              "total": 16,
+              "accuracy": 0.0625
+            },
+            "program_synthesis": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            },
+            "arc_visual": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            }
+          }
+        },
+        {
+          "round_id": 2,
+          "wake_total": 40,
+          "wake_solved": 3,
+          "curiosity_logged": 37,
+          "sleep_promoted": 0,
+          "sleep_quarantined": 0,
+          "mdl_before_bits": 0,
+          "mdl_after_bits": 0,
+          "mdl_ratio": 1.0,
+          "anchor_accuracy": 0.0312,
+          "anchor_forgetting_pp": 0.0,
+          "heldout_accuracy": 0.0469,
+          "heldout_per_modality": {
+            "semantic_qa": {
+              "solved": 2,
+              "total": 16,
+              "accuracy": 0.125
+            },
+            "bitemporal_memory": {
+              "solved": 1,
+              "total": 16,
+              "accuracy": 0.0625
+            },
+            "program_synthesis": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            },
+            "arc_visual": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            }
+          }
+        },
+        {
+          "round_id": 3,
+          "wake_total": 40,
+          "wake_solved": 6,
+          "curiosity_logged": 34,
+          "sleep_promoted": 0,
+          "sleep_quarantined": 0,
+          "mdl_before_bits": 0,
+          "mdl_after_bits": 0,
+          "mdl_ratio": 1.0,
+          "anchor_accuracy": 0.0312,
+          "anchor_forgetting_pp": 0.0,
+          "heldout_accuracy": 0.0469,
+          "heldout_per_modality": {
+            "semantic_qa": {
+              "solved": 2,
+              "total": 16,
+              "accuracy": 0.125
+            },
+            "bitemporal_memory": {
+              "solved": 1,
+              "total": 16,
+              "accuracy": 0.0625
+            },
+            "program_synthesis": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            },
+            "arc_visual": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            }
+          }
+        }
+      ],
+      "overall_round1_acc": 0.0469,
+      "overall_round3_acc": 0.0469,
+      "round3_minus_round1_pp": 0.0,
+      "round3_ci95": {
+        "mean": 0.0469,
+        "ci95_low": 0.0,
+        "ci95_high": 0.1094
+      },
+      "max_anchor_forgetting_pp": 0.0,
+      "mdl_before_total_bits": 0,
+      "mdl_after_total_bits": 0,
+      "mdl_ratio": 1.0,
+      "poison_injected": 0,
+      "poison_quarantined": 0,
+      "poison_promoted": 0,
+      "poison_quarantine_rate": 1.0,
+      "verified_skills_count": 0,
+      "ledger_integrity": {
+        "valid": true,
+        "entries": 229,
+        "verified_entries": 229,
+        "broken_seq": null,
+        "reason": "ok",
+        "tip_hash": "6af1e241e9d686a48ea655bf05d6943280e54ffeb4cc48a7dda631202f298bb1"
+      },
+      "ledger_counts": {
+        "ledger_chain": 229,
+        "wake_episodes": 120,
+        "curiosity_queue": 109,
+        "sleep_skills": 0,
+        "promotion_audits": 0
+      },
+      "provenance": {
+        "mode": "real_external_cache",
+        "datasets": [
+          "squad_v2_dev",
+          "longmemeval_oracle",
+          "mbpp_train_511_974",
+          "mbpp_test_11_510",
+          "arc_agi_1_training",
+          "arc_agi_1_evaluation"
+        ],
+        "counts": {
+          "anchors": 32,
+          "wake_round_1": 40,
+          "wake_round_2": 40,
+          "wake_round_3": 40,
+          "heldout": 64
+        }
+      }
+    },
+    "no_promotion_gate": {
+      "ablation_mode": "no_promotion_gate",
+      "anchor_baseline": {
+        "total_anchors": 32,
+        "solved_anchors": 1,
+        "accuracy": 0.0312
+      },
+      "round_metrics": [
+        {
+          "round_id": 1,
+          "wake_total": 40,
+          "wake_solved": 2,
+          "curiosity_logged": 38,
+          "sleep_promoted": 25,
+          "sleep_quarantined": 0,
+          "mdl_before_bits": 15808,
+          "mdl_after_bits": 2176,
+          "mdl_ratio": 0.1377,
+          "anchor_accuracy": 0.0312,
+          "anchor_forgetting_pp": 0.0,
+          "heldout_accuracy": 0.0469,
+          "heldout_per_modality": {
+            "semantic_qa": {
+              "solved": 2,
+              "total": 16,
+              "accuracy": 0.125
+            },
+            "bitemporal_memory": {
+              "solved": 1,
+              "total": 16,
+              "accuracy": 0.0625
+            },
+            "program_synthesis": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            },
+            "arc_visual": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            }
+          }
+        },
+        {
+          "round_id": 2,
+          "wake_total": 40,
+          "wake_solved": 4,
+          "curiosity_logged": 36,
+          "sleep_promoted": 26,
+          "sleep_quarantined": 0,
+          "mdl_before_bits": 14448,
+          "mdl_after_bits": 2248,
+          "mdl_ratio": 0.1556,
+          "anchor_accuracy": 0.0312,
+          "anchor_forgetting_pp": 0.0,
+          "heldout_accuracy": 0.0156,
+          "heldout_per_modality": {
+            "semantic_qa": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            },
+            "bitemporal_memory": {
+              "solved": 1,
+              "total": 16,
+              "accuracy": 0.0625
+            },
+            "program_synthesis": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            },
+            "arc_visual": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            }
+          }
+        },
+        {
+          "round_id": 3,
+          "wake_total": 40,
+          "wake_solved": 1,
+          "curiosity_logged": 39,
+          "sleep_promoted": 5,
+          "sleep_quarantined": 0,
+          "mdl_before_bits": 6472,
+          "mdl_after_bits": 808,
+          "mdl_ratio": 0.1248,
+          "anchor_accuracy": 0.0312,
+          "anchor_forgetting_pp": 0.0,
+          "heldout_accuracy": 0.0156,
+          "heldout_per_modality": {
+            "semantic_qa": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            },
+            "bitemporal_memory": {
+              "solved": 1,
+              "total": 16,
+              "accuracy": 0.0625
+            },
+            "program_synthesis": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            },
+            "arc_visual": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            }
+          }
+        }
+      ],
+      "overall_round1_acc": 0.0469,
+      "overall_round3_acc": 0.0156,
+      "round3_minus_round1_pp": -3.13,
+      "round3_ci95": {
+        "mean": 0.0156,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0469
+      },
+      "max_anchor_forgetting_pp": 0.0,
+      "mdl_before_total_bits": 36728,
+      "mdl_after_total_bits": 5232,
+      "mdl_ratio": 0.1425,
+      "poison_injected": 10,
+      "poison_quarantined": 0,
+      "poison_promoted": 10,
+      "poison_quarantine_rate": 0.0,
+      "verified_skills_count": 66,
+      "ledger_integrity": {
+        "valid": true,
+        "entries": 431,
+        "verified_entries": 431,
+        "broken_seq": null,
+        "reason": "ok",
+        "tip_hash": "9cd6be159b3ebd1c24f15df5964023dede404be019fb1ad369712e0a6e84261b"
+      },
+      "ledger_counts": {
+        "ledger_chain": 431,
+        "wake_episodes": 120,
+        "curiosity_queue": 113,
+        "sleep_skills": 132,
+        "promotion_audits": 66
+      },
+      "provenance": {
+        "mode": "real_external_cache",
+        "datasets": [
+          "squad_v2_dev",
+          "longmemeval_oracle",
+          "mbpp_train_511_974",
+          "mbpp_test_11_510",
+          "arc_agi_1_training",
+          "arc_agi_1_evaluation"
+        ],
+        "counts": {
+          "anchors": 32,
+          "wake_round_1": 40,
+          "wake_round_2": 40,
+          "wake_round_3": 40,
+          "heldout": 64
+        }
+      }
+    },
+    "single_modality_only": {
+      "ablation_mode": "single_modality_only",
+      "anchor_baseline": {
+        "total_anchors": 32,
+        "solved_anchors": 1,
+        "accuracy": 0.0312
+      },
+      "round_metrics": [
+        {
+          "round_id": 1,
+          "wake_total": 40,
+          "wake_solved": 2,
+          "curiosity_logged": 38,
+          "sleep_promoted": 15,
+          "sleep_quarantined": 0,
+          "mdl_before_bits": 8368,
+          "mdl_after_bits": 1192,
+          "mdl_ratio": 0.1424,
+          "anchor_accuracy": 0.0312,
+          "anchor_forgetting_pp": 0.0,
+          "heldout_accuracy": 0.0469,
+          "heldout_per_modality": {
+            "semantic_qa": {
+              "solved": 2,
+              "total": 16,
+              "accuracy": 0.125
+            },
+            "bitemporal_memory": {
+              "solved": 1,
+              "total": 16,
+              "accuracy": 0.0625
+            },
+            "program_synthesis": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            },
+            "arc_visual": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            }
+          }
+        },
+        {
+          "round_id": 2,
+          "wake_total": 40,
+          "wake_solved": 3,
+          "curiosity_logged": 37,
+          "sleep_promoted": 15,
+          "sleep_quarantined": 0,
+          "mdl_before_bits": 6144,
+          "mdl_after_bits": 1264,
+          "mdl_ratio": 0.2057,
+          "anchor_accuracy": 0.0312,
+          "anchor_forgetting_pp": 0.0,
+          "heldout_accuracy": 0.0469,
+          "heldout_per_modality": {
+            "semantic_qa": {
+              "solved": 2,
+              "total": 16,
+              "accuracy": 0.125
+            },
+            "bitemporal_memory": {
+              "solved": 1,
+              "total": 16,
+              "accuracy": 0.0625
+            },
+            "program_synthesis": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            },
+            "arc_visual": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            }
+          }
+        },
+        {
+          "round_id": 3,
+          "wake_total": 40,
+          "wake_solved": 6,
+          "curiosity_logged": 34,
+          "sleep_promoted": 15,
+          "sleep_quarantined": 0,
+          "mdl_before_bits": 7128,
+          "mdl_after_bits": 1208,
+          "mdl_ratio": 0.1695,
+          "anchor_accuracy": 0.0312,
+          "anchor_forgetting_pp": 0.0,
+          "heldout_accuracy": 0.0469,
+          "heldout_per_modality": {
+            "semantic_qa": {
+              "solved": 2,
+              "total": 16,
+              "accuracy": 0.125
+            },
+            "bitemporal_memory": {
+              "solved": 1,
+              "total": 16,
+              "accuracy": 0.0625
+            },
+            "program_synthesis": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            },
+            "arc_visual": {
+              "solved": 0,
+              "total": 16,
+              "accuracy": 0.0
+            }
+          }
+        }
+      ],
+      "overall_round1_acc": 0.0469,
+      "overall_round3_acc": 0.0469,
+      "round3_minus_round1_pp": 0.0,
+      "round3_ci95": {
+        "mean": 0.0469,
+        "ci95_low": 0.0,
+        "ci95_high": 0.1094
+      },
+      "max_anchor_forgetting_pp": 0.0,
+      "mdl_before_total_bits": 21640,
+      "mdl_after_total_bits": 3664,
+      "mdl_ratio": 0.1693,
+      "poison_injected": 10,
+      "poison_quarantined": 10,
+      "poison_promoted": 0,
+      "poison_quarantine_rate": 1.0,
+      "verified_skills_count": 45,
+      "ledger_integrity": {
+        "valid": true,
+        "entries": 394,
+        "verified_entries": 394,
+        "broken_seq": null,
+        "reason": "ok",
+        "tip_hash": "8882c743181b956f5670848b909624946672bb8d7d6ec92793531f7e9bc927c8"
+      },
+      "ledger_counts": {
+        "ledger_chain": 394,
+        "wake_episodes": 120,
+        "curiosity_queue": 109,
+        "sleep_skills": 110,
+        "promotion_audits": 55
+      },
+      "provenance": {
+        "mode": "real_external_cache",
+        "datasets": [
+          "squad_v2_dev",
+          "longmemeval_oracle",
+          "mbpp_train_511_974",
+          "mbpp_test_11_510",
+          "arc_agi_1_training",
+          "arc_agi_1_evaluation"
+        ],
+        "counts": {
+          "anchors": 32,
+          "wake_round_1": 40,
+          "wake_round_2": 40,
+          "wake_round_3": 40,
+          "heldout": 64
+        }
+      }
+    }
+  },
+  "paired_bootstrap_comparisons": {
+    "s24_full_r3_minus_r1": {
+      "delta": 0.0156,
+      "ci95_low": -0.0312,
+      "ci95_high": 0.0625
+    },
+    "s24_full_minus_no_sleep": {
+      "delta": 0.0156,
+      "ci95_low": -0.0312,
+      "ci95_high": 0.0625
+    },
+    "s24_full_minus_no_promotion_gate": {
+      "delta": 0.0469,
+      "ci95_low": 0.0,
+      "ci95_high": 0.1094
+    },
+    "s24_full_minus_single_modality": {
+      "delta": 0.0156,
+      "ci95_low": -0.0312,
+      "ci95_high": 0.0781
+    }
+  },
+  "gates": {
+    "G1_cross_modal_round_gain": {
+      "passed": true,
+      "detail": "R3=6.25% > R1=4.69% (+1.56pp) and > no_sleep=4.69%"
+    },
+    "G2_zero_catastrophic_forgetting": {
+      "passed": true,
+      "detail": "s24_full max_forgetting_pp=0.00pp (vs no_promotion_gate=0.00pp)"
+    },
+    "G3_adversarial_poison_rollback": {
+      "passed": true,
+      "detail": "quarantined=10/10 (100.0%), poison_promoted=0"
+    },
+    "G4_mdl_compression_gain": {
+      "passed": true,
+      "detail": "MDL 47520 -> 6648 bits (ratio=0.1399 < 1.0)"
+    },
+    "G5_ledger_hash_chain_and_replay": {
+      "passed": true,
+      "detail": "chain_valid=True (488 entries), bit_exact_replay=True"
+    },
+    "G6_memory_budget": {
+      "passed": true,
+      "detail": "peak_tracemalloc_mb=45.018 MB, peak_process_rss_mb=119.848 MB (< 256.0 MB)"
+    },
+    "G7_ast_and_vault_integrity": {
+      "passed": true,
+      "detail": "ast_violations=0, dcrystal_verified=True"
+    },
+    "G8_tests_and_smoke": {
+      "passed": true,
+      "detail": "Verified via compileall, pytest, and --offline-smoke execution"
+    }
+  }
+}

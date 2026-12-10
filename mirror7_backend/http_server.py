@@ -25,6 +25,19 @@ class MirrorAPIHandler(BaseHTTPRequestHandler):
     max_body_bytes = 1_048_576
     cors_origin = "*"
     api_token: str | None = None
+    _non_neural_runtime: Any = None
+    _non_neural_lock: threading.Lock = threading.Lock()
+
+    @classmethod
+    def _get_non_neural_runtime(cls) -> Any:
+        if cls._non_neural_runtime is None:
+            with cls._non_neural_lock:
+                if cls._non_neural_runtime is None:
+                    from research.production_capstone_s25.runtime_bridge import (
+                        Mirror7ProductionNonNeuralRuntime,
+                    )
+                    cls._non_neural_runtime = Mirror7ProductionNonNeuralRuntime()
+        return cls._non_neural_runtime
 
     def _get_request_id(self) -> str:
         if not hasattr(self, "_cached_request_id"):
@@ -293,6 +306,20 @@ class MirrorAPIHandler(BaseHTTPRequestHandler):
             session_id = qs.get("session_id", ["studio_stream"])[0]
             self._handle_sse_stream(prompt, session_id=session_id)
             return
+        if path == "/api/non_neural/status":
+            from research.production_capstone_s25.runtime_bridge import (
+                get_production_runtime_status,
+            )
+            parsed_qs = parse_qs(urlparse(self.path).query)
+            skip_hash = parsed_qs.get("skip_vault_hash", ["0"])[0] in {"1", "true", "yes"}
+            self._send(
+                200,
+                get_production_runtime_status(
+                    MirrorAPIHandler._non_neural_runtime,
+                    include_vault_hash=not skip_hash,
+                ),
+            )
+            return
         if path == "/api/status":
             self._send(200, dict(service.status()))
             return
@@ -381,6 +408,12 @@ class MirrorAPIHandler(BaseHTTPRequestHandler):
                     raise ValueError("goal must be a JSON object")
                 res = service.universal_synthesize(goal)
                 self._send(200, {"ok": True, "uol_synthesis": res})
+                return
+
+            if parts == ["api", "non_neural", "ask"]:
+                runtime = self._get_non_neural_runtime()
+                res = runtime.ask(payload)
+                self._send(200, res)
                 return
 
             if parts == ["api", "crystal", "ask"]:

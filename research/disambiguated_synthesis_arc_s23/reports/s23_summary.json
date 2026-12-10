@@ -1,0 +1,1254 @@
+{
+  "all_gates_passed": false,
+  "dcrystal_audit": {
+    "exists": true,
+    "expected_sha256": "fc5adbee3e6adf640d65b67ebcc31dc65d77d235b71de90dc1abd33795de9fbc",
+    "sha256": "fc5adbee3e6adf640d65b67ebcc31dc65d77d235b71de90dc1abd33795de9fbc",
+    "verified": true
+  },
+  "elapsed_wall_s": 2193.578,
+  "gates": {
+    "dcrystal_vault_untouched_sha256": true,
+    "full_official_splits_evaluated": true,
+    "isolation_zero_llm_gpu_api_no_hardcoded_ids": true,
+    "part_a_beats_s18_baseline": true,
+    "part_a_disagreement_tournament_helps_or_matches": true,
+    "part_a_expanded_schemas_help_or_match": true,
+    "part_a_humaneval_164_pass_at_1_ge_22pct": true,
+    "part_a_mbpp_500_pass_at_1_ge_42pct": false,
+    "part_b_arc_clears_s20_15pct_gate_and_beats_s20": false,
+    "part_b_arc_eval_400_pass_at_2_ge_16pct": false,
+    "part_b_lifted_library_frozen_and_mdl_compressed": true,
+    "part_b_object_and_wake_sleep_ablations_non_negative": true,
+    "peak_memory_both_tracemalloc_and_rss_under_256mb": true
+  },
+  "isolation_audit": {
+    "passed": true,
+    "scanned_files": 14,
+    "violations": []
+  },
+  "mode": "real_mbpp500_he164_and_arc400_zero_shot",
+  "part_a_synthesis": {
+    "datasets": {
+      "humaneval_license": "MIT",
+      "humaneval_sha256": "b796127e635a67f93fb35c04f4cb03cf06f38c8072ee7cee8833d7bee06979ef",
+      "mbpp_license": "CC-BY-4.0",
+      "mbpp_sha256": "ccf64ceae9c5403bf50a044cb6d505bfd2a2963ee58338ba268fd65beab92a9f"
+    },
+    "library_stats": {
+      "canonical_stitch_families": 102,
+      "concrete_train_skills": 438,
+      "expanded_alg_schemas": 160,
+      "mdl_bits": 222376,
+      "mined_stitch_abstractions": 16,
+      "stitch_mdl_stats": {
+        "canonical_hole_families": 30,
+        "compressed_corpus_bits": 613968,
+        "concrete_train_programs": 438,
+        "covered_train_tasks": 41,
+        "mdl_accounting_method": "exact_disjoint_two_part_utf8_bits",
+        "mined_hole_abstractions": 16,
+        "raw_train_corpus_bits": 633552,
+        "stitch_mdl_gain_bits": 19584
+      },
+      "total_concrete_skills": 633,
+      "train_examples_seen": 464
+    },
+    "paired_deltas_vs_full": {
+      "s23_synth_full_minus_no_disagreement_tournament": {
+        "humaneval": {
+          "ci95_high": 0.0122,
+          "ci95_low": -0.0366,
+          "delta": -0.0122
+        },
+        "mbpp": {
+          "ci95_high": 0.074,
+          "ci95_low": 0.024,
+          "delta": 0.048
+        }
+      },
+      "s23_synth_full_minus_no_expanded_schemas": {
+        "humaneval": {
+          "ci95_high": 0.2378,
+          "ci95_low": 0.122,
+          "delta": 0.1768
+        },
+        "mbpp": {
+          "ci95_high": 0.122,
+          "ci95_low": 0.058,
+          "delta": 0.088
+        }
+      },
+      "s23_synth_full_minus_s18_baseline": {
+        "humaneval": {
+          "ci95_high": 0.2378,
+          "ci95_low": 0.1098,
+          "delta": 0.1707
+        },
+        "mbpp": {
+          "ci95_high": 0.15,
+          "ci95_low": 0.076,
+          "delta": 0.112
+        }
+      }
+    },
+    "protocol": {
+      "humaneval_s18_parsed_docstring_io": 123,
+      "humaneval_s23_parsed_docstring_io": 161,
+      "humaneval_total": 164,
+      "mbpp_test_parseable_first_assert": 499,
+      "mbpp_test_public_policy": "strict_test_list_0_only",
+      "mbpp_test_total": 500,
+      "mbpp_train_511_974_count": 464,
+      "mbpp_train_601_974_count": 374
+    },
+    "variants": {
+      "no_disagreement_tournament": {
+        "elapsed_s": 688.509,
+        "humaneval_false_positives": 40,
+        "humaneval_hidden_pass_at_1": 61,
+        "humaneval_mean_evals": 2395.93,
+        "humaneval_mean_oe_merges": 1028.88,
+        "humaneval_origin_breakdown": {
+          "mbpp_train_mined": 2,
+          "mbpp_train_mined+cegis": 1,
+          "oe_bottom_up": 11,
+          "s23_alg_schema": 25,
+          "s23_sketch": 3,
+          "s23_stitch_schema": 3,
+          "stitch_canonical_family": 5,
+          "stitch_mined_train": 2,
+          "universal_combinator": 9
+        },
+        "humaneval_pass_at_1_ci95": {
+          "ci95_high": 0.4512,
+          "ci95_low": 0.2927,
+          "mean": 0.372
+        },
+        "humaneval_pass_at_1_rate": 0.372,
+        "humaneval_public_solved": 101,
+        "humaneval_solved_ids": [
+          "HumanEval/3",
+          "HumanEval/5",
+          "HumanEval/7",
+          "HumanEval/9",
+          "HumanEval/13",
+          "HumanEval/14",
+          "HumanEval/15",
+          "HumanEval/22",
+          "HumanEval/23",
+          "HumanEval/24",
+          "HumanEval/25",
+          "HumanEval/26",
+          "HumanEval/27",
+          "HumanEval/28",
+          "HumanEval/29",
+          "HumanEval/30",
+          "HumanEval/34",
+          "HumanEval/35",
+          "HumanEval/40",
+          "HumanEval/42",
+          "HumanEval/43",
+          "HumanEval/44",
+          "HumanEval/45",
+          "HumanEval/48",
+          "HumanEval/51",
+          "HumanEval/52",
+          "HumanEval/54",
+          "HumanEval/55",
+          "HumanEval/57",
+          "HumanEval/58",
+          "HumanEval/59",
+          "HumanEval/60",
+          "HumanEval/68",
+          "HumanEval/71",
+          "HumanEval/72",
+          "HumanEval/77",
+          "HumanEval/80",
+          "HumanEval/82",
+          "HumanEval/90",
+          "HumanEval/92",
+          "HumanEval/94",
+          "HumanEval/96",
+          "HumanEval/101",
+          "HumanEval/107",
+          "HumanEval/109",
+          "HumanEval/112",
+          "HumanEval/114",
+          "HumanEval/115",
+          "HumanEval/117",
+          "HumanEval/118",
+          "HumanEval/120",
+          "HumanEval/121",
+          "HumanEval/127",
+          "HumanEval/133",
+          "HumanEval/134",
+          "HumanEval/137",
+          "HumanEval/143",
+          "HumanEval/149",
+          "HumanEval/155",
+          "HumanEval/156",
+          "HumanEval/158"
+        ],
+        "humaneval_total": 164,
+        "mbpp_false_positives": 230,
+        "mbpp_hidden_pass_at_1": 178,
+        "mbpp_mean_evals": 1962.54,
+        "mbpp_mean_oe_merges": 919.93,
+        "mbpp_origin_breakdown": {
+          "mbpp_train_mined": 38,
+          "mbpp_train_mined+argswap": 2,
+          "mbpp_train_mined+cegis": 1,
+          "mbpp_train_mined+len_adapter": 1,
+          "oe_bottom_up": 30,
+          "s23_2step_comp": 1,
+          "s23_alg_schema": 11,
+          "s23_sketch": 29,
+          "s23_sketch+argswap": 1,
+          "s23_stitch_schema": 9,
+          "s23_stitch_schema+cegis": 1,
+          "stitch_canonical_family": 18,
+          "stitch_mined_train": 30,
+          "universal_combinator": 5,
+          "universal_combinator+len_adapter": 1
+        },
+        "mbpp_pass_at_1_ci95": {
+          "ci95_high": 0.398,
+          "ci95_low": 0.314,
+          "mean": 0.356
+        },
+        "mbpp_pass_at_1_rate": 0.356,
+        "mbpp_public_solved": 408,
+        "mbpp_solved_sample_ids": [
+          "mbpp:14",
+          "mbpp:17",
+          "mbpp:18",
+          "mbpp:23",
+          "mbpp:29",
+          "mbpp:32",
+          "mbpp:33",
+          "mbpp:38",
+          "mbpp:40",
+          "mbpp:41",
+          "mbpp:45",
+          "mbpp:46",
+          "mbpp:48",
+          "mbpp:49",
+          "mbpp:52",
+          "mbpp:54",
+          "mbpp:58",
+          "mbpp:59",
+          "mbpp:62",
+          "mbpp:64"
+        ],
+        "mbpp_tasks_with_distinguishing_probes": 0,
+        "mbpp_total": 500,
+        "mbpp_unseen_only_pass_at_1": 178,
+        "mdl_bits": 222376
+      },
+      "no_expanded_schemas": {
+        "elapsed_s": 528.943,
+        "humaneval_false_positives": 47,
+        "humaneval_hidden_pass_at_1": 30,
+        "humaneval_mean_evals": 2045.09,
+        "humaneval_mean_oe_merges": 856.52,
+        "humaneval_origin_breakdown": {
+          "mbpp_train_mined": 1,
+          "mbpp_train_mined+cegis": 1,
+          "oe_bottom_up": 13,
+          "stitch_canonical_family": 5,
+          "stitch_mined_train": 1,
+          "universal_combinator": 9
+        },
+        "humaneval_pass_at_1_ci95": {
+          "ci95_high": 0.2439,
+          "ci95_low": 0.122,
+          "mean": 0.1829
+        },
+        "humaneval_pass_at_1_rate": 0.1829,
+        "humaneval_public_solved": 77,
+        "humaneval_solved_ids": [
+          "HumanEval/5",
+          "HumanEval/9",
+          "HumanEval/13",
+          "HumanEval/14",
+          "HumanEval/22",
+          "HumanEval/23",
+          "HumanEval/24",
+          "HumanEval/25",
+          "HumanEval/27",
+          "HumanEval/28",
+          "HumanEval/30",
+          "HumanEval/34",
+          "HumanEval/35",
+          "HumanEval/42",
+          "HumanEval/44",
+          "HumanEval/45",
+          "HumanEval/48",
+          "HumanEval/51",
+          "HumanEval/54",
+          "HumanEval/55",
+          "HumanEval/57",
+          "HumanEval/58",
+          "HumanEval/59",
+          "HumanEval/60",
+          "HumanEval/90",
+          "HumanEval/96",
+          "HumanEval/101",
+          "HumanEval/114",
+          "HumanEval/156",
+          "HumanEval/158"
+        ],
+        "humaneval_total": 164,
+        "mbpp_false_positives": 218,
+        "mbpp_hidden_pass_at_1": 158,
+        "mbpp_mean_evals": 1665.45,
+        "mbpp_mean_oe_merges": 786.09,
+        "mbpp_origin_breakdown": {
+          "mbpp_train_mined": 35,
+          "mbpp_train_mined+argswap": 1,
+          "mbpp_train_mined+cegis": 1,
+          "oe_bottom_up": 66,
+          "s23_2step_comp": 1,
+          "stitch_canonical_family": 31,
+          "stitch_mined_train": 11,
+          "universal_combinator": 10,
+          "universal_combinator+len_adapter": 2
+        },
+        "mbpp_pass_at_1_ci95": {
+          "ci95_high": 0.358,
+          "ci95_low": 0.278,
+          "mean": 0.316
+        },
+        "mbpp_pass_at_1_rate": 0.316,
+        "mbpp_public_solved": 376,
+        "mbpp_solved_sample_ids": [
+          "mbpp:17",
+          "mbpp:18",
+          "mbpp:23",
+          "mbpp:29",
+          "mbpp:33",
+          "mbpp:38",
+          "mbpp:41",
+          "mbpp:44",
+          "mbpp:45",
+          "mbpp:46",
+          "mbpp:49",
+          "mbpp:50",
+          "mbpp:51",
+          "mbpp:52",
+          "mbpp:54",
+          "mbpp:62",
+          "mbpp:64",
+          "mbpp:65",
+          "mbpp:67",
+          "mbpp:69"
+        ],
+        "mbpp_tasks_with_distinguishing_probes": 310,
+        "mbpp_total": 500,
+        "mbpp_unseen_only_pass_at_1": 158,
+        "mdl_bits": 155936
+      },
+      "s18_baseline": {
+        "elapsed_s": 58.13,
+        "humaneval_false_positives": 41,
+        "humaneval_hidden_pass_at_1": 31,
+        "humaneval_mean_evals": 1290.15,
+        "humaneval_mean_oe_merges": 657.18,
+        "humaneval_origin_breakdown": {
+          "mbpp_train_mined": 1,
+          "mbpp_train_mined+cegis": 1,
+          "oe_bottom_up": 13,
+          "stitch_canonical_family": 5,
+          "universal_combinator": 11
+        },
+        "humaneval_pass_at_1_ci95": {
+          "ci95_high": 0.25,
+          "ci95_low": 0.128,
+          "mean": 0.189
+        },
+        "humaneval_pass_at_1_rate": 0.189,
+        "humaneval_public_solved": 72,
+        "humaneval_solved_ids": [
+          "HumanEval/5",
+          "HumanEval/9",
+          "HumanEval/13",
+          "HumanEval/14",
+          "HumanEval/22",
+          "HumanEval/23",
+          "HumanEval/24",
+          "HumanEval/25",
+          "HumanEval/28",
+          "HumanEval/30",
+          "HumanEval/31",
+          "HumanEval/34",
+          "HumanEval/35",
+          "HumanEval/42",
+          "HumanEval/44",
+          "HumanEval/45",
+          "HumanEval/48",
+          "HumanEval/51",
+          "HumanEval/55",
+          "HumanEval/57",
+          "HumanEval/58",
+          "HumanEval/59",
+          "HumanEval/60",
+          "HumanEval/61",
+          "HumanEval/82",
+          "HumanEval/90",
+          "HumanEval/96",
+          "HumanEval/101",
+          "HumanEval/114",
+          "HumanEval/156",
+          "HumanEval/158"
+        ],
+        "humaneval_total": 164,
+        "mbpp_false_positives": 223,
+        "mbpp_hidden_pass_at_1": 146,
+        "mbpp_mean_evals": 1349.3,
+        "mbpp_mean_oe_merges": 751.37,
+        "mbpp_origin_breakdown": {
+          "mbpp_train_mined": 48,
+          "mbpp_train_mined+argswap": 2,
+          "mbpp_train_mined+cegis": 1,
+          "oe_bottom_up": 49,
+          "oe_bottom_up+cegis": 1,
+          "stitch_canonical_family": 24,
+          "stitch_mined_train": 14,
+          "universal_combinator": 6,
+          "universal_combinator+len_adapter": 1
+        },
+        "mbpp_pass_at_1_ci95": {
+          "ci95_high": 0.33,
+          "ci95_low": 0.254,
+          "mean": 0.292
+        },
+        "mbpp_pass_at_1_rate": 0.292,
+        "mbpp_public_solved": 369,
+        "mbpp_solved_sample_ids": [
+          "mbpp:14",
+          "mbpp:17",
+          "mbpp:18",
+          "mbpp:20",
+          "mbpp:23",
+          "mbpp:29",
+          "mbpp:32",
+          "mbpp:33",
+          "mbpp:38",
+          "mbpp:41",
+          "mbpp:44",
+          "mbpp:46",
+          "mbpp:48",
+          "mbpp:49",
+          "mbpp:52",
+          "mbpp:54",
+          "mbpp:62",
+          "mbpp:64",
+          "mbpp:71",
+          "mbpp:77"
+        ],
+        "mbpp_tasks_with_distinguishing_probes": 0,
+        "mbpp_total": 500,
+        "mbpp_unseen_only_pass_at_1": 146,
+        "mdl_bits": 130088
+      },
+      "s23_synth_full": {
+        "elapsed_s": 769.117,
+        "humaneval_false_positives": 42,
+        "humaneval_hidden_pass_at_1": 59,
+        "humaneval_mean_evals": 2395.93,
+        "humaneval_mean_oe_merges": 1028.88,
+        "humaneval_origin_breakdown": {
+          "mbpp_train_mined": 1,
+          "mbpp_train_mined+cegis": 1,
+          "oe_bottom_up": 10,
+          "s23_alg_schema": 26,
+          "s23_sketch": 4,
+          "s23_stitch_schema": 3,
+          "stitch_canonical_family": 4,
+          "stitch_mined_train": 1,
+          "universal_combinator": 9
+        },
+        "humaneval_pass_at_1_ci95": {
+          "ci95_high": 0.4329,
+          "ci95_low": 0.2866,
+          "mean": 0.3598
+        },
+        "humaneval_pass_at_1_rate": 0.3598,
+        "humaneval_public_solved": 101,
+        "humaneval_solved_ids": [
+          "HumanEval/3",
+          "HumanEval/5",
+          "HumanEval/7",
+          "HumanEval/9",
+          "HumanEval/13",
+          "HumanEval/14",
+          "HumanEval/15",
+          "HumanEval/22",
+          "HumanEval/23",
+          "HumanEval/24",
+          "HumanEval/25",
+          "HumanEval/27",
+          "HumanEval/28",
+          "HumanEval/30",
+          "HumanEval/34",
+          "HumanEval/35",
+          "HumanEval/40",
+          "HumanEval/42",
+          "HumanEval/43",
+          "HumanEval/44",
+          "HumanEval/45",
+          "HumanEval/48",
+          "HumanEval/51",
+          "HumanEval/52",
+          "HumanEval/54",
+          "HumanEval/55",
+          "HumanEval/57",
+          "HumanEval/58",
+          "HumanEval/59",
+          "HumanEval/60",
+          "HumanEval/68",
+          "HumanEval/71",
+          "HumanEval/72",
+          "HumanEval/77",
+          "HumanEval/80",
+          "HumanEval/90",
+          "HumanEval/92",
+          "HumanEval/94",
+          "HumanEval/96",
+          "HumanEval/101",
+          "HumanEval/107",
+          "HumanEval/109",
+          "HumanEval/112",
+          "HumanEval/114",
+          "HumanEval/115",
+          "HumanEval/117",
+          "HumanEval/118",
+          "HumanEval/120",
+          "HumanEval/121",
+          "HumanEval/127",
+          "HumanEval/132",
+          "HumanEval/133",
+          "HumanEval/134",
+          "HumanEval/137",
+          "HumanEval/143",
+          "HumanEval/149",
+          "HumanEval/155",
+          "HumanEval/156",
+          "HumanEval/158"
+        ],
+        "humaneval_total": 164,
+        "mbpp_false_positives": 206,
+        "mbpp_hidden_pass_at_1": 202,
+        "mbpp_mean_evals": 1962.54,
+        "mbpp_mean_oe_merges": 919.93,
+        "mbpp_origin_breakdown": {
+          "mbpp_train_mined": 27,
+          "mbpp_train_mined+argswap": 1,
+          "oe_bottom_up": 47,
+          "s23_2step_comp": 1,
+          "s23_alg_schema": 17,
+          "s23_alg_schema+len_adapter": 1,
+          "s23_sketch": 57,
+          "s23_sketch+argswap": 1,
+          "s23_sketch+len_adapter": 1,
+          "s23_stitch_schema": 15,
+          "s23_stitch_schema+cegis": 1,
+          "stitch_canonical_family": 11,
+          "stitch_mined_train": 15,
+          "universal_combinator": 6,
+          "universal_combinator+len_adapter": 1
+        },
+        "mbpp_pass_at_1_ci95": {
+          "ci95_high": 0.448,
+          "ci95_low": 0.36,
+          "mean": 0.404
+        },
+        "mbpp_pass_at_1_rate": 0.404,
+        "mbpp_public_solved": 408,
+        "mbpp_solved_sample_ids": [
+          "mbpp:12",
+          "mbpp:17",
+          "mbpp:18",
+          "mbpp:23",
+          "mbpp:28",
+          "mbpp:29",
+          "mbpp:33",
+          "mbpp:38",
+          "mbpp:40",
+          "mbpp:41",
+          "mbpp:44",
+          "mbpp:45",
+          "mbpp:46",
+          "mbpp:49",
+          "mbpp:50",
+          "mbpp:51",
+          "mbpp:52",
+          "mbpp:54",
+          "mbpp:58",
+          "mbpp:59"
+        ],
+        "mbpp_tasks_with_distinguishing_probes": 326,
+        "mbpp_total": 500,
+        "mbpp_unseen_only_pass_at_1": 202,
+        "mdl_bits": 222376
+      }
+    }
+  },
+  "part_b_arc_agi": {
+    "dataset_provenance": {
+      "archive_sha256": "41d34778e944fe3a6e8192a6b3777d0c78818839b4fb6db98526f129781b2c58",
+      "checksums_verified": true,
+      "evaluation_count": 400,
+      "evaluation_manifest_sha256": "56b4cda413975206b9ef63feedf8727ab5d39031076b6e3aa548c2ddf9486e9f",
+      "license_name": "Apache-2.0",
+      "license_verified": true,
+      "source_url": "https://github.com/fchollet/ARC-AGI",
+      "training_count": 400,
+      "training_manifest_sha256": "9f8b926460cc4b0e44f9811fdd5a76604e39c5c7e20bef16d0aa0253ab7678f1"
+    },
+    "evaluation_variants": {
+      "no_lifted_wake_sleep": {
+        "elapsed_s": 463.766,
+        "mean_eclasses_merged": 238.01,
+        "mean_evals": 747.45,
+        "pair_accuracy_at_1": 0.1433,
+        "pair_accuracy_at_2": 0.1481,
+        "pass_at_1_ci95": {
+          "ci95_high": 0.1725,
+          "ci95_low": 0.1025,
+          "mean": 0.135
+        },
+        "pass_at_1_rate": 0.135,
+        "pass_at_1_solved": 54,
+        "pass_at_2_ci95": {
+          "ci95_high": 0.175,
+          "ci95_low": 0.1075,
+          "mean": 0.14
+        },
+        "pass_at_2_rate": 0.14,
+        "pass_at_2_solved": 56,
+        "solved_sample_ids": [
+          "070dd51e",
+          "0a2355a6",
+          "0c786b71",
+          "0c9aba6e",
+          "12eac192",
+          "195ba7dc",
+          "1a2e2828",
+          "1d0a4b61",
+          "31d5ba1a",
+          "34b99a2b",
+          "37d3e8b2",
+          "45bbe264",
+          "506d28a5",
+          "59341089",
+          "5b6cbef5",
+          "5d2a5c43",
+          "5ffb2104",
+          "60c09cac",
+          "642d658d",
+          "66e6c45b",
+          "66f2d22f",
+          "68b67ca3",
+          "6ea4a07e",
+          "7039b2d7",
+          "73ccf9c2"
+        ],
+        "tasks_solved_with_macro": 0,
+        "tasks_using_macro": 0,
+        "total_tasks": 400,
+        "train_exact_count": 61,
+        "train_exact_generalization_precision": 0.918
+      },
+      "no_object_subpanel_combinators": {
+        "elapsed_s": 370.909,
+        "mean_eclasses_merged": 259.71,
+        "mean_evals": 813.43,
+        "pair_accuracy_at_1": 0.1265,
+        "pair_accuracy_at_2": 0.129,
+        "pass_at_1_ci95": {
+          "ci95_high": 0.1525,
+          "ci95_low": 0.0875,
+          "mean": 0.1175
+        },
+        "pass_at_1_rate": 0.1175,
+        "pass_at_1_solved": 47,
+        "pass_at_2_ci95": {
+          "ci95_high": 0.1525,
+          "ci95_low": 0.0875,
+          "mean": 0.12
+        },
+        "pass_at_2_rate": 0.12,
+        "pass_at_2_solved": 48,
+        "solved_sample_ids": [
+          "0a2355a6",
+          "0c786b71",
+          "0c9aba6e",
+          "12eac192",
+          "195ba7dc",
+          "1a2e2828",
+          "1d0a4b61",
+          "31d5ba1a",
+          "34b99a2b",
+          "37d3e8b2",
+          "506d28a5",
+          "59341089",
+          "5b6cbef5",
+          "5d2a5c43",
+          "5ffb2104",
+          "60c09cac",
+          "642d658d",
+          "66f2d22f",
+          "68b67ca3",
+          "6ea4a07e",
+          "7039b2d7",
+          "73ccf9c2",
+          "770cc55f",
+          "833dafe3",
+          "84f2aca1"
+        ],
+        "tasks_solved_with_macro": 13,
+        "tasks_using_macro": 14,
+        "total_tasks": 400,
+        "train_exact_count": 54,
+        "train_exact_generalization_precision": 0.8889
+      },
+      "s20_baseline": {
+        "elapsed_s": 316.603,
+        "mean_eclasses_merged": 130.4,
+        "mean_evals": 437.13,
+        "pair_accuracy_at_1": 0.1175,
+        "pair_accuracy_at_2": 0.1175,
+        "pass_at_1_ci95": {
+          "ci95_high": 0.1525,
+          "ci95_low": 0.0875,
+          "mean": 0.1175
+        },
+        "pass_at_1_rate": 0.1175,
+        "pass_at_1_solved": 47,
+        "pass_at_2_ci95": {
+          "ci95_high": 0.15,
+          "ci95_low": 0.0875,
+          "mean": 0.1175
+        },
+        "pass_at_2_rate": 0.1175,
+        "pass_at_2_solved": 47,
+        "solved_sample_ids": [
+          "0692e18c",
+          "0a2355a6",
+          "0c786b71",
+          "0c9aba6e",
+          "12eac192",
+          "195ba7dc",
+          "1a2e2828",
+          "1d0a4b61",
+          "31d5ba1a",
+          "34b99a2b",
+          "37d3e8b2",
+          "48131b3c",
+          "506d28a5",
+          "5b6cbef5",
+          "5d2a5c43",
+          "5ffb2104",
+          "60c09cac",
+          "66f2d22f",
+          "68b67ca3",
+          "6ea4a07e",
+          "7039b2d7",
+          "73ccf9c2",
+          "833dafe3",
+          "84f2aca1",
+          "8fbca751"
+        ],
+        "tasks_solved_with_macro": 0,
+        "tasks_using_macro": 0,
+        "total_tasks": 400,
+        "train_exact_count": 54,
+        "train_exact_generalization_precision": 0.8704
+      },
+      "s23_arc_full": {
+        "elapsed_s": 619.272,
+        "mean_eclasses_merged": 276.99,
+        "mean_evals": 825.69,
+        "pair_accuracy_at_1": 0.1506,
+        "pair_accuracy_at_2": 0.1531,
+        "pass_at_1_ci95": {
+          "ci95_high": 0.18,
+          "ci95_low": 0.11,
+          "mean": 0.1425
+        },
+        "pass_at_1_rate": 0.1425,
+        "pass_at_1_solved": 57,
+        "pass_at_2_ci95": {
+          "ci95_high": 0.18,
+          "ci95_low": 0.1125,
+          "mean": 0.145
+        },
+        "pass_at_2_rate": 0.145,
+        "pass_at_2_solved": 58,
+        "solved_sample_ids": [
+          "070dd51e",
+          "0a2355a6",
+          "0c786b71",
+          "0c9aba6e",
+          "12eac192",
+          "195ba7dc",
+          "1a2e2828",
+          "1d0a4b61",
+          "31d5ba1a",
+          "34b99a2b",
+          "37d3e8b2",
+          "45bbe264",
+          "506d28a5",
+          "59341089",
+          "5b6cbef5",
+          "5d2a5c43",
+          "5ffb2104",
+          "60c09cac",
+          "642d658d",
+          "66e6c45b",
+          "66f2d22f",
+          "68b67ca3",
+          "6ea4a07e",
+          "7039b2d7",
+          "73ccf9c2"
+        ],
+        "tasks_solved_with_macro": 9,
+        "tasks_using_macro": 10,
+        "total_tasks": 400,
+        "train_exact_count": 63,
+        "train_exact_generalization_precision": 0.9206
+      }
+    },
+    "lifted_wake_sleep_library": {
+      "after_mdl_bits": 8312,
+      "before_mdl_bits": 9387,
+      "compression_ratio": 0.8855,
+      "executable_dsl_macros": 14,
+      "family_generalization_priors": {
+        "itl_cellular_ca": {
+          "generalized": 15,
+          "mdl_adj_bits": -0.2,
+          "trials": 18
+        },
+        "itl_cellular_ray": {
+          "generalized": 5,
+          "mdl_adj_bits": -0.429,
+          "trials": 5
+        },
+        "itl_color_map": {
+          "generalized": 51,
+          "mdl_adj_bits": -0.152,
+          "trials": 64
+        },
+        "itl_color_role": {
+          "generalized": 11,
+          "mdl_adj_bits": -0.692,
+          "trials": 11
+        },
+        "itl_crop": {
+          "generalized": 1,
+          "mdl_adj_bits": 0.0,
+          "trials": 1
+        },
+        "itl_delta_paint": {
+          "generalized": 11,
+          "mdl_adj_bits": -0.429,
+          "trials": 12
+        },
+        "itl_geometry": {
+          "generalized": 15,
+          "mdl_adj_bits": -0.765,
+          "trials": 15
+        },
+        "itl_morphology": {
+          "generalized": 10,
+          "mdl_adj_bits": 0.067,
+          "trials": 13
+        },
+        "itl_object_recolor": {
+          "generalized": 6,
+          "mdl_adj_bits": 0.2,
+          "trials": 8
+        },
+        "itl_object_stamp": {
+          "generalized": 1,
+          "mdl_adj_bits": 0.0,
+          "trials": 1
+        },
+        "itl_periodic_repair": {
+          "generalized": 6,
+          "mdl_adj_bits": -0.5,
+          "trials": 6
+        },
+        "itl_ssp_motion": {
+          "generalized": 2,
+          "mdl_adj_bits": 0.0,
+          "trials": 2
+        },
+        "itl_symmetry_repair": {
+          "generalized": 4,
+          "mdl_adj_bits": -0.333,
+          "trials": 4
+        },
+        "qe_oe_dsl": {
+          "generalized": 136,
+          "mdl_adj_bits": -0.629,
+          "trials": 149
+        },
+        "s23_1x1_classifier": {
+          "generalized": 4,
+          "mdl_adj_bits": 0.143,
+          "trials": 5
+        },
+        "s23_obj_bridge_ray": {
+          "generalized": 16,
+          "mdl_adj_bits": -0.579,
+          "trials": 17
+        },
+        "s23_obj_cellular": {
+          "generalized": 8,
+          "mdl_adj_bits": 0.0,
+          "trials": 10
+        },
+        "s23_obj_combinator": {
+          "generalized": 37,
+          "mdl_adj_bits": -0.707,
+          "trials": 39
+        },
+        "s23_obj_crop_recursive": {
+          "generalized": 10,
+          "mdl_adj_bits": -0.667,
+          "trials": 10
+        },
+        "s23_obj_motion": {
+          "generalized": 4,
+          "mdl_adj_bits": -0.333,
+          "trials": 4
+        },
+        "s23_obj_stamp": {
+          "generalized": 1,
+          "mdl_adj_bits": 0.0,
+          "trials": 1
+        },
+        "s23_occluded_inpaint": {
+          "generalized": 7,
+          "mdl_adj_bits": -0.556,
+          "trials": 7
+        },
+        "s23_ray_projection": {
+          "generalized": 4,
+          "mdl_adj_bits": -0.333,
+          "trials": 4
+        },
+        "s23_row_col_algebra": {
+          "generalized": 4,
+          "mdl_adj_bits": -0.333,
+          "trials": 4
+        },
+        "s23_subgrid_select": {
+          "generalized": 7,
+          "mdl_adj_bits": -0.556,
+          "trials": 7
+        },
+        "s23_subpanel_algebra": {
+          "generalized": 28,
+          "mdl_adj_bits": -0.867,
+          "trials": 28
+        },
+        "s23_subpanel_fractal": {
+          "generalized": 2,
+          "mdl_adj_bits": 0.0,
+          "trials": 2
+        },
+        "s23_subpanel_select": {
+          "generalized": 2,
+          "mdl_adj_bits": 0.0,
+          "trials": 2
+        },
+        "s23_sym_highlight": {
+          "generalized": 4,
+          "mdl_adj_bits": 0.143,
+          "trials": 5
+        },
+        "s23_symbolic_canvas": {
+          "generalized": 23,
+          "mdl_adj_bits": -0.84,
+          "trials": 23
+        },
+        "s23_voronoi_motion": {
+          "generalized": 5,
+          "mdl_adj_bits": -0.429,
+          "trials": 5
+        }
+      },
+      "frozen": true,
+      "invented_lifted_macros": 24,
+      "object_or_panel_lifted_macros": 10,
+      "recorded_training_solves": 482,
+      "top_lifted_macros": [
+        {
+          "exec_instances": 6,
+          "holes": [
+            "#selector"
+          ],
+          "mdl_gain_bits": 124,
+          "name": "lifted_macro_00",
+          "skeleton": "('itl_color_map', ('LIFT_SEL:crop', 'x'))",
+          "support_count": 6,
+          "train_gen_precision": 0.9
+        },
+        {
+          "exec_instances": 6,
+          "holes": [
+            "#selector"
+          ],
+          "mdl_gain_bits": 80,
+          "name": "lifted_macro_01",
+          "skeleton": "('LIFT_SEL:crop', 'x')",
+          "support_count": 9,
+          "train_gen_precision": 0.8889
+        },
+        {
+          "exec_instances": 0,
+          "holes": [
+            "#color_role",
+            "#selector"
+          ],
+          "mdl_gain_bits": 62,
+          "name": "lifted_macro_02",
+          "skeleton": "('s23_obj_fill_holes', 'c8m', '#selector', '#color_role')",
+          "support_count": 2,
+          "train_gen_precision": 1.0
+        },
+        {
+          "exec_instances": 0,
+          "holes": [
+            "#color_role"
+          ],
+          "mdl_gain_bits": 62,
+          "name": "lifted_macro_03",
+          "skeleton": "('s23_panel_bool', 'NOR', '#color_role', '#color_role')",
+          "support_count": 5,
+          "train_gen_precision": 1.0
+        },
+        {
+          "exec_instances": 9,
+          "holes": [
+            "#dir"
+          ],
+          "mdl_gain_bits": 61,
+          "name": "lifted_macro_04",
+          "skeleton": "('LIFT_DIR:d4_flip', ('LIFT_DIR:d4_flip', ('scale_by_n_colors', 'x')))",
+          "support_count": 2,
+          "train_gen_precision": 1.0
+        },
+        {
+          "exec_instances": 9,
+          "holes": [
+            "#dir"
+          ],
+          "mdl_gain_bits": 58,
+          "name": "lifted_macro_05",
+          "skeleton": "('LIFT_DIR:d4_flip', ('LIFT_DIR:d4_rot', 'x'))",
+          "support_count": 3,
+          "train_gen_precision": 1.0
+        },
+        {
+          "exec_instances": 0,
+          "holes": [
+            "#color_role"
+          ],
+          "mdl_gain_bits": 52,
+          "name": "lifted_macro_06",
+          "skeleton": "('s23_obj_ca3x3', 'deduced_role', '1', '#color_role')",
+          "support_count": 4,
+          "train_gen_precision": 0.75
+        },
+        {
+          "exec_instances": 0,
+          "holes": [
+            "#selector"
+          ],
+          "mdl_gain_bits": 52,
+          "name": "lifted_macro_07",
+          "skeleton": "('s23_obj_crop_rec', 'c8s', '#selector', 'id')",
+          "support_count": 3,
+          "train_gen_precision": 1.0
+        },
+        {
+          "exec_instances": 0,
+          "holes": [
+            "#color_role"
+          ],
+          "mdl_gain_bits": 50,
+          "name": "lifted_macro_08",
+          "skeleton": "('s23_inpaint_crop', '#color_role', 'sym_hv')",
+          "support_count": 3,
+          "train_gen_precision": 1.0
+        },
+        {
+          "exec_instances": 0,
+          "holes": [
+            "#color_role",
+            "#selector"
+          ],
+          "mdl_gain_bits": 46,
+          "name": "lifted_macro_09",
+          "skeleton": "('s23_obj_halo', 'nb8', '#selector', '#color_role')",
+          "support_count": 2,
+          "train_gen_precision": 1.0
+        },
+        {
+          "exec_instances": 0,
+          "holes": [
+            "#color_role",
+            "#selector"
+          ],
+          "mdl_gain_bits": 46,
+          "name": "lifted_macro_10",
+          "skeleton": "('s23_obj_recolor', 'c4s', '#selector', '#color_role')",
+          "support_count": 3,
+          "train_gen_precision": 1.0
+        },
+        {
+          "exec_instances": 0,
+          "holes": [
+            "#color_role"
+          ],
+          "mdl_gain_bits": 46,
+          "name": "lifted_macro_11",
+          "skeleton": "('s23_panel_bool', 'OR', '#color_role', '#color_role')",
+          "support_count": 4,
+          "train_gen_precision": 1.0
+        },
+        {
+          "exec_instances": 9,
+          "holes": [
+            "#dir"
+          ],
+          "mdl_gain_bits": 34,
+          "name": "lifted_macro_12",
+          "skeleton": "('LIFT_DIR:d4_flip', ('LIFT_DIR:d4_flip', 'x'))",
+          "support_count": 2,
+          "train_gen_precision": 1.0
+        },
+        {
+          "exec_instances": 1,
+          "holes": [],
+          "mdl_gain_bits": 30,
+          "name": "lifted_macro_13",
+          "skeleton": "('itl_color_map', ('panels_nor', 'x'))",
+          "support_count": 3,
+          "train_gen_precision": 1.0
+        }
+      ]
+    },
+    "paired_deltas_pass_at_2": {
+      "s23_arc_full_minus_no_lifted_wake_sleep": {
+        "ci95_high": 0.0125,
+        "ci95_low": 0.0,
+        "delta": 0.005
+      },
+      "s23_arc_full_minus_no_object_subpanel_combinators": {
+        "ci95_high": 0.0425,
+        "ci95_low": 0.01,
+        "delta": 0.025
+      },
+      "s23_arc_full_minus_s20_baseline": {
+        "ci95_high": 0.05,
+        "ci95_low": 0.005,
+        "delta": 0.0275
+      }
+    },
+    "training_metrics": {
+      "elapsed_s": 399.104,
+      "mean_eclasses_merged": 261.36,
+      "mean_evals": 744.48,
+      "pair_accuracy_at_1": 0.4058,
+      "pair_accuracy_at_2": 0.4096,
+      "pass_at_1_ci95": {
+        "ci95_high": 0.435,
+        "ci95_low": 0.34,
+        "mean": 0.3875
+      },
+      "pass_at_1_rate": 0.3875,
+      "pass_at_1_solved": 155,
+      "pass_at_2_ci95": {
+        "ci95_high": 0.4475,
+        "ci95_low": 0.3525,
+        "mean": 0.4
+      },
+      "pass_at_2_rate": 0.4,
+      "pass_at_2_solved": 160,
+      "solved_sample_ids": [
+        "007bbfb7",
+        "00d62c1b",
+        "017c7c7b",
+        "0520fde7",
+        "05269061",
+        "05f2a901",
+        "06df4c85",
+        "08ed6ac7",
+        "09629e4f",
+        "0b148d64",
+        "0ca9ddb6",
+        "0d3d703e",
+        "0dfd9992",
+        "10fcaaa3",
+        "11852cab",
+        "1190e5a7",
+        "137eaa0f",
+        "178fcbfb",
+        "1b2d62fb",
+        "1c786137",
+        "1caeab9d",
+        "1cf80156",
+        "1e0a9b12",
+        "1f85a75f",
+        "1f876c06"
+      ],
+      "tasks_solved_with_macro": 0,
+      "tasks_using_macro": 0,
+      "total_tasks": 400,
+      "train_exact_count": 166,
+      "train_exact_generalization_precision": 0.9639
+    }
+  },
+  "peak_process_rss_mb": 134.586,
+  "peak_tracemalloc_mb": 36.806,
+  "protocol_version": "s23-disambiguated-synthesis-and-object-arc-v1",
+  "published_prior_references": {
+    "s18_humaneval_164_pass_at_1": {
+      "rate": 0.189,
+      "solved": 31,
+      "total": 164
+    },
+    "s18_mbpp_500_pass_at_1": {
+      "rate": 0.352,
+      "solved": 176,
+      "total": 500
+    },
+    "s20_arc_eval_400_pass_at_2": {
+      "rate": 0.1175,
+      "solved": 47,
+      "total": 400
+    },
+    "s20_arc_train_400_pass_at_2": {
+      "rate": 0.3125,
+      "solved": 125,
+      "total": 400
+    }
+  },
+  "stage": "S23",
+  "stage_memory_breakdown": {
+    "mode": "isolated_stage_workers",
+    "parent_peak_rss_mb": 68.641,
+    "part_a_peak_rss_mb": 98.258,
+    "part_a_peak_tracemalloc_mb": 25.016,
+    "part_b_peak_rss_mb": 134.586,
+    "part_b_peak_tracemalloc_mb": 36.806
+  },
+  "verdict": "S23_SUBSTANTIAL_GAINS_VERIFIED__SOME_PREREGISTERED_TARGETS_MISSED_HONESTLY_REPORTED"
+}
