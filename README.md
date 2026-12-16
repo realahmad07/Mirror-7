@@ -1790,4 +1790,13 @@ Completing Mirror 7's strictly CPU-native, non-neural research-to-production tra
   - **CLI Usage:** `python -m research.production_capstone_s25.cli --mode status` · `python -m research.production_capstone_s25.cli --mode ask --payload '{"question": "...", "sentences": ["..."]}'` · `python -m research.production_capstone_s25.cli --mode demo`
   - **Lazy Production HTTP Endpoints (`mirror7_backend/http_server.py`):** `GET /api/non_neural/status` (zero eager heavy cache loading) and `POST /api/non_neural/ask` (lazy multi-modal dispatch), preserving 100% backward compatibility with existing `mirror7_backend` routes.
   - **Reproduce, Docs & Master S0–S25 Verdict:** `PYTHONHASHSEED=0 python -m research.production_capstone_s25.evaluation.run_s25_capstone` · [Stage S25 Production Unification & Final Verdict](docs/67-stage-s25-production-unification-and-final-verdict.md) · [S25 Summary JSON](research/production_capstone_s25/reports/s25_summary.json).
+
+### Mirror 7 v2 (`Stages S26 – S32`): Non-Neural Claude-Competitor Architecture & Wave 1 Modules
+
+Building on the verified `S0–S25` kernel, Mirror 7 v2 introduces **5 foundational non-neural laws** (Dual-Fiber Distributional Quotient & Sheaf Bisimulation, Trace-Factored Bidirectional `egglog` CEGIS, Equivariant $D_4 \times S_{10}$ `2-WL` DPO Causal-Delta Induction, Truth-Locked Reversible CCG/RST Realization, and Linear-Logic HTN Active-Inference Dialogue) and **4 unified CPU-native technologies** designed to compete with frontier LLMs without neural networks, GPUs, or backpropagation:
+
+- **Master Blueprint & Adversarial Complexity Audit (`S26`–`S32`):** [Mirror 7 v2 Master Blueprint (`docs/68`)](docs/68-mirror7-v2-non-neural-claude-competitor-blueprint.md)
+- **Wave 1 Core Modules Implemented (`compileall` PASS; full benchmark verification & `S27`/`S29`–`S32` in progress):**
+  - **Stage S26 (`research/cvm_succinct_os_s26/`):** `.cvm2` Cognitive Virtual Memory container, succinct Wavelet `sr-index`, `CVMPager` CLOCK-Pro DMA pager, multi-corpus builder (`corpora_v2.py`), and `H-MIH` `10,240`-bit Dual-Fiber hypervector search engine (`hmih_index.py`).
+  - **Stage S28 (`research/tf_cegis_synthesis_s28/`):** Permissive-OSS / stdlib E-Stitch `code_crystal.py`, Liquid refinement `spec_compiler.py`, Trace-Factored Bidirectional `egglog` `tf_cegis.py`, STUN + 12 higher-order algorithmic skeletons (`skeletons_stun.py`), `synthesizer_s28.py`, evaluation harness (`evaluation/run_s28_experiment.py`), and test suite (`tests/test_s28_tf_cegis.py`).
 Prepared by @realahmad07
