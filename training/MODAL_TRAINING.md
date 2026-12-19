@@ -63,3 +63,19 @@ Modal billing is controlled by the account and resource usage, not by this scrip
 Check the Modal dashboard before and after each run. This initial runner is a
 V5 pilot only; V6 specialist training needs a separate verified loader and
 checkpoint-specific pipeline.
+
+
+## Run from GitHub Actions
+
+The repository also provides **Actions → Mirror V5 Modal Training → Run workflow**.
+Configure `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET` as repository Actions
+secrets. The workflow checks out current `main`, then invokes this runner.
+
+Choose `audit` first. It uses no GPU and validates both the dataset and checkpoint
+in the `mirror7-v5-training` Modal Volume. Choose `train` only after the audit
+passes and after checking Modal billing. The workflow limits training to 1–2
+epochs and a 1–40 minute subprocess timeout.
+
+Never put Modal credentials in the repository or chat. This runner is V5-only;
+do not supply a V6 checkpoint without independently verifying architecture and
+loader compatibility.
