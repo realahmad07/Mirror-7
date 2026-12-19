@@ -31,6 +31,15 @@ if REPO_ROOT not in sys.path:
 from mirror7_backend.service import BackendService
 
 
+def _green(text: str) -> str:
+    """Apply the CLI's green theme when writing to an interactive terminal."""
+    if not getattr(sys.stdout, "isatty", lambda: False)() or os.environ.get("NO_COLOR"):
+        return text
+    return f"\033[92m{text}\033[0m"
+
+
+
+
 def _close_backend_service(service: BackendService) -> None:
     """Release the mounted SQLite vault when a CLI session ends."""
     vault = getattr(service, "crystal_vault", None)
@@ -99,7 +108,7 @@ def format_response(res: dict) -> str:
 
 
 def run_interactive(session_id: str = "cli_local"):
-    print(BANNER)
+    print(_green(BANNER))
     print("Initializing Mirror 7 Backend Engine...")
     t0 = time.perf_counter()
     try:
@@ -110,13 +119,13 @@ def run_interactive(session_id: str = "cli_local"):
     init_ms = (time.perf_counter() - t0) * 1000
     st = svc.status()
     vault_rules = st.get("crystal", {}).get("rule_count", 0)
-    print(f"Backend Ready in {init_ms:.1f}ms! Loaded {vault_rules:,} rules into DiskCrystalVault.")
+    print(_green(f"Backend Ready in {init_ms:.1f}ms! Loaded {vault_rules:,} rules into DiskCrystalVault."))
     print(f"Active Session: '{session_id}' (Memory retention enabled)\n")
 
     try:
         while True:
             try:
-                raw = input("Mirror-7> ").strip()
+                raw = input(_green("Mirror-7> ")).strip()
             except (KeyboardInterrupt, EOFError):
                 print("\nExiting Mirror 7. Goodbye!")
                 break
@@ -372,7 +381,7 @@ def run_interactive(session_id: str = "cli_local"):
     
             # Standard Query
             res = svc.crystal_ask(raw, session_id=session_id)
-            print(format_response(res))
+            print(_green(format_response(res)))
             print()
     
     finally:
@@ -387,7 +396,7 @@ def run_oneshot(query: str, session_id: str = "cli_oneshot") -> int:
         return 2
     try:
         res = svc.crystal_ask(query, session_id=session_id)
-        print(format_response(res))
+        print(_green(format_response(res)))
         return 0
     finally:
         _close_backend_service(svc)
