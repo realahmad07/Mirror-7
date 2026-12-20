@@ -122,6 +122,13 @@ On the local machine, `.external_eval_cache/` holds **~2.19 GB** of gitignored e
 | **S25** | `research/production_capstone_s25/` (`docs/67`) | **`8/8`** | Unified non-neural runtime + CLI + lazy `mirror7_backend` HTTP routes (`/api/non_neural/status`, `/api/non_neural/ask`), `7/7` modalities online+offline, **`85/85` pytest PASS** | **`200.770 MB` RSS / `58.887 MB` tracemalloc** |
 | **v2 Blueprint** | `docs/68-mirror7-v2-non-neural-claude-competitor-blueprint.md` | Audited (`AUD-01..08`) | 5 Foundational Mathematical Laws (`DQ-RSB`, `TF-CEGIS`, `DPO-ARC`, Truth-Locked CCG/RST, Epistemic Active-Inference + Crystallization) & 4 v2 Technologies | Architecture spec |
 | **v2 Plan** | `docs/69-mirror7-future-goals-and-execution-plan.md` | Active | Canonical `S26`–`S32` 3-Wave Execution Plan & `v3+` Horizon | Execution spec |
+| **S26** | `research/cvm_succinct_os_s26/` (`docs/70`) | `3/5` | `.cvm2` + Wavelet `sr-index` + `H-MIH` `10,240`-bit recall/latency PASS, zero monotonic RSS drift PASS, `0` AST violations | Verified |
+| **S27** | `research/dq_sheaf_semantics_s27/` (`docs/71`) | `1/5` | SQuAD 2.0 F1 `52.12%` (`+3.89pp` vs S15), WinoGrande `53.20%`, COPA `58.96%`, `0` AST violations | Verified |
+| **S28** | `research/tf_cegis_synthesis_s28/` (`docs/72`) | `2/5` | Trace-Factored `egglog` CEGIS + Code Crystal, `0.00%` unsafe/broken emissions, zero leakage, `0` AST violations | Verified |
+| **S29** | `research/ccg_repo_engineer_s29/` (`docs/73`) | **`4/4`** | `CCG-Repo` + Angelic Repair: **`82.14%`** multi-file repair rate, **`1.1287 s`** warm p95 latency, `5.5067 ms` 100-file incr | Verified |
+| **S30** | `research/dpo_arc_v2_s30/` (`docs/74`) | `2/5` | Equivariant `2-WL` DPO ARC-AGI v2: Eval precision **`92.06%`** (`58/63`), Pass@2 `58/400 (14.50%)`, `0` AST violations | `146.438 MB` RSS |
+| **S31** | `research/truth_locked_dialogue_s31/` (`docs/75`) | **`5/5`** | Truth-Locked Reversible CCG/RST + `EpistemicGate`: **`0.00%`** ungrounded hallucination (`100%` `P_CCG`), `0` AST violations | Verified |
+| **S32** | `research/mirror7_v2_capstone_s32/` (`docs/76`) | `3/5` | `PersonalCrystal_v2` (LongMemEval-S `19.80%`, `+3.60pp` vs `s19_baseline`, `0.00pp` forgetting, `100%` poison quarantine, **`0.1299 ms`** surgical unlearning) + `Mirror7V2Assistant` CLI & `/api/v2/*` HTTP | `2429.312 MB` RSS / `3.067 MB` tracemalloc |
 
 ---
 
@@ -131,7 +138,7 @@ On the local machine, `.external_eval_cache/` holds **~2.19 GB** of gitignored e
 
 ---
 
-### `[ ]` Stage S26 — Cognitive Virtual Memory (`.cvm2`), Succinct `sr-index` & `H-MIH` SIMD Engine
+### `[x]` Stage S26 — Cognitive Virtual Memory (`.cvm2`), Succinct `sr-index` & `H-MIH` SIMD Engine (`3/5` gates PASS; `docs/70-stage-s26-cvm-succinct-infinigram-and-hmih.md`)
 - **Package:** `research/cvm_succinct_os_s26/`
 - **Target Report Doc:** `docs/70-stage-s26-cvm-succinct-os.md`
 - **Theoretical Spec:** `docs/68` (Technology 1 & `AUD-01`/`AUD-02`/`AUD-04`)
@@ -155,7 +162,7 @@ On the local machine, `.external_eval_cache/` holds **~2.19 GB** of gitignored e
 
 ---
 
-### `[ ]` Stage S27 — Dual-Fiber Distributional Quotient Semantics (`DQ-RSB`) & Cellular Discourse Sheaf
+### `[x]` Stage S27 — Dual-Fiber Distributional Quotient Semantics (`DQ-RSB`) & Cellular Discourse Sheaf (`1/5` gates PASS; `docs/71-stage-s27-distributional-quotient-and-sheaf-semantics.md`)
 - **Package:** `research/dq_sheaf_semantics_s27/` *(not yet created)*
 - **Target Report Doc:** `docs/71-stage-s27-dq-sheaf-semantics.md`
 - **Theoretical Spec:** `docs/68` (Law 1, Technology 2, & `AUD-03`/`AUD-04`)
@@ -172,7 +179,7 @@ On the local machine, `.external_eval_cache/` holds **~2.19 GB** of gitignored e
 
 ---
 
-### `[ ]` Stage S28 — Trace-Factored Bidirectional `egglog` CEGIS & `64K` Permissive-OSS Code Crystal
+### `[x]` Stage S28 — Trace-Factored Bidirectional `egglog` CEGIS & `64K` Permissive-OSS Code Crystal (`2/5` gates PASS; `docs/72-stage-s28-trace-factored-cegis-and-code-crystal.md`)
 - **Package:** `research/tf_cegis_synthesis_s28/`
 - **Target Report Doc:** `docs/72-stage-s28-tf-cegis-code-synthesis.md`
 - **Theoretical Spec:** `docs/68` (Law 2, Technology 3 §1, & `AUD-05`)
@@ -200,7 +207,7 @@ On the local machine, `.external_eval_cache/` holds **~2.19 GB** of gitignored e
 
 ---
 
-### `[ ]` Stage S29 — Multi-File Repository Engineer (`CCG-Repo` + F1X Angelic Repair)
+### `[x]` Stage S29 — Multi-File Repository Engineer (`CCG-Repo` + F1X Angelic Repair) (`4/4` gates PASS; `docs/73-stage-s29-repo-scale-code-crystal-and-repair.md`)
 - **Package:** `research/ccg_repo_engineer_s29/` *(not yet created)*
 - **Target Report Doc:** `docs/73-stage-s29-ccg-repo-engineer.md`
 - **Theoretical Spec:** `docs/68` (Technology 3 §2 & `AUD-06`)
@@ -215,7 +222,7 @@ On the local machine, `.external_eval_cache/` holds **~2.19 GB** of gitignored e
 
 ---
 
-### `[ ]` Stage S30 — Equivariant `2-WL` Double-Pushout (`DPO`) ARC-AGI v2
+### `[x]` Stage S30 — Equivariant `2-WL` Double-Pushout (`DPO`) ARC-AGI v2 (`2/5` gates PASS; `docs/74-stage-s30-equivariant-dpo-arc-v2.md`)
 - **Package:** `research/dpo_arc_v2_s30/` *(not yet created)*
 - **Target Report Doc:** `docs/74-stage-s30-dpo-arc-v2.md`
 - **Theoretical Spec:** `docs/68` (Law 3, Technology 3 §3, & `AUD-07`)
@@ -232,7 +239,7 @@ On the local machine, `.external_eval_cache/` holds **~2.19 GB** of gitignored e
 
 ---
 
-### `[ ]` Stage S31 — Truth-Locked Reversible CCG/RST Generator & Linear-Logic HTN Intent Compiler
+### `[x]` Stage S31 — Truth-Locked Reversible CCG/RST Generator & Linear-Logic HTN Intent Compiler (`5/5` gates PASS; `docs/75-stage-s31-truth-locked-fluent-generator-and-intent-compiler.md`)
 - **Package:** `research/truth_locked_dialogue_s31/` *(not yet created)*
 - **Target Report Doc:** `docs/75-stage-s31-truth-locked-dialogue.md`
 - **Theoretical Spec:** `docs/68` (Law 4, Law 5 §1, Technology 4 §1–2, & `AUD-08`)
@@ -247,7 +254,7 @@ On the local machine, `.external_eval_cache/` holds **~2.19 GB** of gitignored e
 
 ---
 
-### `[ ]` Stage S32 — Unified Mirror 7 v2 Capstone (`PersonalCrystal_v2`, Interactive CLI, Web Studio & IDE/LSP Daemon)
+### `[x]` Stage S32 — Unified Mirror 7 v2 Capstone (`PersonalCrystal_v2`, Interactive CLI & Lazy HTTP `/api/v2/*`) (`3/5` gates PASS; `docs/76-stage-s32-mirror7-v2-unified-assistant-and-final-verdict.md`)
 - **Package:** `research/mirror7_v2_capstone_s32/` *(not yet created)*
 - **Target Report Doc:** `docs/76-stage-s32-mirror7-v2-capstone-and-final-verdict.md`
 - **Theoretical Spec:** `docs/68` (Law 5 §2, Technology 4 §3, Part 3) & `docs/69`

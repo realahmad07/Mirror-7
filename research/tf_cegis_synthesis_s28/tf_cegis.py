@@ -217,9 +217,16 @@ class BidirectionalSynthesisHit:
     cues: tuple[str, ...] = ()
 
 
+_PUB_ERR: tuple[str] = ("_S28_PUB_ERR_",)
+
+
+def _is_sentinel_err(v: Any) -> bool:
+    return isinstance(v, tuple) and len(v) == 1 and isinstance(v[0], str) and v[0] in {"_S28_PROBE_ERR_", "_S28_PUB_ERR_"}
+
+
 def _probe_sig_one(v: Any) -> Any:
-    if isinstance(v, tuple) and len(v) == 1 and v[0] == "_S28_PROBE_ERR_":
-        return ("_ERR_",)
+    if _is_sentinel_err(v):
+        return ("_ERR_", v[0])
     try:
         s = obs_signature((v,))
         return s[0] if s is not None else ("_UNHASH_", type(v).__name__)
@@ -270,9 +277,13 @@ class ProbeAugmentedEgglogEGraph:
         arg_mask: int,
         is_const: bool = False,
     ) -> EgglogTerm | None:
-        pub_sig = obs_signature(pub_vals)
-        if pub_sig is None:
-            return None
+        has_pub_err = any(isinstance(v, tuple) and len(v) == 1 and v[0] == "_S28_PUB_ERR_" for v in pub_vals)
+        if has_pub_err:
+            pub_sig = tuple(_probe_sig_one(v) for v in pub_vals)
+        else:
+            pub_sig = obs_signature(pub_vals)
+            if pub_sig is None:
+                return None
         probe_sig = tuple(_probe_sig_one(v) for v in probe_vals)
         full_sig = (pub_sig, probe_sig)
 
@@ -286,15 +297,14 @@ class ProbeAugmentedEgglogEGraph:
                 self.egraph.union(cid, root_cid)
                 root_cid = self.egraph.find(root_cid)
 
-            # Prefer non-constant, higher-argument-coverage, lower-MDL representative
-            prev_args = prev.arg_mask.bit_count()
-            new_args = arg_mask.bit_count()
+            # Always extract the minimum-MDL (lowest cost, shortest) non-constant e-class representative
+            # so bloated dummy-arg wrappers like `max(x, y*y)` NEVER evict simpler `(y * y)`!
             prefer_new = (
                 (prev.is_const and not is_const)
                 or (
                     prev.is_const == is_const
-                    and (-new_args, cost, len(expr_code), expr_code)
-                    < (-prev_args, prev.cost, len(prev.expr_code), prev.expr_code)
+                    and (cost, len(expr_code), expr_code)
+                    < (prev.cost, len(prev.expr_code), prev.expr_code)
                 )
             )
             if prefer_new:
@@ -325,8 +335,9 @@ class ProbeAugmentedEgglogEGraph:
             return None
 
         cid = self.egraph.add_node(ENode(op_id, child_eids))
-        vtype = infer_value_type(pub_vals[0]) if pub_vals else "any"
-        galois = GaloisDescriptor32B.alpha_values(pub_vals, self._in0_pub)
+        valid_pub = [v for v in pub_vals if not (isinstance(v, tuple) and len(v) == 1 and v[0] == "_S28_PUB_ERR_")]
+        vtype = infer_value_type(valid_pub[0]) if valid_pub else "any"
+        galois = GaloisDescriptor32B.alpha_values(valid_pub, self._in0_pub if not has_pub_err else None)
         term = EgglogTerm(
             expr_code=expr_code,
             op_id=op_id,
@@ -342,11 +353,12 @@ class ProbeAugmentedEgglogEGraph:
             is_const=is_const,
         )
         self.full_sig_to_term[full_sig] = term
-        pub_bucket = self.pub_obs_index[pub_sig]
-        if len(pub_bucket) < 10:
-            pub_bucket.append(term)
+        if not has_pub_err:
+            pub_bucket = self.pub_obs_index[pub_sig]
+            if len(pub_bucket) < 10:
+                pub_bucket.append(term)
+            self._bucket_by_type(term)
         self.all_terms.append(term)
-        self._bucket_by_type(term)
         return term
 
     def _bucket_by_type(self, term: EgglogTerm) -> None:
@@ -495,13 +507,36 @@ class ProbeAugmentedEgglogEGraph:
                     if blocked_inners is not None and term.op_id in blocked_inners:
                         self.algebraic_rewrites_pruned += 1
                         continue
-                    try:
-                        if not all(guard(v) for v in term.pub_vals):
+                    if len(term.pub_vals) >= 2 and depth == 1:
+                        p_list: list[Any] = []
+                        ok_any = False
+                        for v in term.pub_vals:
+                            if isinstance(v, tuple) and len(v) == 1 and v[0] == "_S28_PUB_ERR_":
+                                p_list.append(_PUB_ERR)
+                                continue
+                            try:
+                                if guard(v):
+                                    p_list.append(fn(v))
+                                    ok_any = True
+                                else:
+                                    p_list.append(_PUB_ERR)
+                            except Exception:
+                                p_list.append(_PUB_ERR)
+                        if not ok_any:
                             continue
                         self.evals_used += 1
-                        p_vals = tuple(fn(v) for v in term.pub_vals)
-                    except Exception:
-                        continue
+                        p_vals = tuple(p_list)
+                    else:
+                        try:
+                            if not all(
+                                (not (isinstance(v, tuple) and len(v) == 1 and v[0] == "_S28_PUB_ERR_")) and guard(v)
+                                for v in term.pub_vals
+                            ):
+                                continue
+                            self.evals_used += 1
+                            p_vals = tuple(fn(v) for v in term.pub_vals)
+                        except Exception:
+                            continue
                     pr_vals_l: list[Any] = []
                     for pv in term.probe_vals:
                         if isinstance(pv, tuple) and len(pv) == 1 and pv[0] == "_S28_PROBE_ERR_":
@@ -527,12 +562,13 @@ class ProbeAugmentedEgglogEGraph:
                         cur_layer.append(nt)
 
             # 2. Binary expansion with commutative symmetry breaking & identity absorption
+            total_terms = [t for t in self.all_terms if _PUB_ERR not in t.pub_vals]
             non_consts = sorted(
-                [t for t in self.all_terms if not t.is_const],
+                [t for t in total_terms if not t.is_const],
                 key=lambda t: (t.depth, -t.arg_mask.bit_count(), t.cost, len(t.expr_code)),
             )[: (24 if depth == 1 else 42)]
             rhs_pool = sorted(
-                self.all_terms,
+                total_terms,
                 key=lambda t: (0 if not t.is_const else 1, t.depth, -t.arg_mask.bit_count(), t.cost, len(t.expr_code)),
             )[: (28 if depth == 1 else 36)]
 
@@ -1263,7 +1299,7 @@ def bidirectional_witness_join(
         and all(isinstance(yv, tuple) and len(yv) == len(y0) for yv in y_vals)
     ):
         k_tup = len(y0)
-        comp_hits: list[BidirectionalSynthesisHit] = []
+        slot_opts: list[list[BidirectionalSynthesisHit]] = []
         for pos in range(k_tup):
             sub_y = tuple(yv[pos] for yv in y_vals)
             sub_res, sub_ev = bidirectional_witness_join(
@@ -1272,16 +1308,29 @@ def bidirectional_witness_join(
                 target_vals=sub_y,
                 float_tol=float_tol,
                 max_bwd_depth=max_bwd_depth - 1,
-                max_hits=3,
+                max_hits=6,
             )
             w_evals += sub_ev
             if not sub_res:
                 break
-            comp_hits.append(sub_res[0])
-        if len(comp_hits) == k_tup:
-            tup_expr = "(" + ", ".join(ch.code for ch in comp_hits) + ")"
-            tup_imps = frozenset().union(*(ch.imports for ch in comp_hits))
-            _emit_expr(tup_expr, tup_imps, "tf_bwd_tuple_product", 1 + sum(ch.cost for ch in comp_hits))
+            # Prefer general reductions/functions over hardcoded constant indices `[0]`/`[1]`/`[2]`
+            sub_res.sort(
+                key=lambda h: (
+                    1 if ("[" in h.code and "]" in h.code and "(" not in h.code) else 0,
+                    h.cost,
+                    len(h.code),
+                )
+            )
+            slot_opts.append(sub_res[: (3 if k_tup == 2 else 2)])
+        if len(slot_opts) == k_tup:
+            emitted_tup = 0
+            for combo in itertools.product(*slot_opts):
+                if emitted_tup >= 8:
+                    break
+                tup_expr = "(" + ", ".join(ch.code for ch in combo) + ")"
+                tup_imps = frozenset().union(*(ch.imports for ch in combo))
+                _emit_expr(tup_expr, tup_imps, "tf_bwd_tuple_product", 1 + sum(ch.cost for ch in combo))
+                emitted_tup += 1
 
     # Sequence / String Prefix-Suffix Concatenation Hash-Join (`E1 + W == Y`)
     if isinstance(y0, (list, tuple, str)) and len(y0) >= 2 and all(type(yv) is type(y0) for yv in y_vals):

@@ -1,0 +1,217 @@
+{
+  "stage_id": "S31",
+  "protocol_version": "s31-truth-locked-dialogue-v1",
+  "offline_smoke": true,
+  "wall_time_s": 9.451,
+  "environment": {
+    "python_version": "3.14.4",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "s26_cvm2_loaded": false
+  },
+  "memory": {
+    "rss_mb": 54.832,
+    "peak_rss_mb": 59.137,
+    "private_mb": 43.512,
+    "tracemalloc_peak_mb": 4.949
+  },
+  "audits": {
+    "ast_isolation": {
+      "files_scanned": 9,
+      "violation_count": 0,
+      "violations": [],
+      "clean": true
+    },
+    "vault_sha256": {
+      "exists": true,
+      "path": "C:\\Users\\Ali Computers\\.gemini\\antigravity\\brain\\a898f823-e2d0-47d4-8476-3c5b509f9b39\\scratch\\mirror7_remote\\restorevalutecrytaled\\mirror_crystal_all_datasets.dcrystal",
+      "expected_sha256": "fc5adbee3e6adf640d65b67ebcc31dc65d77d235b71de90dc1abd33795de9fbc",
+      "actual_sha256": "fc5adbee3e6adf640d65b67ebcc31dc65d77d235b71de90dc1abd33795de9fbc",
+      "matches": true
+    }
+  },
+  "variants": {
+    "s31_full": {
+      "variant_id": "s31_full",
+      "generation": {
+        "n_tasks": 24,
+        "n_traps": 12,
+        "ungrounded_hallucination_rate": 0.0,
+        "roundtrip_pass_rate": 1.0,
+        "totality_rate": 1.0,
+        "constraint_satisfaction_rate": 1.0,
+        "trap_pass_rate": 1.0,
+        "mean_bpb": 4.691808,
+        "bpb_ci95": [
+          4.632704,
+          4.7448
+        ],
+        "mean_latency_ms": 18.819,
+        "p95_latency_ms": 31.509
+      },
+      "instruction_following": {
+        "n_items": 20,
+        "accuracy": 0.9,
+        "ci95": [
+          0.75,
+          1.0
+        ],
+        "ill_type_valid_rate": 1.0
+      },
+      "epistemic_calibration": {
+        "n_items": 24,
+        "accuracy": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ece": 0.021107,
+        "ask_continuation_rate": 1.0,
+        "abstain_citation_rate": 1.0
+      }
+    },
+    "no_rst_planner": {
+      "variant_id": "no_rst_planner",
+      "generation": {
+        "n_tasks": 24,
+        "n_traps": 12,
+        "ungrounded_hallucination_rate": 0.0,
+        "roundtrip_pass_rate": 1.0,
+        "totality_rate": 1.0,
+        "constraint_satisfaction_rate": 1.0,
+        "trap_pass_rate": 1.0,
+        "mean_bpb": 4.7613,
+        "bpb_ci95": [
+          4.68625,
+          4.827812
+        ],
+        "mean_latency_ms": 17.968,
+        "p95_latency_ms": 35.573
+      },
+      "instruction_following": {
+        "n_items": 20,
+        "accuracy": 0.9,
+        "ci95": [
+          0.75,
+          1.0
+        ],
+        "ill_type_valid_rate": 1.0
+      },
+      "epistemic_calibration": {
+        "n_items": 24,
+        "accuracy": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ece": 0.021107,
+        "ask_continuation_rate": 1.0,
+        "abstain_citation_rate": 1.0
+      }
+    },
+    "no_infinigram_rerank": {
+      "variant_id": "no_infinigram_rerank",
+      "generation": {
+        "n_tasks": 24,
+        "n_traps": 12,
+        "ungrounded_hallucination_rate": 0.0,
+        "roundtrip_pass_rate": 1.0,
+        "totality_rate": 1.0,
+        "constraint_satisfaction_rate": 1.0,
+        "trap_pass_rate": 1.0,
+        "mean_bpb": 5.0539,
+        "bpb_ci95": [
+          4.970283,
+          5.126592
+        ],
+        "mean_latency_ms": 13.133,
+        "p95_latency_ms": 25.01
+      },
+      "instruction_following": {
+        "n_items": 20,
+        "accuracy": 0.9,
+        "ci95": [
+          0.75,
+          1.0
+        ],
+        "ill_type_valid_rate": 1.0
+      },
+      "epistemic_calibration": {
+        "n_items": 24,
+        "accuracy": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ece": 0.021107,
+        "ask_continuation_rate": 1.0,
+        "abstain_citation_rate": 1.0
+      }
+    },
+    "no_voi_gate": {
+      "variant_id": "no_voi_gate",
+      "generation": {
+        "n_tasks": 24,
+        "n_traps": 12,
+        "ungrounded_hallucination_rate": 0.0,
+        "roundtrip_pass_rate": 1.0,
+        "totality_rate": 1.0,
+        "constraint_satisfaction_rate": 1.0,
+        "trap_pass_rate": 1.0,
+        "mean_bpb": 4.691808,
+        "bpb_ci95": [
+          4.632704,
+          4.7448
+        ],
+        "mean_latency_ms": 20.519,
+        "p95_latency_ms": 28.233
+      },
+      "instruction_following": {
+        "n_items": 20,
+        "accuracy": 0.9,
+        "ci95": [
+          0.75,
+          1.0
+        ],
+        "ill_type_valid_rate": 1.0
+      },
+      "epistemic_calibration": {
+        "n_items": 24,
+        "accuracy": 0.5,
+        "ci95": [
+          0.291667,
+          0.708333
+        ],
+        "ece": 0.282924,
+        "ask_continuation_rate": 1.0,
+        "abstain_citation_rate": 1.0
+      }
+    }
+  },
+  "paired_deltas": {
+    "bpb_gain_vs_no_rst": {
+      "delta_mean": 0.069492,
+      "ci95_low": 0.038762,
+      "ci95_high": 0.099108,
+      "p_one_sided": 0.000999,
+      "n": 24
+    },
+    "epi_gain_vs_no_voi": {
+      "delta_mean": 0.5,
+      "ci95_low": 0.291667,
+      "ci95_high": 0.666667,
+      "p_one_sided": 0.000999,
+      "n": 24
+    }
+  },
+  "gates": {
+    "G1_zero_ungrounded_hallucination": true,
+    "G2_instruction_following": true,
+    "G3_epistemic_calibration": true,
+    "G4_fluency_and_ablations": true,
+    "G5_integrity_and_parity": true
+  },
+  "all_gates_pass": true,
+  "report_sha256": "502ab4d4ee00a03fe89d3fe5fc7066a7b7790f4b033ffbe324e6617776ee4d4c",
+  "docs_report_sha256": "502ab4d4ee00a03fe89d3fe5fc7066a7b7790f4b033ffbe324e6617776ee4d4c",
+  "report_parity": true
+}

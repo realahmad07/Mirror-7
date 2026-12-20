@@ -1,0 +1,253 @@
+{
+  "protocol_version": "s30-equivariant-2wl-dpo-arc-v2",
+  "mode": "full_arc_agi_1_zero_shot",
+  "verdict": "S30_PREREGISTERED_GATES_PARTIAL_OR_FAILED",
+  "gates_passed": 2,
+  "gates_total": 5,
+  "total_wall_s": 2002.078,
+  "peak_process_rss_mb": 146.438,
+  "peak_tracemalloc_mb": 39.059,
+  "ast_audit": {
+    "passed": true,
+    "scanned_files": 9,
+    "violations": []
+  },
+  "dcrystal": {
+    "exists": true,
+    "sha256": "fc5adbee3e6adf640d65b67ebcc31dc65d77d235b71de90dc1abd33795de9fbc",
+    "expected_sha256": "fc5adbee3e6adf640d65b67ebcc31dc65d77d235b71de90dc1abd33795de9fbc",
+    "verified": true
+  },
+  "provenance": {
+    "source_url": "https://github.com/fchollet/ARC-AGI",
+    "license_name": "Apache-2.0",
+    "license_verified": true,
+    "archive_sha256": "41d34778e944fe3a6e8192a6b3777d0c78818839b4fb6db98526f129781b2c58",
+    "training_manifest_sha256": "9f8b926460cc4b0e44f9811fdd5a76604e39c5c7e20bef16d0aa0253ab7678f1",
+    "evaluation_manifest_sha256": "56b4cda413975206b9ef63feedf8727ab5d39031076b6e3aa548c2ddf9486e9f",
+    "training_count": 400,
+    "evaluation_count": 400,
+    "checksums_verified": true
+  },
+  "train_wake_sleep": {
+    "metrics": {
+      "variant": "s30_train_wake_sleep",
+      "tasks": 400,
+      "pass_at_2": 160,
+      "pass_at_2_rate": 0.4,
+      "pass_at_2_ci95": {
+        "mean": 0.4,
+        "ci95_low": 0.3525,
+        "ci95_high": 0.4475
+      },
+      "pass_at_1": 156,
+      "pass_at_1_rate": 0.39,
+      "pass_at_1_ci95": {
+        "mean": 0.39,
+        "ci95_low": 0.3375,
+        "ci95_high": 0.44
+      },
+      "train_exact_count": 166,
+      "precision": 0.9639,
+      "dpo_solved_count": 10,
+      "s23_fallback_count": 156,
+      "mean_evals": 744.5,
+      "mean_ms_per_task": 1216.96,
+      "wall_time_s": 487.251
+    },
+    "dpo_sleep": {
+      "recorded_solves": 10,
+      "invented_lifted_dpo_rules": 0,
+      "before_mdl_bits": 69,
+      "after_mdl_bits": 69,
+      "compression_ratio": 1.0
+    },
+    "s23_sleep": {
+      "recorded_solves": 482,
+      "invented_lifted_macros": 24,
+      "executable_dsl_macros": 14,
+      "object_or_panel_lifted_macros": 10,
+      "before_mdl_bits": 9387,
+      "after_mdl_bits": 8312,
+      "compression_ratio": 0.8855
+    },
+    "dpo_library_frozen": true,
+    "s23_library_frozen": true
+  },
+  "eval_ablations": {
+    "s30_full": {
+      "variant": "s30_full",
+      "tasks": 400,
+      "pass_at_2": 58,
+      "pass_at_2_rate": 0.145,
+      "pass_at_2_ci95": {
+        "mean": 0.145,
+        "ci95_low": 0.11,
+        "ci95_high": 0.1825
+      },
+      "pass_at_1": 56,
+      "pass_at_1_rate": 0.14,
+      "pass_at_1_ci95": {
+        "mean": 0.14,
+        "ci95_low": 0.1075,
+        "ci95_high": 0.175
+      },
+      "train_exact_count": 63,
+      "precision": 0.9206,
+      "dpo_solved_count": 0,
+      "s23_fallback_count": 63,
+      "mean_evals": 825.69,
+      "mean_ms_per_task": 1798.23,
+      "wall_time_s": 719.843
+    },
+    "dpo_only": {
+      "variant": "dpo_only",
+      "tasks": 400,
+      "pass_at_2": 0,
+      "pass_at_2_rate": 0.0,
+      "pass_at_2_ci95": {
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "pass_at_1": 0,
+      "pass_at_1_rate": 0.0,
+      "pass_at_1_ci95": {
+        "mean": 0.0,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0
+      },
+      "train_exact_count": 0,
+      "precision": 0.0,
+      "dpo_solved_count": 0,
+      "s23_fallback_count": 0,
+      "mean_evals": 0.0,
+      "mean_ms_per_task": 359.67,
+      "wall_time_s": 144.318
+    },
+    "no_symmetry_quotient": {
+      "variant": "no_symmetry_quotient",
+      "tasks": 400,
+      "pass_at_2": 58,
+      "pass_at_2_rate": 0.145,
+      "pass_at_2_ci95": {
+        "mean": 0.145,
+        "ci95_low": 0.11,
+        "ci95_high": 0.1825
+      },
+      "pass_at_1": 56,
+      "pass_at_1_rate": 0.14,
+      "pass_at_1_ci95": {
+        "mean": 0.14,
+        "ci95_low": 0.1075,
+        "ci95_high": 0.175
+      },
+      "train_exact_count": 63,
+      "precision": 0.9206,
+      "dpo_solved_count": 1,
+      "s23_fallback_count": 62,
+      "mean_evals": 825.69,
+      "mean_ms_per_task": 309.34,
+      "wall_time_s": 124.096
+    },
+    "no_lifted_library": {
+      "variant": "no_lifted_library",
+      "tasks": 400,
+      "pass_at_2": 56,
+      "pass_at_2_rate": 0.14,
+      "pass_at_2_ci95": {
+        "mean": 0.14,
+        "ci95_low": 0.105,
+        "ci95_high": 0.1775
+      },
+      "pass_at_1": 54,
+      "pass_at_1_rate": 0.135,
+      "pass_at_1_ci95": {
+        "mean": 0.135,
+        "ci95_low": 0.1025,
+        "ci95_high": 0.1675
+      },
+      "train_exact_count": 61,
+      "precision": 0.918,
+      "dpo_solved_count": 1,
+      "s23_fallback_count": 60,
+      "mean_evals": 747.45,
+      "mean_ms_per_task": 988.42,
+      "wall_time_s": 395.722
+    },
+    "s23_baseline": {
+      "variant": "s23_baseline",
+      "tasks": 400,
+      "pass_at_2": 58,
+      "pass_at_2_rate": 0.145,
+      "pass_at_2_ci95": {
+        "mean": 0.145,
+        "ci95_low": 0.11,
+        "ci95_high": 0.1825
+      },
+      "pass_at_1": 56,
+      "pass_at_1_rate": 0.14,
+      "pass_at_1_ci95": {
+        "mean": 0.14,
+        "ci95_low": 0.1075,
+        "ci95_high": 0.175
+      },
+      "train_exact_count": 63,
+      "precision": 0.9206,
+      "dpo_solved_count": 0,
+      "s23_fallback_count": 63,
+      "mean_evals": 825.69,
+      "mean_ms_per_task": 0.01,
+      "wall_time_s": 0.185
+    }
+  },
+  "paired_comparisons": {
+    "s30_full_minus_dpo_only": {
+      "delta": 0.145,
+      "ci95_low": 0.11,
+      "ci95_high": 0.18
+    },
+    "s30_full_minus_no_symmetry_quotient": {
+      "delta": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    },
+    "s30_full_minus_no_lifted_library": {
+      "delta": 0.005,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0125
+    },
+    "s30_full_minus_s23_baseline": {
+      "delta": 0.0,
+      "ci95_low": 0.0,
+      "ci95_high": 0.0
+    }
+  },
+  "gates": {
+    "G1_eval_pass_at_2_ge_34pct": {
+      "requirement": "Zero-shot Eval Pass@2 >= 34.0% (>= 136/400)",
+      "observed": "58/400 (14.50%)",
+      "passed": false
+    },
+    "G2_eval_precision_ge_90pct": {
+      "requirement": "Eval Pass@2 precision >= 90.0%",
+      "observed": "92.06% (58/63)",
+      "passed": true
+    },
+    "G3_strictly_beats_s23_58": {
+      "requirement": "Strictly beats S23 58/400 with positive bootstrap CI",
+      "observed": "58 vs 58 (CI [+0.00pp, +0.00pp])",
+      "passed": false
+    },
+    "G4_positive_ablation_deltas": {
+      "requirement": "s30_full > dpo_only, no_symmetry_quotient, no_lifted_library, s23_baseline",
+      "observed": "dpo_only=0, no_symmetry_quotient=58, no_lifted_library=56, s23_baseline=58",
+      "passed": false
+    },
+    "G5_integrity_and_parity": {
+      "requirement": "AST clean, .dcrystal untouched, libraries frozen",
+      "observed": "ast=True, dcrystal=True, frozen=True",
+      "passed": true
+    }
+  }
+}

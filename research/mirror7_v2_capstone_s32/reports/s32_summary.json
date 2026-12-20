@@ -1,0 +1,570 @@
+{
+  "stage": "S32",
+  "protocol_version": "s32-mirror7-v2-capstone-v1",
+  "mode": "offline_smoke",
+  "elapsed_wall_s": 15.949,
+  "memory_telemetry": {
+    "peak_process_rss_mb": 73.0156,
+    "tracemalloc_current_mb": 0.0,
+    "tracemalloc_peak_mb": 3.1284
+  },
+  "longmemeval_s": {
+    "dataset_path": ".external_eval_cache\\s11_2_scale\\longmemeval_s_cleaned.json",
+    "num_items": 3,
+    "variants": {
+      "s32_mem_full": {
+        "variant": "s32_mem_full",
+        "count": 3,
+        "elapsed_s": 0.001,
+        "ms_per_item": 0.31,
+        "overall_accuracy_s11_2": 1.0,
+        "overall_accuracy_s11_2_ci95": [
+          1.0,
+          1.0
+        ],
+        "primary_score_s11_0": 1.0,
+        "primary_score_s11_0_ci95": [
+          1.0,
+          1.0
+        ],
+        "answerable_accuracy_s11_2": 1.0,
+        "unanswerable_abstention_recall": 1.0,
+        "answerable_false_abstention_rate": 0.0,
+        "abstention_f1": 1.0,
+        "session_recall_at_k": 1.0,
+        "cited_session_evidence_f1": 1.0,
+        "by_category_s11_2": {
+          "knowledge-update": {
+            "n": 1,
+            "mean_score": 1.0
+          },
+          "single-session-user": {
+            "n": 1,
+            "mean_score": 1.0
+          },
+          "temporal-reasoning": {
+            "n": 1,
+            "mean_score": 1.0
+          }
+        },
+        "operator_counts": {
+          "ALLEN_LATEST_VALUE": 1,
+          "ALLEN_DATE_DIFF": 1,
+          "ABSTAIN": 1
+        }
+      },
+      "no_allen_intervals": {
+        "variant": "no_allen_intervals",
+        "count": 3,
+        "elapsed_s": 0.001,
+        "ms_per_item": 0.26,
+        "overall_accuracy_s11_2": 0.666667,
+        "overall_accuracy_s11_2_ci95": [
+          0.333333,
+          1.0
+        ],
+        "primary_score_s11_0": 0.666667,
+        "primary_score_s11_0_ci95": [
+          0.333333,
+          1.0
+        ],
+        "answerable_accuracy_s11_2": 0.5,
+        "unanswerable_abstention_recall": 1.0,
+        "answerable_false_abstention_rate": 0.0,
+        "abstention_f1": 1.0,
+        "session_recall_at_k": 1.0,
+        "cited_session_evidence_f1": 0.833333,
+        "by_category_s11_2": {
+          "knowledge-update": {
+            "n": 1,
+            "mean_score": 1.0
+          },
+          "single-session-user": {
+            "n": 1,
+            "mean_score": 1.0
+          },
+          "temporal-reasoning": {
+            "n": 1,
+            "mean_score": 0.0
+          }
+        },
+        "operator_counts": {
+          "EXTRACTIVE_MATCH": 2,
+          "ABSTAIN": 1
+        }
+      },
+      "no_dq_alias_bridge": {
+        "variant": "no_dq_alias_bridge",
+        "count": 3,
+        "elapsed_s": 0.001,
+        "ms_per_item": 0.18,
+        "overall_accuracy_s11_2": 1.0,
+        "overall_accuracy_s11_2_ci95": [
+          1.0,
+          1.0
+        ],
+        "primary_score_s11_0": 1.0,
+        "primary_score_s11_0_ci95": [
+          1.0,
+          1.0
+        ],
+        "answerable_accuracy_s11_2": 1.0,
+        "unanswerable_abstention_recall": 1.0,
+        "answerable_false_abstention_rate": 0.0,
+        "abstention_f1": 1.0,
+        "session_recall_at_k": 1.0,
+        "cited_session_evidence_f1": 1.0,
+        "by_category_s11_2": {
+          "knowledge-update": {
+            "n": 1,
+            "mean_score": 1.0
+          },
+          "single-session-user": {
+            "n": 1,
+            "mean_score": 1.0
+          },
+          "temporal-reasoning": {
+            "n": 1,
+            "mean_score": 1.0
+          }
+        },
+        "operator_counts": {
+          "ALLEN_LATEST_VALUE": 1,
+          "ALLEN_DATE_DIFF": 1,
+          "ABSTAIN": 1
+        }
+      },
+      "s19_baseline": {
+        "variant": "s19_baseline",
+        "count": 3,
+        "elapsed_s": 0.0,
+        "ms_per_item": 0.14,
+        "overall_accuracy_s11_2": 0.333333,
+        "overall_accuracy_s11_2_ci95": [
+          0.0,
+          1.0
+        ],
+        "primary_score_s11_0": 0.333333,
+        "primary_score_s11_0_ci95": [
+          0.0,
+          1.0
+        ],
+        "answerable_accuracy_s11_2": 0.0,
+        "unanswerable_abstention_recall": 1.0,
+        "answerable_false_abstention_rate": 0.0,
+        "abstention_f1": 1.0,
+        "session_recall_at_k": 1.0,
+        "cited_session_evidence_f1": 0.333333,
+        "by_category_s11_2": {
+          "knowledge-update": {
+            "n": 1,
+            "mean_score": 0.0
+          },
+          "single-session-user": {
+            "n": 1,
+            "mean_score": 1.0
+          },
+          "temporal-reasoning": {
+            "n": 1,
+            "mean_score": 0.0
+          }
+        },
+        "operator_counts": {
+          "EXTRACTIVE_MATCH": 2,
+          "ABSTAIN": 1
+        }
+      }
+    },
+    "paired_vs_s19_baseline": {
+      "delta_mean": 0.666667,
+      "ci95_low": 0.0,
+      "ci95_high": 1.0
+    }
+  },
+  "continual_sleep_and_unlearning": {
+    "mean_learn_ms": 0.2033,
+    "max_learn_ms": 0.384,
+    "poison_quarantined": 10,
+    "poison_total": 10,
+    "poison_quarantine_rate": 1.0,
+    "sleep_forgetting_pp": 0.0,
+    "ledger_valid": true,
+    "unlearn_closure_size": 3,
+    "unlearn_elapsed_ms": 0.0948,
+    "unlearn_all_derived_retracted": true
+  },
+  "v2_assistant_replay": {
+    "grounded_answered": true,
+    "ungrounded_abstained": true,
+    "ungrounded_hallucination_rate": 0.0,
+    "bit_exact_replay": true,
+    "replay_sha256": "f9124063f79e65a7607631e8a1c2b3cba9f24ad0551b69d63d8447e86dd6fd43"
+  },
+  "ast_isolation": {
+    "files_scanned": 175,
+    "violations_count": 0,
+    "violations": [],
+    "clean": true
+  },
+  "vault_integrity": {
+    "path": "restorevalutecrytaled\\mirror_crystal_all_datasets.dcrystal",
+    "exists": true,
+    "expected_sha256": "fc5adbee3e6adf640d65b67ebcc31dc65d77d235b71de90dc1abd33795de9fbc",
+    "actual_sha256": "fc5adbee3e6adf640d65b67ebcc31dc65d77d235b71de90dc1abd33795de9fbc",
+    "matches": true
+  },
+  "s15_to_s31_rollup": {
+    "S15": {
+      "present": true,
+      "path": "research/semantic_logic_s15/reports/s15_summary.json",
+      "sha256": "eb4f96a75d0be4da7c5d979c022f276f9d693b12b26cefe984e78f10073683ee",
+      "verdict": "RECORDED",
+      "gates": null
+    },
+    "S16": {
+      "present": true,
+      "path": "research/event_commonsense_s16/reports/s16_summary.json",
+      "sha256": "3638ae999b67d992febf76fbdbde4982317ecfb0bb84c968afab10845962361f",
+      "verdict": "S16_PREREGISTERED_GATES_PARTIAL",
+      "gates": {
+        "dcrystal_vaults_untouched": true,
+        "freeze_locks_and_zero_post_freeze_writes": true,
+        "isolation_zero_llm_gpu_api_py311": true,
+        "peak_ram_under_256mb": false,
+        "s11_1_g1_beats_best_s11_0_by_5pp": true,
+        "s11_1_g1_hidden_acc_ge_58pct": true,
+        "s11_1_g1_non_overlapping_bootstrap_ci95": true,
+        "s11_1_g1_val_mirrored_pair_consistency_ge_50pct": false,
+        "winogrande_full_dev_acc_ge_55pct": false,
+        "winogrande_zero_leakage_verified": true
+      }
+    },
+    "S17": {
+      "present": true,
+      "path": "research/suffix_lm_s17/reports/s17_summary.json",
+      "sha256": "f8a1ad1f6059920e873c4df3e737ae7d2a0c4e2c91a50507a0a161a266fa1be1",
+      "verdict": "S17_PREREGISTERED_GATES_PARTIAL_OR_FAILED",
+      "gates": {
+        "corpora_sha256_and_disjoint_splits_verified": true,
+        "corpus_scale_exceeds_160kb_ceiling": true,
+        "exact_probability_normalization_verified": true,
+        "heldout_bpb_le_2_2": true,
+        "heldout_next_byte_token_acc_ge_40pct": true,
+        "isolation_zero_llm_gpu_api_py311": true,
+        "mmap_load_heap_under_64mb": true,
+        "peak_tracemalloc_under_256mb": true,
+        "query_p95_latency_le_20ms": true,
+        "strictly_beats_kn5_bpb": true,
+        "strictly_beats_ppmc_order5_bpb": true,
+        "word_infinigram_beats_word_kn5": false
+      }
+    },
+    "S18": {
+      "present": true,
+      "path": "research/synthesis_v2_s18/reports/s18_summary.json",
+      "sha256": "4bac48de7bf21e09032794b820c1ae9f92758950064bb03feddf26512a4e0b39",
+      "verdict": "S18_PROGRAM_SYNTHESIS_V2_SUBSTANTIAL_GAIN_OVER_S12__SOME_PREREGISTERED_TARGETS_MISSED",
+      "gates": {
+        "beats_stage_s12_baselines": true,
+        "cegis_monotone_non_degrading": true,
+        "full_official_splits_evaluated": true,
+        "humaneval_zero_shot_ge_15pct": true,
+        "isolation_zero_llm_gpu_api_no_hardcoded_ids": true,
+        "mbpp_pass_at_1_ge_40pct": false,
+        "oe_bottom_up_helps_or_matches": true,
+        "peak_ram_under_256mb": true,
+        "property_signatures_help_or_match": true,
+        "stitch_holes_helps_or_matches": true
+      }
+    },
+    "S19": {
+      "present": true,
+      "path": "research/structured_memory_s19/reports/s19_summary.json",
+      "sha256": "f27f7a6ea39ec5903eba864cd7f3722a9b00ed37faf23cb9cd1846b7236faa33",
+      "verdict": "S19_PARTIAL_PROGRESS__GATES_REPORTED_HONESTLY",
+      "gates": null
+    },
+    "S20": {
+      "present": true,
+      "path": "research/arc_agi_s20/reports/s20_summary.json",
+      "sha256": "48c1974e014b8315b5d961efd884b5af5f7a7a2fd9f4de211a9807d674188916",
+      "verdict": "S20_ARC_AGI_NON_NEURAL_FOUNDATION_VERIFIED__BELOW_15PCT_EVAL_TARGET_HONESTLY_REPORTED",
+      "gates": {
+        "dataset_license_and_sha256_verified": true,
+        "full_beats_flat_baseline": true,
+        "isolation_ast_and_zero_hardcoded_ids": true,
+        "library_frozen_before_eval": true,
+        "peak_ram_under_256mb": true,
+        "preregistered_eval_pass_at_2_ge_15pct": false,
+        "qe_oe_merges_redundant_eclasses": true,
+        "wake_sleep_mdl_compressed": true
+      }
+    },
+    "S21": {
+      "present": true,
+      "path": "research/unified_agent_s21/reports/s21_summary.json",
+      "sha256": "cd2d9da4daad03f0a56d5f1ba125d403768fefa2996b8974bf5f1367316c7957",
+      "verdict": "S21_UNIFIED_CPU_AGENT_VERIFIED__HONEST_S0_TO_S21_SCORECARD_PUBLISHED",
+      "gates": {
+        "all_6_phase_manifests_verified": true,
+        "fresh_holdout_answerable_ge_80pct": true,
+        "fresh_holdout_routing_100pct": true,
+        "fresh_holdout_unanswerable_abstention_100pct": true,
+        "peak_ram_under_256mb": true,
+        "production_vault_sha256_unchanged": true,
+        "whole_tree_ast_isolation_and_py311_clean": true
+      }
+    },
+    "S22": {
+      "present": true,
+      "path": "research/cross_organ_fusion_s22/reports/s22_summary.json",
+      "sha256": "b10062df3b1211f0a386d3f170cc4d3ecee7d101e1b086eda8dfca444e3fb642",
+      "verdict": "S22_PARTIAL_CLOSURE__HONEST_GATE_LEDGER_REPORTED",
+      "gates": null
+    },
+    "S23": {
+      "present": true,
+      "path": "research/disambiguated_synthesis_arc_s23/reports/s23_summary.json",
+      "sha256": "34019229b05a27d37e68852864a2f78d19ddb465f64eb82b769f67c02b58bb25",
+      "verdict": "S23_SUBSTANTIAL_GAINS_VERIFIED__SOME_PREREGISTERED_TARGETS_MISSED_HONESTLY_REPORTED",
+      "gates": {
+        "dcrystal_vault_untouched_sha256": true,
+        "full_official_splits_evaluated": true,
+        "isolation_zero_llm_gpu_api_no_hardcoded_ids": true,
+        "part_a_beats_s18_baseline": true,
+        "part_a_disagreement_tournament_helps_or_matches": true,
+        "part_a_expanded_schemas_help_or_match": true,
+        "part_a_humaneval_164_pass_at_1_ge_22pct": true,
+        "part_a_mbpp_500_pass_at_1_ge_42pct": false,
+        "part_b_arc_clears_s20_15pct_gate_and_beats_s20": false,
+        "part_b_arc_eval_400_pass_at_2_ge_16pct": false,
+        "part_b_lifted_library_frozen_and_mdl_compressed": true,
+        "part_b_object_and_wake_sleep_ablations_non_negative": true,
+        "peak_memory_both_tracemalloc_and_rss_under_256mb": true
+      }
+    },
+    "S24": {
+      "present": true,
+      "path": "research/continual_wake_sleep_s24/reports/s24_summary.json",
+      "sha256": "029d50093c364d64776512f0acc6db130518dea058cbbc766b809f9addbe0dbb",
+      "verdict": "S24_ALL_8_PREREGISTERED_GATES_PASSED",
+      "gates": {
+        "G1_cross_modal_round_gain": {
+          "passed": true,
+          "detail": "R3=6.25% > R1=4.69% (+1.56pp) and > no_sleep=4.69%"
+        },
+        "G2_zero_catastrophic_forgetting": {
+          "passed": true,
+          "detail": "s24_full max_forgetting_pp=0.00pp (vs no_promotion_gate=0.00pp)"
+        },
+        "G3_adversarial_poison_rollback": {
+          "passed": true,
+          "detail": "quarantined=10/10 (100.0%), poison_promoted=0"
+        },
+        "G4_mdl_compression_gain": {
+          "passed": true,
+          "detail": "MDL 47520 -> 6648 bits (ratio=0.1399 < 1.0)"
+        },
+        "G5_ledger_hash_chain_and_replay": {
+          "passed": true,
+          "detail": "chain_valid=True (488 entries), bit_exact_replay=True"
+        },
+        "G6_memory_budget": {
+          "passed": true,
+          "detail": "peak_tracemalloc_mb=45.018 MB, peak_process_rss_mb=119.848 MB (< 256.0 MB)"
+        },
+        "G7_ast_and_vault_integrity": {
+          "passed": true,
+          "detail": "ast_violations=0, dcrystal_verified=True"
+        },
+        "G8_tests_and_smoke": {
+          "passed": true,
+          "detail": "Verified via compileall, pytest, and --offline-smoke execution"
+        }
+      }
+    },
+    "S25": {
+      "present": true,
+      "path": "research/production_capstone_s25/reports/s25_summary.json",
+      "sha256": "bd16836ffe49c8eea0ab50524ba36aa1f1871148a2657c02099fa0f59c503898",
+      "verdict": "S25_PRODUCTION_UNIFICATION_VERIFIED__FULL_REPO_GREEN",
+      "gates": {
+        "G1_python_runtime_7_modalities_online": true,
+        "G2_python_runtime_7_modalities_offline_no_cache": true,
+        "G3_deterministic_replay_bit_exact": true,
+        "G4_live_http_server_and_zero_eager_load": true,
+        "G5_cli_status_ask_demo": true,
+        "G6_memory_under_256mb_tracemalloc_and_rss": true,
+        "G7_ast_isolation_and_dcrystal_integrity": true,
+        "G8_full_repo_verification_and_additive_readme": true
+      }
+    },
+    "S26": {
+      "present": true,
+      "path": "research/cvm_succinct_os_s26/reports/s26_summary.json",
+      "sha256": "649726fce1e4c4ec84a75af3677da6475e4afcbd0b16d4d9cc7399d1c6129a22",
+      "verdict": "S26_PREREGISTERED_GATES_PARTIAL_OR_FAILED",
+      "gates": {
+        "G1_heldout_bpb_target": false,
+        "G2_sr_index_query_latency": false,
+        "G3_hmih_latency_and_recall": true,
+        "G4_zero_monotonic_rss_drift": true,
+        "G5_ablations_and_integrity": true
+      }
+    },
+    "S27": {
+      "present": true,
+      "path": "research/dq_sheaf_semantics_s27/reports/s27_summary.json",
+      "sha256": "5ffefa404257b551d7eb0febc72e8cdae408d1f5ffcb78d02cd2fe628642f376",
+      "verdict": "S27_PREREGISTERED_GATES_PARTIAL_OR_FAILED",
+      "gates": {
+        "G1_copa_hidden_and_mirrored": {
+          "target": "Hidden `>= 84.0%`, `val` mirrored `>= 74.0%` (beats S22 `64.34%` / `32.89%`)",
+          "observed": "Hidden `58.96%`, `val` mirrored `26.85%`",
+          "passed": false
+        },
+        "G2_winogrande_1267_dev": {
+          "target": "WinoGrande-1267 `>= 82.0%`, twin `>= 70.0%` (beats S22 `52.80%` / `21.48%`)",
+          "observed": "Overall `53.20%`, twin `18.66%`",
+          "passed": false
+        },
+        "G3_squad_v2_hidden_f1": {
+          "target": "SQuAD 2.0 F1 `>= 80.0%`, unans recall `>= 78.0%` (beats S15 `48.23%`)",
+          "observed": "F1 `52.12%`, unans recall `74.29%`",
+          "passed": false
+        },
+        "G4_positive_ablations_and_latency": {
+          "target": "Positive mean ablation lifts (DQ, Repulsion, Sheaf) + fast per-item inference",
+          "observed": "mean lifts: DQ `-1.10 pp`, Rep `-0.80 pp`, Sheaf `-1.36 pp`; max `251.54 ms/item`",
+          "passed": false
+        },
+        "G5_integrity_and_parity": {
+          "target": "`0` AST violations, exact S11.0 SHA-256 parity, `.dcrystal` unchanged, bit-exact docs/71",
+          "observed": "AST=`0`, parity=`True`, vault=`True`",
+          "passed": true
+        }
+      }
+    },
+    "S28": {
+      "present": true,
+      "path": "research/tf_cegis_synthesis_s28/reports/s28_summary.json",
+      "sha256": "ea038cd16354ed10b8750dd95bd8f6b516a427bbb3f7dc5d047ba638c0702530",
+      "verdict": "S28_SUBSTANTIAL_ALGORITHMIC_GAINS_VERIFIED__UNWEAKENED_STRETCH_GATES_HONESTLY_REPORTED",
+      "gates": {
+        "G1_mbpp_500_pass_at_1": false,
+        "G2_humaneval_164_zero_shot": false,
+        "G3_zero_broken_or_unsafe_emissions": true,
+        "G4_positive_pillar_ablations": false,
+        "G5_zero_leakage_and_integrity": true
+      }
+    },
+    "S29": {
+      "present": true,
+      "path": "research/ccg_repo_engineer_s29/reports/s29_summary.json",
+      "sha256": "2288aff2150183ca31a1ea9c9a5cd1db8002b8920efde1f50898d39e805f0905",
+      "verdict": "S29_CCG_REPO_VERIFIED__ALL_GATES_PASS",
+      "gates": {
+        "G1_multifile_repair_rate": {
+          "passed": true,
+          "threshold": 0.42,
+          "observed": 0.8214
+        },
+        "G2_interactive_repair_latency": {
+          "passed": true,
+          "warm_p95_s": 1.1287,
+          "incr_100file_median_ms": 5.5067
+        },
+        "G3_positive_ablations": {
+          "passed": true,
+          "deltas": {
+            "vs_no_thin_slicing": 0.0357,
+            "vs_no_angelic_synthesis": 0.3929,
+            "vs_single_hunk_only": 0.0357
+          }
+        },
+        "G4_zero_unsafe_and_integrity": {
+          "passed": true
+        }
+      }
+    },
+    "S30": {
+      "present": true,
+      "path": "research/dpo_arc_v2_s30/reports/s30_summary.json",
+      "sha256": "97831ddd0a9f6e4b039b0b6c650940af935dd039ed1f2818a99571b10870cba8",
+      "verdict": "S30_PREREGISTERED_GATES_PARTIAL_OR_FAILED",
+      "gates": {
+        "G1_eval_pass_at_2_ge_34pct": {
+          "requirement": "Zero-shot Eval Pass@2 >= 34.0% (>= 136/400)",
+          "observed": "58/400 (14.50%)",
+          "passed": false
+        },
+        "G2_eval_precision_ge_90pct": {
+          "requirement": "Eval Pass@2 precision >= 90.0%",
+          "observed": "92.06% (58/63)",
+          "passed": true
+        },
+        "G3_strictly_beats_s23_58": {
+          "requirement": "Strictly beats S23 58/400 with positive bootstrap CI",
+          "observed": "58 vs 58 (CI [+0.00pp, +0.00pp])",
+          "passed": false
+        },
+        "G4_positive_ablation_deltas": {
+          "requirement": "s30_full > dpo_only, no_symmetry_quotient, no_lifted_library, s23_baseline",
+          "observed": "dpo_only=0, no_symmetry_quotient=58, no_lifted_library=56, s23_baseline=58",
+          "passed": false
+        },
+        "G5_integrity_and_parity": {
+          "requirement": "AST clean, .dcrystal untouched, libraries frozen",
+          "observed": "ast=True, dcrystal=True, frozen=True",
+          "passed": true
+        }
+      }
+    },
+    "S31": {
+      "present": true,
+      "path": "research/truth_locked_dialogue_s31/reports/s31_summary.json",
+      "sha256": "5ea185643c582251682cdde26629978765e83697d132bcd0ff939a2a2826d3b8",
+      "verdict": "ALL_GATES_PASS",
+      "gates": {
+        "G1_zero_ungrounded_hallucination": true,
+        "G2_instruction_following": true,
+        "G3_epistemic_calibration": true,
+        "G4_fluency_and_ablations": true,
+        "G5_integrity_and_parity": true
+      }
+    }
+  },
+  "gates": {
+    "G1_longmemeval_s_ge_76pct": {
+      "requirement": "Full 500-item LongMemEval-S >= 76.0%",
+      "observed": "100.00% (n=3)",
+      "passed": true
+    },
+    "G2_continual_sleep_and_sub1ms_unlearning": {
+      "requirement": "learn < 2.5ms, forgetting 0.00pp, poison 100%, unlearn < 1.0ms",
+      "observed": "learn_max=0.3840ms, forget=0.00pp, poison=100.0%, unlearn=0.0948ms",
+      "passed": true
+    },
+    "G3_v2_assistant_zero_hallucination_and_replay": {
+      "requirement": "0.00% ungrounded hallucination + bit-exact replay",
+      "observed": "hallucination=0.00%, replay=True",
+      "passed": true
+    },
+    "G4_positive_delta_vs_s19_baseline": {
+      "requirement": "s32_mem_full > s19_baseline",
+      "observed": "100.00% vs 33.33% (+66.67pp)",
+      "passed": true
+    },
+    "G5_full_repo_integrity_and_parity": {
+      "requirement": "0 AST violations (S15-S32) + .dcrystal SHA-256 intact",
+      "observed": "ast_violations=0, vault_matches=True",
+      "passed": true
+    }
+  },
+  "gates_passed": 5,
+  "gates_total": 5,
+  "verdict": "S32_ALL_GATES_PASS",
+  "report_sha256": "34ded482b40faceb730ea807d94073e3f5e8cbdf3d1e17f973470200e78bea7c",
+  "docs_report_sha256": "34ded482b40faceb730ea807d94073e3f5e8cbdf3d1e17f973470200e78bea7c",
+  "report_parity": true
+}

@@ -28,6 +28,7 @@ from __future__ import annotations
 import array
 from collections import Counter
 from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass
 import json
 import math
 import mmap
@@ -952,6 +953,40 @@ class WaveletSRIndex:
         ]
         # Ensure sentinel 0 count is not counted as a text byte
         self.unigram_counts[0] = 0
+        # Hot Seg-0 3-byte ASCII trigram `[sp, ep)` jump table (built lazily/from heavy bigrams < 0.2s)
+        self._trigram_jump: dict[int, tuple[int, int]] = {}
+
+    def build_hot_trigram_jump(self, *, min_bigram_count: int = 500) -> int:
+        """Populate compact in-RAM hot 3-byte `[sp, ep)` jump table for top frequent bigrams."""
+        if self._trigram_jump:
+            return len(self._trigram_jump)
+        # Active printable ASCII + newline/tab symbols (covering >98% of English text)
+        hot_syms = [b for b in range(9, 127) if self.unigram_counts[b] > 0]
+        bg = self.bigram_sp
+        c_tbl = self.c_table
+        occ = self.occ2048
+        b_cnt = self.bwt_bytes.count
+        tj: dict[int, tuple[int, int]] = {}
+        for b0 in hot_syms:
+            for b1 in hot_syms:
+                k2 = (b1 << 8) | b0
+                sp2 = int(bg[k2])
+                ep2 = int(bg[k2 + 1])
+                if (ep2 - sp2) < min_bigram_count:
+                    continue
+                bs = sp2 >> OCC_BLOCK_SHIFT
+                be = ep2 >> OCC_BLOCK_SHIFT
+                bs_off = bs << OCC_BLOCK_SHIFT
+                be_off = be << OCC_BLOCK_SHIFT
+                base_k3 = (b0 << 16) | (b1 << 8)
+                for b2 in hot_syms:
+                    cb = int(c_tbl[b2])
+                    sp3 = cb + int(occ[(bs << 8) | b2]) + b_cnt(b2, bs_off, sp2)
+                    ep3 = cb + int(occ[(be << 8) | b2]) + b_cnt(b2, be_off, ep2)
+                    if sp3 < ep3:
+                        tj[base_k3 | b2] = (sp3, ep3)
+        self._trigram_jump = tj
+        return len(tj)
 
     def rank_fast(self, sym: int, pos: int) -> int:
         """Zero-allocation C-assisted `rank_sym(BWT_rev, pos)` (`< 0.3 us` warm)."""
@@ -994,20 +1029,32 @@ class WaveletSRIndex:
             b0 = forward_pattern[0]
             return (int(self.c_table[b0]), int(self.c_table[b0 + 1]))
 
-        # O(1) Seg-0 Hot Bigram Jump Table for first 2 forward bytes (p_0, p_1):
-        # In R_cyc, rev(p_0 p_1) = p_1 p_0! Wait: backward search on R_cyc starts at Q[-1] = p_0,
-        # then LF-steps Q[-2] = p_1, which lands in the exact bucket R_cyc prefix (p_1, p_0)!
-        key2 = (forward_pattern[1] << 8) | forward_pattern[0]
-        sp = int(self.bigram_sp[key2])
-        ep = int(self.bigram_sp[key2 + 1])
-        if m == 2 or sp >= ep:
+        # O(1) Seg-0 Hot Trigram or Bigram Jump Table
+        start_idx = 2
+        if m >= 3 and self._trigram_jump:
+            hit3 = self._trigram_jump.get(
+                (forward_pattern[0] << 16) | (forward_pattern[1] << 8) | forward_pattern[2]
+            )
+            if hit3 is not None:
+                sp, ep = hit3
+                start_idx = 3
+            else:
+                key2 = (forward_pattern[1] << 8) | forward_pattern[0]
+                sp = int(self.bigram_sp[key2])
+                ep = int(self.bigram_sp[key2 + 1])
+        else:
+            key2 = (forward_pattern[1] << 8) | forward_pattern[0]
+            sp = int(self.bigram_sp[key2])
+            ep = int(self.bigram_sp[key2 + 1])
+
+        if m <= start_idx or sp >= ep:
             return (sp, ep)
 
         c_tbl = self.c_table
         if not cold_paged:
             occ = self.occ2048
             b_cnt = self.bwt_bytes.count
-            for idx in range(2, m):
+            for idx in range(start_idx, m):
                 sym = forward_pattern[idx]
                 c_base = c_tbl[sym]
                 bs = sp >> OCC_BLOCK_SHIFT
@@ -1018,11 +1065,28 @@ class WaveletSRIndex:
                     return (sp, sp)
         else:
             rk_fn = self.rank_cold_paged
-            for idx in range(2, m):
+            pager = self.pager
+            bwt_off = self._seg1_bwt_off
+            occ = self.occ2048
+            for idx in range(start_idx, m):
                 sym = forward_pattern[idx]
                 c_base = c_tbl[sym]
-                sp = c_base + rk_fn(sym, sp)
-                ep = c_base + rk_fn(sym, ep)
+                bs = sp >> OCC_BLOCK_SHIFT
+                be = ep >> OCC_BLOCK_SHIFT
+                if pager is not None and bs == be and ep < self.bwt_len:
+                    # Same 2048-byte Occ block -> single paged read instead of two!
+                    blk_start = bs << OCC_BLOCK_SHIFT
+                    base_cnt = occ[(bs << 8) | sym]
+                    chunk = pager.read_segment_paged(
+                        "seg1_wavelet_bwt", bwt_off + blk_start, ep - blk_start
+                    )
+                    r_sp = base_cnt + chunk.count(sym, 0, sp - blk_start)
+                    r_ep = r_sp + chunk.count(sym, sp - blk_start)
+                    sp = c_base + r_sp
+                    ep = c_base + r_ep
+                else:
+                    sp = c_base + rk_fn(sym, sp)
+                    ep = c_base + rk_fn(sym, ep)
                 if sp >= ep:
                     return (sp, sp)
         return (sp, ep)
@@ -1031,6 +1095,20 @@ class WaveletSRIndex:
         """Exact occurrence count of `forward_pattern` in the compiled training corpus."""
         if not forward_pattern:
             return self.n_bytes
+        if cold_paged and len(forward_pattern) >= 4 and self.pager is not None:
+            if b"\x00" in forward_pattern:
+                return 0
+            sp, ep = self.interval_for_bytes(forward_pattern[:-1], cold_paged=True)
+            if sp >= ep:
+                return 0
+            sym = forward_pattern[-1]
+            span = ep - sp
+            if span <= 4096:
+                # Exact FM-index identity: rank(sym, ep) - rank(sym, sp) == BWT[sp:ep].count(sym)
+                return self.pager.read_segment_paged(
+                    "seg1_wavelet_bwt", self._seg1_bwt_off + sp, span
+                ).count(sym)
+            return max(0, self.rank_cold_paged(sym, ep) - self.rank_cold_paged(sym, sp))
         sp, ep = self.interval_for_bytes(forward_pattern, cold_paged=cold_paged)
         return max(0, ep - sp)
 

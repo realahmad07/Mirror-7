@@ -577,18 +577,26 @@ def run_experiment(
         max_stdlib = None
         use_cache = True
 
-    variant_configs: tuple[tuple[str, Any, bool], ...] = (
-        (
-            "s28_full",
-            TraceFactoredCEGISSynthesizer(
-                enable_code_crystal=True,
-                enable_bidirectional_witnesses=True,
-                enable_skeletons_and_stun=True,
-                crystal_cache_dir=crystal_cache_dir,
-                audit_counter=audit_counter,
-            ),
-            True,
-        ),
+    # Fit and freeze `s28_full` first so read-only ablations share the frozen PermissiveCodeCrystal
+    # (and its compiled callable cache) with zero redundant reloads or compilations.
+    s28_full_synth = TraceFactoredCEGISSynthesizer(
+        enable_code_crystal=True,
+        enable_bidirectional_witnesses=True,
+        enable_skeletons_and_stun=True,
+        crystal_cache_dir=crystal_cache_dir,
+        audit_counter=audit_counter,
+    )
+    fit_full = s28_full_synth.fit_train_library(
+        train_exs,
+        max_stdlib_files=max_stdlib,
+        allow_disk_cache=use_cache,
+    )
+    s28_full_synth.freeze()
+    crystal_stats: dict[str, Any] = fit_full["code_crystal"]
+    shared_frozen_crystal = s28_full_synth.code_crystal
+
+    variant_configs: tuple[tuple[str, Any, bool, bool], ...] = (
+        ("s28_full", s28_full_synth, True, True),
         (
             "no_bidirectional_witnesses",
             TraceFactoredCEGISSynthesizer(
@@ -596,9 +604,11 @@ def run_experiment(
                 enable_bidirectional_witnesses=False,
                 enable_skeletons_and_stun=True,
                 crystal_cache_dir=crystal_cache_dir,
+                shared_crystal=shared_frozen_crystal,
                 audit_counter=audit_counter,
             ),
             True,
+            False,
         ),
         (
             "no_skeletons_and_stun",
@@ -607,9 +617,11 @@ def run_experiment(
                 enable_bidirectional_witnesses=True,
                 enable_skeletons_and_stun=False,
                 crystal_cache_dir=crystal_cache_dir,
+                shared_crystal=shared_frozen_crystal,
                 audit_counter=audit_counter,
             ),
             True,
+            False,
         ),
         (
             "no_code_crystal",
@@ -621,6 +633,7 @@ def run_experiment(
                 audit_counter=audit_counter,
             ),
             True,
+            False,
         ),
         (
             "s23_baseline",
@@ -629,31 +642,34 @@ def run_experiment(
                 enable_expanded_schemas=True,
             ),
             False,
+            False,
         ),
     )
 
     variants_out: dict[str, Any] = {}
     outcome_vecs: dict[str, tuple[list[int], list[int]]] = {}
-    crystal_stats: dict[str, Any] = {}
 
-    for vid, synth, is_s28 in variant_configs:
-        if is_s28:
-            fit_res = synth.fit_train_library(
-                train_exs,
-                max_stdlib_files=max_stdlib,
-                allow_disk_cache=use_cache,
-            )
-            if vid == "s28_full":
-                crystal_stats = fit_res["code_crystal"]
-        else:
-            synth.fit_train_library(train_exs)
-        synth.freeze()
+    peak_tm_bytes = 0
+    for vid, synth, is_s28, already_fitted in variant_configs:
+        if not already_fitted:
+            if is_s28:
+                synth.fit_train_library(
+                    train_exs,
+                    max_stdlib_files=max_stdlib,
+                    allow_disk_cache=use_cache,
+                )
+            else:
+                synth.fit_train_library(train_exs)
+            synth.freeze()
 
         he_list = he_items_s28 if is_s28 else he_items_s23
         v_metrics, m_vec, h_vec = evaluate_variant(synth, mbpp_items, he_list, audit_counter)
         variants_out[vid] = v_metrics
         outcome_vecs[vid] = (m_vec, h_vec)
         clear_organ_caches()
+        if vid == "s28_full" and tracemalloc.is_tracing():
+            _, peak_tm_bytes = tracemalloc.get_traced_memory()
+            tracemalloc.stop()
 
     m_full, h_full = outcome_vecs["s28_full"]
     paired_deltas: dict[str, Any] = {}
@@ -667,8 +683,9 @@ def run_experiment(
             "combined_solve_diff": (sum(m_full) + sum(h_full)) - (sum(m_abl) + sum(h_abl)),
         }
 
-    _, peak_tm_bytes = tracemalloc.get_traced_memory()
-    tracemalloc.stop()
+    if tracemalloc.is_tracing():
+        _, peak_tm_bytes = tracemalloc.get_traced_memory()
+        tracemalloc.stop()
     peak_tm_mb = round(peak_tm_bytes / (1024.0 * 1024.0), 3)
     peak_rss_mb = get_process_peak_rss_mb()
 
@@ -733,8 +750,12 @@ def run_experiment(
         REPORTS_DIR.mkdir(parents=True, exist_ok=True)
         json_path = REPORTS_DIR / "s28_summary.json"
         md_path = REPORTS_DIR / "s28_research_report.md"
+        docs_md_path = REPO_ROOT / "docs" / "72-stage-s28-trace-factored-cegis-and-code-crystal.md"
+        docs_md_path.parent.mkdir(parents=True, exist_ok=True)
+        rendered_md = render_s28_markdown_report(summary) + "\n"
         json_path.write_text(json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-        md_path.write_text(render_s28_markdown_report(summary) + "\n", encoding="utf-8")
+        md_path.write_text(rendered_md, encoding="utf-8")
+        docs_md_path.write_text(rendered_md, encoding="utf-8")
 
     return summary
 

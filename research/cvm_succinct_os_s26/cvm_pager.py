@@ -265,8 +265,10 @@ class CLOCKProPagePool:
         self.num_frames: int = int(num_frames)
         self._lock = threading.RLock()
 
-        # Pre-allocated fixed 4 KB frame arena (ZERO runtime buffer growth!)
+        # Pre-allocated fixed 4 KB frame arena (pre-faulted at init -> 0 demand-page RSS drift!)
         self._arena = bytearray(self.num_frames * PAGE_SIZE)
+        for _pf_off in range(0, len(self._arena), PAGE_SIZE):
+            self._arena[_pf_off] = 0
         self._arena_mv = memoryview(self._arena)
         self._frame_views: list[memoryview] = [
             self._arena_mv[i * PAGE_SIZE : (i + 1) * PAGE_SIZE]

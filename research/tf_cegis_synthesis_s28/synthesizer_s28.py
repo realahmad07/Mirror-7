@@ -510,7 +510,7 @@ def run_liquid_guarded_tournament(
         elif c.origin.startswith("stun_"):
             origin_prior = 0.32
         elif c.origin.startswith("tf_"):
-            origin_prior = 0.30 if rep.idf_alignment_bonus >= 0.30 else 0.22
+            origin_prior = 0.26 if rep.idf_alignment_bonus >= 0.35 else (-0.12 * multi_ex_scale)
         elif c.origin.startswith("s28_crystal"):
             origin_prior = 0.32 if rep.idf_alignment_bonus >= 0.50 else 0.10
         elif c.origin.startswith("s23_sketch"):
@@ -594,6 +594,7 @@ class TraceFactoredCEGISSynthesizer:
         enable_skeletons_and_stun: bool = True,
         enable_liquid_tournament: bool = True,
         crystal_cache_dir: Path | None = None,
+        shared_crystal: PermissiveCodeCrystal | None = None,
         max_pool_k: int = 48,
         audit_counter: ZeroLeakageAuditCounter | None = None,
     ) -> None:
@@ -604,7 +605,8 @@ class TraceFactoredCEGISSynthesizer:
         self.max_pool_k = max(8, int(max_pool_k))
         self.audit_counter = audit_counter if audit_counter is not None else ZeroLeakageAuditCounter()
 
-        self.code_crystal = PermissiveCodeCrystal(cache_dir=crystal_cache_dir)
+        self._shared_crystal = shared_crystal is not None
+        self.code_crystal = shared_crystal if shared_crystal is not None else PermissiveCodeCrystal(cache_dir=crystal_cache_dir)
         self.base_s23 = DisagreementGuidedSynthesizer(
             enable_disagreement_tournament=True,
             enable_expanded_schemas=True,
@@ -632,11 +634,14 @@ class TraceFactoredCEGISSynthesizer:
         # When `enable_code_crystal` is ablated False, do NOT load mined train/stdlib Code Crystal!
         s23_stats = self.base_s23.fit_train_library(train_examples if self.enable_code_crystal else ())
         if self.enable_code_crystal:
-            cc_stats = self.code_crystal.build_or_load(
-                train_examples,
-                max_stdlib_files=max_stdlib_files,
-                allow_disk_cache=allow_disk_cache,
-            )
+            if self._shared_crystal and self.code_crystal.entries:
+                cc_stats = {"reused_shared_crystal": True, "total_entries": len(self.code_crystal.entries)}
+            else:
+                cc_stats = self.code_crystal.build_or_load(
+                    train_examples,
+                    max_stdlib_files=max_stdlib_files,
+                    allow_disk_cache=allow_disk_cache,
+                )
         else:
             cc_stats = {"total_entries": 0, "stdlib_modules_scanned": 0, "total_mdl_gain_bits": 0}
         return {
@@ -647,7 +652,8 @@ class TraceFactoredCEGISSynthesizer:
 
     def freeze(self) -> None:
         self._frozen = True
-        self.code_crystal.freeze()
+        if not self._shared_crystal:
+            self.code_crystal.freeze()
         self.base_s23.freeze()
 
     def mdl_bits(self) -> int:
@@ -776,8 +782,8 @@ class TraceFactoredCEGISSynthesizer:
         if self.enable_bidirectional_witnesses:
             g_fwd = ProbeAugmentedEgglogEGraph(
                 spec,
-                max_eclasses=2200,
-                max_evals=7500,
+                max_eclasses=1200,
+                max_evals=3600,
                 max_depth=2,
             )
             g_fwd.build_forward_layers(crystal=self.code_crystal if self.enable_code_crystal else None)
@@ -1005,7 +1011,7 @@ class TraceFactoredCEGISSynthesizer:
     ) -> int:
         evals = 0
         task = spec.task
-        top_entries = self.code_crystal.query_compatible(spec, arity=spec.arity, top_k=140)
+        top_entries = self.code_crystal.query_compatible(spec, arity=spec.arity, top_k=64)
 
         for ent in top_entries:
             is_expr = ent.kind in {"expr", "comprehension"} or (ent.kind == "hole_macro" and "def _s28_fn(" not in ent.code_template)
@@ -1068,7 +1074,7 @@ class TraceFactoredCEGISSynthesizer:
                     cap = 10 if len(ent.holes) == 1 else 5
                     hole_Options.append(vals[:cap])
                 for combo in itertools.product(*hole_Options):
-                    if evals >= 380:
+                    if evals >= 220:
                         break
                     bindings = {f"_s28_h{i}": v for i, v in enumerate(combo)}
                     raw_inst, fn = self.code_crystal.compile_entry_callable(
@@ -1098,7 +1104,7 @@ class TraceFactoredCEGISSynthesizer:
         # Redundant length argument query (`(arr, n)` -> `(arr,)`) against Code Crystal!
         if spec.redundant_len_idx is not None and spec.arity >= 2:
             sub_spec = self._build_dropped_len_subspec(spec)
-            red_entries = self.code_crystal.query_compatible(sub_spec, arity=spec.arity - 1, top_k=45)
+            red_entries = self.code_crystal.query_compatible(sub_spec, arity=spec.arity - 1, top_k=32)
             for ent in red_entries:
                 if ent.holes:
                     continue
@@ -1142,7 +1148,7 @@ class TraceFactoredCEGISSynthesizer:
 
         # 1. Ranked Universal & Expanded Algorithmic Schemas (skip train_mined if Code Crystal is disabled!)
         ranked_sk = s23._rank_skills(task, prop_sig, prop_sig.arity, prop_sig.arg_types)
-        for sk, fn_tok, arg_pref in ranked_sk[:320]:
+        for sk, fn_tok, arg_pref in ranked_sk[:220]:
             if not self.enable_code_crystal and sk.origin == "mbpp_train_mined":
                 continue
             fn = s23._get_compiled(sk.skill_id, sk.canonical_code, fn_tok, task.test_setup_code)

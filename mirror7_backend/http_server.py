@@ -27,6 +27,8 @@ class MirrorAPIHandler(BaseHTTPRequestHandler):
     api_token: str | None = None
     _non_neural_runtime: Any = None
     _non_neural_lock: threading.Lock = threading.Lock()
+    _v2_assistant: Any = None
+    _v2_lock: threading.Lock = threading.Lock()
 
     @classmethod
     def _get_non_neural_runtime(cls) -> Any:
@@ -38,6 +40,17 @@ class MirrorAPIHandler(BaseHTTPRequestHandler):
                     )
                     cls._non_neural_runtime = Mirror7ProductionNonNeuralRuntime()
         return cls._non_neural_runtime
+
+    @classmethod
+    def _get_v2_assistant(cls) -> Any:
+        if cls._v2_assistant is None:
+            with cls._v2_lock:
+                if cls._v2_assistant is None:
+                    from research.mirror7_v2_capstone_s32.v2_assistant import (
+                        Mirror7V2Assistant,
+                    )
+                    cls._v2_assistant = Mirror7V2Assistant()
+        return cls._v2_assistant
 
     def _get_request_id(self) -> str:
         if not hasattr(self, "_cached_request_id"):
@@ -320,6 +333,32 @@ class MirrorAPIHandler(BaseHTTPRequestHandler):
                 ),
             )
             return
+        if path == "/api/v2/status":
+            parsed_qs = parse_qs(urlparse(self.path).query)
+            include_hash = parsed_qs.get("include_vault_hash", ["0"])[0] in {"1", "true", "yes"}
+            if MirrorAPIHandler._v2_assistant is None:
+                from research.mirror7_v2_capstone_s32.contracts import (
+                    S32_PROTOCOL_VERSION,
+                    S32_STAGE_ID,
+                    get_memory_snapshot,
+                    verify_dcrystal_integrity,
+                )
+                self._send(200, {
+                    "ok": True,
+                    "stage": S32_STAGE_ID,
+                    "protocol_version": S32_PROTOCOL_VERSION,
+                    "cpu_native": True,
+                    "lazy_initialized": False,
+                    "loaded_organs": [],
+                    "memory": get_memory_snapshot(),
+                    "vault": verify_dcrystal_integrity() if include_hash else {"verified_deferred": True},
+                })
+                return
+            self._send(
+                200,
+                MirrorAPIHandler._v2_assistant.status(include_vault_hash=include_hash),
+            )
+            return
         if path == "/api/status":
             self._send(200, dict(service.status()))
             return
@@ -413,6 +452,36 @@ class MirrorAPIHandler(BaseHTTPRequestHandler):
             if parts == ["api", "non_neural", "ask"]:
                 runtime = self._get_non_neural_runtime()
                 res = runtime.ask(payload)
+                self._send(200, res)
+                return
+
+            if parts == ["api", "v2", "ask"]:
+                assistant = self._get_v2_assistant()
+                res = assistant.ask(payload)
+                self._send(200, res)
+                return
+
+            if parts == ["api", "v2", "learn"]:
+                assistant = self._get_v2_assistant()
+                res = assistant.learn(
+                    subject=str(payload.get("subject", "user")),
+                    attribute=str(payload.get("attribute", "fact")),
+                    value=str(payload.get("value", "")),
+                    t_val_start=payload.get("t_val_start"),
+                    t_val_end=payload.get("t_val_end"),
+                    session_id=str(payload.get("session_id", "http_v2")),
+                    raw_text=str(payload.get("raw_text", "")),
+                    confidence=float(payload.get("confidence", 0.92)),
+                    derived_from=tuple(payload.get("derived_from") or ()),
+                    claim_id=payload.get("claim_id"),
+                )
+                self._send(200, res)
+                return
+
+            if parts == ["api", "v2", "retract"]:
+                assistant = self._get_v2_assistant()
+                claim_id = str(payload.get("claim_id", ""))
+                res = assistant.retract(claim_id)
                 self._send(200, res)
                 return
 
