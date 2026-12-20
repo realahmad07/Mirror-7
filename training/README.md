@@ -128,3 +128,22 @@ Run all 75 automated test suites:
 pytest -q
 ```
 *Current test pass rate: 75/75 (100% pass rate in 25.82s).*
+
+
+## Native V5 continuation on Modal (December 2026)
+
+The standalone runner `training/modal_native_v5_resume.py` clones the current public `main` branch inside a Modal T4 container and mounts the existing `mirror7-v5-training` Volume at `/data`. It continues Mirror's own Native Conversation V5 checkpoint; it does not import third-party model weights.
+
+Before training, the runner:
+- validates the canonical JSONL schema, unique example IDs, and train/validation/test split isolation;
+- requires the checkpoint's recorded dataset fingerprint to match the exact curated dataset;
+- loads the checkpoint with a strict state-dict compatibility check and verifies the parameter count;
+- writes a new continuation checkpoint, preserving the original input checkpoint.
+
+Expected Volume paths:
+- `/data/datasets/mirror_oasst2_curated_v1.jsonl`
+- `/data/checkpoints/mirror7_native_v5.best.pt`
+
+The initial continuation is deliberately limited to one epoch at learning rate `5e-5` and batch size `16`. Review validation loss and free-running generation before scheduling further epochs. The exact fingerprint-matched dataset is reused rather than re-filtered: changing records or split assignments would invalidate checkpoint lineage and make this a different experiment.
+
+Run the file with `python -m modal run training/modal_native_v5_resume.py` after placing the checkpoint in the Volume. This is a research continuation, not a claim that the model has passed open-world or conversational generalization gates.
