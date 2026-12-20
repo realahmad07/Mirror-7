@@ -194,15 +194,34 @@ five-operation margin is negative (between -0.1326 and -0.1015). This supports
 investigating accumulated rollout error; it does not prove that rollout loss
 will solve it.
 
-Next controlled phase: a rollout-supervision dose-response at weights 0.10 and
-0.25, alongside the existing 1.0 ablation. Each uses the same 240 epochs,
-seeds 17/29/43, linear-operator architecture, contrastive weight 0.10,
-teacher-forced transition weight 1.0, and held-out evaluator. The two new
-reports are retained as CI artifacts. The all-seed gate is unchanged and
-considers all structured-operator configurations. A run is not accepted unless
-every seed meets positive held-out margin, above-chance ranking, positive order
-margin, and no-collapse checks. Results for the 0.10/0.25 dose runs are pending
-execution; no improvement is claimed yet.
+The rollout dose-response has now completed. Both matched three-seed
+configurations remained below the frozen operator baseline:
+
+| Configuration | Held-out top-1 | Mean candidate margin | All-seed result |
+|---|---:|---:|---|
+| Linear operator, rollout 0.10 | 39.95% | -0.0690 | **FAIL (0/3)** |
+| Linear operator, rollout 0.25 | 38.43% | -0.0758 | **FAIL (0/3)** |
+| Linear operator, rollout 0.00 baseline | 40.72% | -0.0649 | **FAIL (0/3)** |
+
+The training/held-out gap is substantial: the baseline operator obtains
+97.46–98.43% training ranking accuracy, versus 35.82–48.12% on held-out
+examples. The next hypothesis is insufficient diversity of observed training
+compositions, not insufficient epochs. More epochs alone would risk increasing
+the existing overfit.
+
+## Training-coverage augmentation experiment
+
+The next matched experiment adds up to 32 distinct training-only chains per
+concept and chain length. It uses a separate deterministic sampling stream,
+filters all examples through the existing held-out predicate, preserves the
+original held-out candidate bank exactly, and includes the added training rows
+and augmentation setting in the benchmark fingerprint. The default setting
+remains zero and preserves the original benchmark and fingerprint.
+
+CI compares the original linear operator with the augmented-data operator at
+240 epochs and seeds 17/29/43. The positive-margin, above-chance, positive-order,
+and no-collapse requirements are unchanged. Results are pending; no result is
+being claimed before the new run completes.
 
 ## Natural semantic benchmark intake
 

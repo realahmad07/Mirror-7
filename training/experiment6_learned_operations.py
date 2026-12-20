@@ -13,6 +13,7 @@ import hashlib
 import json
 import random
 import statistics
+from itertools import product
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
@@ -54,6 +55,7 @@ class Config:
     contrastive_weight: float = 0.10
     transition_supervision_weight: float = 1.0
     rollout_supervision_weight: float = 0.0
+    training_augmentation_per_concept_length: int = 0
     transition_architecture: str = "mlp"
 
     def __post_init__(self) -> None:
@@ -67,6 +69,8 @@ class Config:
             or self.rollout_supervision_weight < 0
         ):
             raise ValueError("loss weights must be non-negative")
+        if self.training_augmentation_per_concept_length < 0:
+            raise ValueError("training augmentation count must be non-negative")
 
 
 class LearnedOperationBrain(nn.Module):
@@ -152,6 +156,14 @@ class Example:
     intermediate_states: tuple[torch.Tensor, ...] = ()
 
 
+def _is_held_out(concept: int, operations: tuple[int, ...], cfg: Config) -> bool:
+    return (
+        (concept in {cfg.concepts - 2, cfg.concepts - 1} and len(operations) >= 3)
+        or (len(operations) >= 4 and operations[0] == 0 and operations[1] == 1)
+        or (len(operations) >= 5 and operations[-2:] == (4, 5))
+    )
+
+
 def _deduplicate_examples(examples: list[Example]) -> list[Example]:
     """Keep one deterministic row per semantic input task."""
     unique: dict[tuple[int, tuple[int, ...]], Example] = {}
@@ -186,11 +198,7 @@ def make_world(cfg: Config, seed: int) -> list[Example]:
         for length in range(1, cfg.max_chain + 1):
             for _ in range(16):
                 operations = tuple(rng.randrange(cfg.operations) for _ in range(length))
-                held_out = (
-                    (concept in {cfg.concepts - 2, cfg.concepts - 1} and length >= 3)
-                    or (length >= 4 and operations[0] == 0 and operations[1] == 1)
-                    or (length >= 5 and operations[-2:] == (4, 5))
-                )
+                held_out = _is_held_out(concept, operations, cfg)
                 trace = trace_for(concept, operations)
                 examples.append(Example(
                     concept=concept,
@@ -199,6 +207,67 @@ def make_world(cfg: Config, seed: int) -> list[Example]:
                     held_out=held_out,
                     intermediate_states=trace,
                 ))
+
+    # Add new *training-only* chains without changing the original held-out
+    # benchmark. A separate RNG keeps the original 16-draw world stable.
+    augmentation_count = cfg.training_augmentation_per_concept_length
+    if augmentation_count:
+        augmentation_rng = random.Random(
+            (int(seed) ^ 0xA61F0A6E5EED) & ((1 << 63) - 1)
+        )
+        known_tasks = {(row.concept, tuple(row.ops)) for row in examples}
+        for concept in range(cfg.concepts):
+            for length in range(1, cfg.max_chain + 1):
+                added = 0
+                if length <= 2:
+                    # Short chains have a finite, small vocabulary. Enumerate
+                    # it so augmentation can recover every remaining task.
+                    candidates = list(product(range(cfg.operations), repeat=length))
+                    augmentation_rng.shuffle(candidates)
+                    for candidate in candidates:
+                        if added >= augmentation_count:
+                            break
+                        operations = tuple(candidate)
+                        key = (concept, operations)
+                        if key in known_tasks or _is_held_out(concept, operations, cfg):
+                            continue
+                        trace = trace_for(concept, operations)
+                        examples.append(Example(
+                            concept=concept,
+                            ops=operations,
+                            target=trace[-1],
+                            held_out=False,
+                            intermediate_states=trace,
+                        ))
+                        known_tasks.add(key)
+                        added += 1
+                else:
+                    # Sample distinct longer chains from the training
+                    # partition only; held-out concept/depth and composition
+                    # rules are applied before any row is appended.
+                    if concept in {cfg.concepts - 2, cfg.concepts - 1}:
+                        continue
+                    attempts = 0
+                    max_attempts = max(100, augmentation_count * 100)
+                    while added < augmentation_count and attempts < max_attempts:
+                        attempts += 1
+                        operations = tuple(
+                            augmentation_rng.randrange(cfg.operations)
+                            for _ in range(length)
+                        )
+                        key = (concept, operations)
+                        if key in known_tasks or _is_held_out(concept, operations, cfg):
+                            continue
+                        trace = trace_for(concept, operations)
+                        examples.append(Example(
+                            concept=concept,
+                            ops=operations,
+                            target=trace[-1],
+                            held_out=False,
+                            intermediate_states=trace,
+                        ))
+                        known_tasks.add(key)
+                        added += 1
     return examples
 
 
@@ -228,6 +297,11 @@ def world_fingerprint(cfg: Config, seed: int, examples: list[Example]) -> str:
             for row in examples
         ],
     }
+    # Keep legacy fingerprints unchanged when augmentation is disabled.
+    if cfg.training_augmentation_per_concept_length:
+        payload["world_config"]["training_augmentation_per_concept_length"] = (
+            cfg.training_augmentation_per_concept_length
+        )
     encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
     return hashlib.sha256(encoded).hexdigest()
 
@@ -607,6 +681,7 @@ def train(args: argparse.Namespace) -> None:
         contrastive_weight=args.contrastive_weight,
         transition_supervision_weight=args.transition_supervision_weight,
         rollout_supervision_weight=args.rollout_supervision_weight,
+        training_augmentation_per_concept_length=args.training_augmentation_per_concept_length,
         transition_architecture=args.transition_architecture,
     )
     device = torch.device(args.device or ("cuda" if torch.cuda.is_available() else "cpu"))
@@ -640,6 +715,7 @@ def main() -> None:
     parser.add_argument("--contrastive-weight", type=float, default=0.10)
     parser.add_argument("--transition-supervision-weight", type=float, default=1.0)
     parser.add_argument("--rollout-supervision-weight", type=float, default=0.0)
+    parser.add_argument("--training-augmentation-per-concept-length", type=int, default=0)
     parser.add_argument(
         "--transition-architecture",
         choices=("mlp", "linear_operator"),

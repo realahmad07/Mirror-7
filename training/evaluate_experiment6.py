@@ -95,6 +95,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--contrastive-weight", type=float, default=0.10)
     parser.add_argument("--transition-supervision-weight", type=float, default=1.0)
     parser.add_argument("--rollout-supervision-weight", type=float, default=0.0)
+    parser.add_argument("--training-augmentation-per-concept-length", type=int, default=0)
     parser.add_argument(
         "--transition-architecture",
         choices=("mlp", "linear_operator"),
@@ -115,6 +116,7 @@ def main(argv: list[str] | None = None) -> int:
             contrastive_weight=args.contrastive_weight,
             transition_supervision_weight=args.transition_supervision_weight,
             rollout_supervision_weight=args.rollout_supervision_weight,
+            training_augmentation_per_concept_length=args.training_augmentation_per_concept_length,
             transition_architecture=args.transition_architecture,
         ),
         device=args.device,

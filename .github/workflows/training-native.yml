@@ -46,72 +46,33 @@ jobs:
         run: python -m compileall -q training
       - name: Native-brain tests
         run: python -m pytest -q training/test_native_brain.py training/test_experiment6_learned_operations.py training/test_cpu_autonomous_engine.py
-      - name: Run three-seed semantic screening
+      - name: Run three-seed baseline linear-operator screen
         continue-on-error: true
         run: >-
           python -m training.evaluate_experiment6
           --device cpu --epochs 240 --seeds 17,29,43
-          --transition-supervision-weight 1.0
-          --output artifacts/exp6_multiseed_screening_ci.json
-      - name: Run three-seed structured-operator ablation
-        continue-on-error: true
-        run: >-
-          python -m training.evaluate_experiment6
-          --device cpu --epochs 240 --seeds 17,29,43
+          --contrastive-weight 0.10
           --transition-supervision-weight 1.0
           --transition-architecture linear_operator
           --output artifacts/exp6_operator_multiseed_screening_ci.json
-      - name: Run three-seed operator contrastive-weight ablation
-        continue-on-error: true
-        run: >-
-          python -m training.evaluate_experiment6
-          --device cpu --epochs 240 --seeds 17,29,43
-          --contrastive-weight 0.25
-          --transition-supervision-weight 1.0
-          --transition-architecture linear_operator
-          --output artifacts/exp6_operator_contrastive025_multiseed_screening_ci.json
-      - name: Run three-seed free-running rollout-supervision ablation
+      - name: Run three-seed training-coverage augmentation screen (32 chains)
         continue-on-error: true
         run: >-
           python -m training.evaluate_experiment6
           --device cpu --epochs 240 --seeds 17,29,43
           --contrastive-weight 0.10
           --transition-supervision-weight 1.0
-          --rollout-supervision-weight 1.0
+          --training-augmentation-per-concept-length 32
           --transition-architecture linear_operator
-          --output artifacts/exp6_operator_rollout1_multiseed_screening_ci.json
-      - name: Run three-seed low-dose rollout supervision ablation (0.10)
-        continue-on-error: true
-        run: >-
-          python -m training.evaluate_experiment6
-          --device cpu --epochs 240 --seeds 17,29,43
-          --contrastive-weight 0.10
-          --transition-supervision-weight 1.0
-          --rollout-supervision-weight 0.10
-          --transition-architecture linear_operator
-          --output artifacts/exp6_operator_rollout010_multiseed_screening_ci.json
-      - name: Run three-seed low-dose rollout supervision ablation (0.25)
-        continue-on-error: true
-        run: >-
-          python -m training.evaluate_experiment6
-          --device cpu --epochs 240 --seeds 17,29,43
-          --contrastive-weight 0.10
-          --transition-supervision-weight 1.0
-          --rollout-supervision-weight 0.25
-          --transition-architecture linear_operator
-          --output artifacts/exp6_operator_rollout025_multiseed_screening_ci.json
+          --output artifacts/exp6_operator_augmented32_multiseed_screening_ci.json
       - name: Upload semantic screening reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: exp6-multiseed-screening
           path: |
-            artifacts/exp6_multiseed_screening_ci.json
             artifacts/exp6_operator_multiseed_screening_ci.json
-            artifacts/exp6_operator_contrastive025_multiseed_screening_ci.json
-            artifacts/exp6_operator_rollout1_multiseed_screening_ci.json
-            artifacts/exp6_operator_rollout010_multiseed_screening_ci.json
-            artifacts/exp6_operator_rollout025_multiseed_screening_ci.json
+            artifacts/exp6_operator_augmented32_multiseed_screening_ci.json
           if-no-files-found: ignore
       - name: Enforce structured-operator three-seed screen
         if: always()
@@ -122,10 +83,7 @@ jobs:
 
           report_paths = [
               Path("artifacts/exp6_operator_multiseed_screening_ci.json"),
-              Path("artifacts/exp6_operator_contrastive025_multiseed_screening_ci.json"),
-              Path("artifacts/exp6_operator_rollout1_multiseed_screening_ci.json"),
-              Path("artifacts/exp6_operator_rollout010_multiseed_screening_ci.json"),
-              Path("artifacts/exp6_operator_rollout025_multiseed_screening_ci.json"),
+              Path("artifacts/exp6_operator_augmented32_multiseed_screening_ci.json"),
           ]
           reports = []
           for report_path in report_paths:

@@ -78,36 +78,38 @@ reused the same stream and is invalidated; it is excluded from all reported
 results. This is a declared inductive-bias comparison, not evidence of
 natural-language semantics.
 
-Two additional matched rollout-dose ablations are now predeclared in CI.
-They retain the same three seeds, 240 epochs, architecture, contrastive weight,
-teacher-forced transition weight, and evaluator, changing only rollout
-supervision weight to 0.10 or 0.25:
+The two matched rollout-dose ablations were executed with the same three seeds,
+240 epochs, linear-operator architecture, contrastive weight 0.10, and
+teacher-forced transition weight 1.0. Neither passed the all-seed gate:
 
-```bash
-python -m training.evaluate_experiment6 \
-  --device cuda --epochs 240 --seeds 17,29,43 \
-  --contrastive-weight 0.10 --transition-supervision-weight 1.0 \
-  --rollout-supervision-weight 0.10 \
-  --transition-architecture linear_operator \
-  --output artifacts/exp6_operator_rollout010_screening.json
+| Configuration | Held-out top-1 | Mean candidate margin | All-seed result |
+|---|---:|---:|---|
+| Rollout weight 0.10 | 39.95% | -0.0690 | **FAIL (0/3)** |
+| Rollout weight 0.25 | 38.43% | -0.0758 | **FAIL (0/3)** |
 
-python -m training.evaluate_experiment6 \
-  --device cuda --epochs 240 --seeds 17,29,43 \
-  --contrastive-weight 0.10 --transition-supervision-weight 1.0 \
-  --rollout-supervision-weight 0.25 \
-  --transition-architecture linear_operator \
-  --output artifacts/exp6_operator_rollout025_screening.json
-```
+The baseline linear operator remains 40.72% held-out top-1 with mean margin
+-0.0649 (also **FAIL (0/3)**). The rollout loss is therefore not selected.
 
-These are dose-response experiments motivated by the observed degradation on
-long (five-operation) held-out chains and the `4→5` suffix composition. They
-are not assumed to improve results. All predeclared configurations
-are included in the unchanged all-seed acceptance gate; no threshold is relaxed.
+## Training-coverage augmentation experiment
 
-Use the same device, PyTorch version, data fingerprint, training budget, and
-evaluator when comparing the two architectures. The evaluator reports held-out
-candidate ranking, contrastive margin, swapped-order negative controls,
-representation-collapse diagnostics, and per-seed benchmark fingerprints.
+The prior artifact shows a large generalization gap: the baseline operator
+reaches 97.46–98.43% training ranking accuracy but only 35.82–48.12% held-out
+accuracy. Increasing epochs alone is not the next intervention; it risks
+fitting the training chains more tightly.
+
+The new `--training-augmentation-per-concept-length 32` option adds up to
+32 distinct **training-only** chains per concept and chain length. It leaves
+the original 16-draw held-out candidate bank unchanged, uses an independent
+deterministic sampling stream, rejects every sample matching the held-out
+concept/depth or composition rules, and includes the added rows in the world
+fingerprint. With the option omitted (default zero), the original dataset and
+legacy fingerprints remain unchanged.
+
+CI runs a matched three-seed comparison at 240 epochs: the original linear
+operator and the 32-chain training-coverage candidate. The acceptance checks
+are unchanged; all three candidate seeds must have positive held-out margin,
+above-chance ranking, positive order margin, and no representation collapse.
+The candidate result is pending the workflow run.
 
 ## Promotion gate
 

@@ -26,6 +26,48 @@ def _example(concept: int, ops: tuple[int, ...]) -> Example:
 
 
 
+def test_training_augmentation_adds_only_train_rows_and_preserves_heldout_bank():
+    base_cfg = Config(
+        state_dim=12,
+        concept_dim=12,
+        concepts=6,
+        operations=6,
+        max_chain=4,
+    )
+    augmented_cfg = replace(
+        base_cfg,
+        training_augmentation_per_concept_length=8,
+    )
+    baseline = make_world(base_cfg, 211)
+    augmented = make_world(augmented_cfg, 211)
+
+    baseline_heldout = [row for row in baseline if row.held_out]
+    augmented_heldout = [row for row in augmented if row.held_out]
+    assert [(row.concept, row.ops) for row in augmented_heldout] == [
+        (row.concept, row.ops) for row in baseline_heldout
+    ]
+    assert all(
+        torch.equal(left.target, right.target)
+        and all(torch.equal(a, b) for a, b in zip(left.intermediate_states, right.intermediate_states))
+        for left, right in zip(baseline_heldout, augmented_heldout)
+    )
+
+    baseline_train = [row for row in baseline if not row.held_out]
+    augmented_train = [row for row in augmented if not row.held_out]
+    baseline_keys = {(row.concept, row.ops) for row in baseline_train}
+    augmented_keys = {(row.concept, row.ops) for row in augmented_train}
+    assert baseline_keys < augmented_keys
+    assert all(not row.held_out for row in augmented if (row.concept, row.ops) not in baseline_keys)
+    assert world_fingerprint(base_cfg, 211, baseline) != world_fingerprint(
+        augmented_cfg, 211, augmented
+    )
+
+
+def test_training_augmentation_count_must_be_nonnegative():
+    with pytest.raises(ValueError, match="augmentation count"):
+        Config(training_augmentation_per_concept_length=-1)
+
+
 def test_duplicate_tasks_are_deduplicated_before_training():
     cfg = Config()
     world = make_world(cfg, 101)
