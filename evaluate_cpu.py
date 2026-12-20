@@ -47,6 +47,5 @@ with torch.no_grad():
         if next_token == 0:
             break
 
-print('
---- CPU Generated Response ---')
+print('\n--- CPU Generated Response ---')
 print(bytes(generated).decode('utf-8', errors='ignore'))

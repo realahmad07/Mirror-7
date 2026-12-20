@@ -36,8 +36,7 @@ prompts = [
 ]
 
 for i, prompt in enumerate(prompts):
-    print(f'
---- Test {i+1}: Prompt: "{prompt}" ---')
+    print(f'\n--- Test {i+1}: Prompt: "{prompt}" ---')
     input_ids = list(prompt.encode('utf-8'))
     context = torch.tensor([input_ids], dtype=torch.long, device=device)
     with torch.no_grad():
