@@ -57,7 +57,12 @@ def test_training_augmentation_adds_only_train_rows_and_preserves_heldout_bank()
     baseline_keys = {(row.concept, row.ops) for row in baseline_train}
     augmented_keys = {(row.concept, row.ops) for row in augmented_train}
     assert baseline_keys < augmented_keys
-    assert all(not row.held_out for row in augmented if (row.concept, row.ops) not in baseline_keys)
+    baseline_all_keys = {(row.concept, row.ops) for row in baseline}
+    newly_added_rows = [
+        row for row in augmented if (row.concept, row.ops) not in baseline_all_keys
+    ]
+    assert newly_added_rows
+    assert all(not row.held_out for row in newly_added_rows)
     assert world_fingerprint(base_cfg, 211, baseline) != world_fingerprint(
         augmented_cfg, 211, augmented
     )
